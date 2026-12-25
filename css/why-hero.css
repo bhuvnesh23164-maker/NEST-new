@@ -1,0 +1,107 @@
+/* Why Nest hero: player messages arrive over a real Earth at night and get sorted
+   into one weekly report. js/why-hero.js plays four example weeks in turn.
+   Without JS the first finished report is shown on its own. */
+.why-hero{position:relative;display:block;padding:clamp(30px,6svh,64px) 0 0;text-align:center;overflow:hidden}
+.why-hero .hero-title{margin:0 auto;font-size:clamp(38px,5vw,74px);font-weight:600;line-height:1;letter-spacing:-.06em;text-wrap:balance}
+.why-hero .hero-title span{display:block}
+.why-hero .wh-soft{color:#9a97b8}
+.why-hero .hero-copy{max-width:640px;margin:clamp(14px,2.4svh,24px) auto clamp(18px,2.8svh,28px);color:#b7b6c8;font-size:17px;line-height:1.6;text-wrap:pretty}
+.why-hero .hero-actions{display:flex;flex-wrap:wrap;justify-content:center;gap:12px}
+
+.wh-stage{--h:clamp(450px,calc(100svh - 310px),660px);position:relative;height:var(--h);margin-top:8px;text-align:left}
+.wh-planet,.wh-sky{position:absolute;inset:0;width:100%;height:100%}
+.wh-planet{-webkit-mask-image:linear-gradient(#000 38%,rgba(0,0,0,.9) 48%,rgba(0,0,0,.7) 59%,rgba(0,0,0,.43) 71%,rgba(0,0,0,.2) 82%,rgba(0,0,0,.06) 92%,transparent);mask-image:linear-gradient(#000 38%,rgba(0,0,0,.9) 48%,rgba(0,0,0,.7) 59%,rgba(0,0,0,.43) 71%,rgba(0,0,0,.2) 82%,rgba(0,0,0,.06) 92%,transparent)}
+.wh-sky{pointer-events:none}
+
+/* Example weeks */
+.wh-tabs{position:absolute;z-index:3;left:50%;top:0;display:flex;gap:4px;transform:translateX(-50%)}
+.wh-tabs[hidden],.wh-pause[hidden]{display:none}
+.wh-tabs button{position:relative;min-height:44px;padding:0 14px;border:0;background:none;color:#a3a1b8;font-family:inherit;font-size:14px;font-weight:600;white-space:nowrap;cursor:pointer;transition:color .2s}
+.wh-tabs button:hover,.wh-tabs button[aria-pressed=true]{color:#fff}
+.wh-tabs button::before,.wh-tabs button::after{content:"";position:absolute;left:14px;right:14px;bottom:7px;height:2px;border-radius:2px;background:rgba(255,255,255,.16)}
+.wh-tabs button::after{background:#b3a4ff;transform:scaleX(0);transform-origin:left}
+.wh-tabs button[aria-pressed=true]::after{transform:scaleX(var(--p,1))}
+.wh-tabs button:focus-visible,.wh-pause:focus-visible{outline:2px solid #b3a4ff;outline-offset:-2px;border-radius:8px}
+
+/* Messages, each in the shape of the place it came from */
+.wh-msg{position:absolute;box-sizing:border-box;width:246px;padding:10px 12px 11px;border:1px solid rgba(255,255,255,.1);border-radius:10px;background:#0f0f1a;box-shadow:0 18px 40px rgba(0,0,0,.5);color:#e9e7f2;font-size:13.5px;line-height:1.35;transition:opacity .45s ease,transform .6s cubic-bezier(.2,.8,.2,1)}
+.wh-msg p{margin:0;color:inherit;font-size:inherit;line-height:inherit}
+.wh-msg .hd{display:flex;align-items:center;gap:7px;margin-bottom:3px;padding-right:20px;color:#a0a0b2;font-size:12px;white-space:nowrap}
+.wh-msg .hd b{color:#fff;font-size:13px;font-weight:600}
+.wh-msg .ft{display:flex;gap:12px;margin-top:5px;color:#a0a0b2;font-size:12px}
+.wh-msg img{width:20px;height:20px;border-radius:50%;background:#2a2a3c}
+.wh-msg>svg{position:absolute;right:11px;top:11px;width:15px;height:15px;transition:transform .35s,opacity .35s}
+.wh-discord{background:#313338;border-color:#3f4147;color:#dbdee1}
+.wh-discord>svg{fill:#8b95ff}
+.wh-reddit{background:#0e1113;border-color:#2a3236;color:#f2f4f5}
+.wh-reddit>svg{fill:#ff5722}
+.wh-x{background:#000;border-color:#2f3336;color:#e7e9ea}
+.wh-x>svg{fill:#fff}
+.wh-steam{background:#16202d;border-color:#22384f;color:#c6d4df}
+.wh-steam .hd{gap:9px}
+.wh-steam .hd svg{width:24px;height:24px;padding:4px;box-sizing:border-box;border-radius:3px;background:#1f3e5a;fill:#66c0f4}
+.wh-steam .hd .down{background:#4a2a25;fill:#e0765c;transform:rotate(180deg)}
+.wh-steam>svg{fill:#c6d4df}
+.wh-appstore{background:#1c1c1e;border-color:#343438;color:#ebebf5}
+.wh-appstore>svg{fill:#3d9bff}
+.wh-appstore .hd{color:#ffa62b;letter-spacing:1px}
+.wh-1{left:calc(50% - 624px);top:4%}
+.wh-2{left:calc(50% + 384px);top:2%}
+.wh-3{left:calc(50% - 488px);top:33%}
+.wh-4{left:calc(50% + 248px);top:31%}
+.wh-5{left:calc(50% - 640px);top:63%}
+.wh-6{left:calc(50% + 400px);top:61%}
+
+.wh-report{position:absolute;box-sizing:border-box;z-index:2;left:calc(50% - 215px);top:54px;width:430px;padding:12px 18px 18px;border:1px solid rgba(190,180,255,.3);border-radius:18px;background:#0c0b17;box-shadow:0 34px 80px rgba(0,0,0,.65),0 0 70px rgba(100,110,255,.16)}
+.wh-top{display:flex;align-items:center;gap:10px;min-height:34px;font-size:15px}
+.wh-top b{margin-right:auto;font-weight:600;letter-spacing:-.02em}
+.wh-top span{color:#9796ad;font-size:12px}
+.wh-pause{position:relative;width:28px;height:28px;padding:0;border:1px solid rgba(255,255,255,.16);border-radius:50%;background:none;color:#c9c6dc;cursor:pointer}
+.wh-pause::before{content:"";position:absolute;inset:-9px}
+.wh-pause svg{display:block;width:10px;height:10px;margin:auto;fill:currentColor}
+.wh-row{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:36px;border-top:1px solid rgba(255,255,255,.08);color:#e4e2ee;font-size:14px;transition:opacity .4s}
+.wh-row em{display:flex;flex:none;gap:4px}
+.wh-row i{display:grid;place-items:center;width:22px;height:22px;border-radius:7px;transition:transform .45s cubic-bezier(.3,1.6,.5,1),opacity .2s}
+.wh-row svg{width:12px;height:12px;fill:currentColor}
+.wh-row .neg{background:rgba(255,120,104,.17);color:#ff9a8c}
+.wh-row .pos{background:rgba(88,224,168,.16);color:#6fe6b6}
+.wh-did,.wh-next{font-size:14px;line-height:1.35;transition:opacity .5s,transform .6s cubic-bezier(.2,.8,.2,1)}
+.wh-did{padding:9px 0 10px;border-top:1px solid rgba(255,255,255,.08);color:#e4e2ee}
+.wh-did small,.wh-next small{display:block;font-size:12px;font-weight:500}
+.wh-did small{color:#6fe6b6}
+.wh-did span,.wh-next span{display:block}
+.wh-next{padding:9px 13px 10px;border-radius:11px;background:linear-gradient(100deg,#6f55d9,#2f74c4);color:#fff;font-size:15px;font-weight:600;letter-spacing:-.01em}
+.wh-next small{letter-spacing:0;color:#e9e6ff}
+
+/* Replay states, only ever added by js/why-hero.js */
+.wh-play .wh-msg:not(.in){opacity:0;transform:translateY(26px) scale(.96)}
+.wh-play .wh-msg.read>svg{transform:scale(0);opacity:0}
+.wh-play .wh-row:not(.in){opacity:0}
+.wh-play .wh-row i:not(.in){transform:scale(0);opacity:0}
+.wh-play .wh-did:not(.in),.wh-play .wh-next:not(.in){opacity:0;transform:translateY(8px)}
+
+@media (max-width:1320px){
+  .wh-1,.wh-5{left:18px}.wh-2,.wh-6{left:auto;right:18px}
+  .wh-3{left:calc(50% - 446px)}.wh-4{left:calc(50% + 230px)}
+  .wh-msg{width:216px}
+}
+@media (max-width:1100px){.wh-3,.wh-4{display:none}.wh-report{left:calc(50% - 190px);width:380px}}
+/* Phone and small tablet: one message at a time, straight into the report */
+@media (max-width:860px){
+  .why-hero .hero-copy{font-size:16px}
+  .wh-stage{height:auto;margin-top:22px;padding:0 16px 120px;display:grid;grid-template-columns:minmax(0,1fr);justify-items:center}
+  .wh-tabs{position:relative;left:auto;transform:none;gap:0;margin-bottom:10px}
+  .wh-tabs button{padding:0 7px;font-size:13px}
+  .wh-tabs button::before,.wh-tabs button::after{left:7px;right:7px}
+  .wh-msgs{display:grid;align-items:end;justify-items:center;width:100%;min-height:92px;margin-bottom:18px}
+  .wh-msg,.wh-3,.wh-4{display:block;position:relative;grid-area:1/1;inset:auto;width:min(290px,100%)}
+  .wh-msg:not(.wh-1){opacity:0}
+  .wh-play .wh-msg{opacity:0}
+  .wh-play .wh-msg.in{opacity:1;transition:opacity .24s,transform .45s cubic-bezier(.2,.8,.2,1)}
+  .wh-play .wh-msg.in.read:not(.last){opacity:0;transform:translateY(26px) scale(.9);transition:opacity .16s ease-in,transform .2s ease-in}
+  .wh-report{position:relative;inset:auto;width:min(420px,100%);padding-inline:16px}
+  .wh-did{min-height:56px}
+}
+@media (max-width:420px){.why-hero .hero-actions .button{padding-inline:15px}}
+@media (max-width:350px){.wh-tabs button{padding:0 5px;font-size:12px}.wh-tabs button::before,.wh-tabs button::after{left:5px;right:5px}}
+@media (prefers-reduced-motion:reduce){.wh-stage *{transition:none!important}}
