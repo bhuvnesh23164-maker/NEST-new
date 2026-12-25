@@ -1,0 +1,645 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Talk to your players, but don't promise what you can't ship | Nest</title>
+  <meta name="description" content="Talk to your players often, but don't give a date until the work is nearly finished. Players put huge weight on a developer's words, so one missed promise costs more than a plain &quot;no date yet&quot;." />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <meta name="theme-color" content="#05050a" />
+  <link rel="canonical" href="https://nestgrowth.org/pages/insights/talk-to-your-players-dont-overpromise.html" />
+  <link rel="icon" type="image/webp" href="../../assets/logos/galaxy-gradient.webp" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Nest" />
+  <meta property="og:locale" content="en_US" />
+  <meta property="og:url" content="https://nestgrowth.org/pages/insights/talk-to-your-players-dont-overpromise.html" />
+  <meta property="og:title" content="Talk to your players, but don&#x27;t promise what you can&#x27;t ship" />
+  <meta property="og:description" content="Talk to your players often, but don&#x27;t give a date until the work is nearly finished. Players put huge weight on a developer&#x27;s words, so one missed promise costs more than a plain &quot;no date yet&quot;." />
+  <meta property="og:image" content="https://nestgrowth.org/assets/insights/talk-to-your-players-dont-overpromise.webp" />
+  <meta property="og:image:secure_url" content="https://nestgrowth.org/assets/insights/talk-to-your-players-dont-overpromise.webp" />
+  <meta property="og:image:type" content="image/webp" />
+  <meta property="og:image:width" content="720" />
+  <meta property="og:image:height" content="360" />
+  <meta property="og:image:alt" content="Talk to your players, but don&#x27;t promise what you can&#x27;t ship" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Talk to your players, but don&#x27;t promise what you can&#x27;t ship" />
+  <meta name="twitter:description" content="Talk to your players often, but don&#x27;t give a date until the work is nearly finished. Players put huge weight on a developer&#x27;s words, so one missed promise costs more than a plain &quot;no date yet&quot;." />
+  <meta name="twitter:image" content="https://nestgrowth.org/assets/insights/talk-to-your-players-dont-overpromise.webp" />
+  <meta name="twitter:image:alt" content="Talk to your players, but don&#x27;t promise what you can&#x27;t ship" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    /* No browser scroll bar, same as the home page. Scrolling itself is unchanged. */
+    html { scrollbar-width: none; background: #030306; }
+    html::-webkit-scrollbar { display: none; }
+    main { position: relative; z-index: 3; } /* above the footer's shadow, which otherwise darkens the last cards */
+  </style>
+  <link rel="stylesheet" href="../../css/insight-article.css" />
+<style id="nest-official-logo-standard">
+/* Official NEST lockup (from the co-founder's repo), cropped in a frame. Wider NEST letter spacing, bigger than the old inline mark. */
+.nav .brand, .brand { display:inline-flex; align-items:center; flex:0 0 auto; line-height:0; gap:0; }
+.brand-logo-frame { position:relative; display:block; width:clamp(66px,5.28vw,74.4px); margin-left:8px; aspect-ratio:2.6416; flex:0 0 auto; overflow:hidden; line-height:0; }
+.brand-logo-frame img { position:absolute; display:block; width:167.5%; max-width:none; height:auto; left:-34.3%; top:-172.4%; object-fit:contain; margin:0; padding:0; }
+@media (max-width:640px){ .brand-logo-frame { width:64.8px; } }
+</style>
+  <style id="nest-footer">
+    /* Same footer as every other page. */
+    .footer { position: relative; z-index: 2; padding: 53px 0 30px; background: #08080f; border-top: 1px solid rgba(255,255,255,.065); }
+    .footer-grid { display: grid; grid-template-columns: 1.3fr repeat(3,1fr); gap: 36px; }
+    .footer-brand p { max-width: 230px; margin: 15px 0 0; color: #88889d; font-size: 12px; line-height: 1.7; }
+    .footer-heading { margin: 0 0 17px; color: #818195; font-size: 10px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; }
+    .footer-links { display: grid; gap: 12px; }
+    .footer-links a, .footer-links span { color: #c0c0ce; font-size: 12px; transition: color .2s ease; }
+    .footer-links a:hover { color: #fff; }
+    .footer-bottom { display: flex; align-items: center; justify-content: space-between; gap: 20px; margin-top: 50px; padding-top: 20px; border-top: 1px solid rgba(255,255,255,.07); color: #8f8fa6; font-size: 11px; }
+    .footer-bottom a { color: #a5a5b6; }
+    @media (max-width: 900px) {
+      .footer-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+      .footer-links { gap: 0; }
+      .footer-links a { display: flex; align-items: center; min-height: 44px; font-size: 14px; }
+      .footer-bottom a { display: inline-flex; align-items: center; min-height: 44px; }
+    }
+    @media (max-width: 640px) {
+      .footer-grid { grid-template-columns: 1fr 1fr; gap: 30px 20px; }
+      .footer-brand { grid-column: 1 / -1; }
+      .footer-bottom { flex-direction: column; align-items: flex-start; margin-top: 36px; }
+    }
+  </style>
+  <style id="nest-mini-page-background-and-footer-standard">
+    /* Match the homepage's dark cosmic finish without adding its animated horizon. */
+    .footer .brand-logo-frame { width: 132px; margin-left: 0; }
+    .footer {
+      isolation: isolate;
+      background: #090910;
+    }
+    .footer::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 100%;
+      height: 240px;
+      z-index: -1;
+      pointer-events: none;
+      background: linear-gradient(
+        180deg,
+        rgba(3, 3, 6, 0) 0%,
+        #030306 68%,
+        #090910 100%
+      );
+    }
+
+    /* Homepage footer content is constrained to an 880px reading width. */
+    .footer-grid,
+    .footer-bottom {
+      width: min(880px, calc(100% - 40px));
+      margin-left: auto;
+      margin-right: auto;
+    }
+    @media (max-width: 640px) {
+      .footer-grid,
+      .footer-bottom { width: calc(100% - 24px); }
+    }
+  </style>
+  <style id="nest-final-homepage-alignment">
+    /* Match the homepage navigation's exact outer width, height and smoky fade. */
+    .site-shell > .nav-wrap {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      isolation: isolate;
+      width: 100%;
+      padding: 0 0 64px;
+      margin-bottom: -64px;
+      border: 0;
+      border-radius: 0;
+      backdrop-filter: none;
+      -webkit-backdrop-filter: none;
+      background: linear-gradient(
+        to bottom,
+        rgba(5, 5, 10, 0.96) 0%,
+        rgba(5, 5, 10, 0.92) 30%,
+        rgba(5, 5, 11, 0.78) 48%,
+        rgba(5, 5, 11, 0.55) 62%,
+        rgba(5, 5, 11, 0.30) 76%,
+        rgba(5, 5, 11, 0.12) 88%,
+        rgba(5, 5, 10, 0) 100%
+      );
+      pointer-events: none;
+    }
+
+    .site-shell > .nav-wrap::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 35%, transparent 100%);
+      mask-image: linear-gradient(to bottom, #000 0%, #000 35%, transparent 100%);
+    }
+
+    .site-shell > .nav-wrap::after { display: none; }
+
+    .site-shell > .nav-wrap > .container {
+      position: relative;
+      z-index: 2;
+      width: min(1500px, calc(100% - 64px));
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .site-shell > .nav-wrap .nav {
+      min-height: 68px;
+      height: 68px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0;
+      padding: 0;
+      border: 0;
+      border-radius: 0;
+      background: transparent;
+      box-shadow: none;
+      pointer-events: auto;
+    }
+
+    /* Current homepage logo frame: half-sized lockup, original crop and 8px offset. */
+    .site-shell > .nav-wrap .brand-logo-frame {
+      position: relative;
+      display: block;
+      width: clamp(66px, 5.28vw, 74.4px);
+      margin-left: 8px;
+      aspect-ratio: 2.6416;
+      flex: 0 0 auto;
+      overflow: hidden;
+      line-height: 0;
+    }
+    .site-shell > .nav-wrap .brand-logo-frame img {
+      position: absolute;
+      display: block;
+      width: 167.5%;
+      max-width: none;
+      height: auto;
+      left: -34.3%;
+      top: -172.4%;
+      object-fit: contain;
+      margin: 0;
+      padding: 0;
+    }
+
+    .site-shell > .nav-wrap .nav-links {
+      display: flex;
+      gap: clamp(18px, 1.7vw, 26px);
+      align-items: center;
+      margin-left: auto;
+      margin-right: 16px;
+    }
+    .site-shell > .nav-wrap .nav-links a {
+      color: #b8b8c5;
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: -0.01em;
+      transition: color .2s ease;
+      white-space: nowrap;
+    }
+    .site-shell > .nav-wrap .nav-links a:hover,
+    .site-shell > .nav-wrap .nav-links a[aria-current="page"] { color: #fff; }
+    /* Active page is indicated by colour only, matching the homepage's restrained nav. */
+    .site-shell > .nav-wrap .nav-links a[aria-current="page"]::after { display: none; }
+
+    .site-shell > .nav-wrap .nav > .button {
+      min-height: 36px;
+      padding: 8px 13px;
+      font-size: 11.5px;
+      letter-spacing: -0.01em;
+      pointer-events: auto;
+    }
+    .site-shell > .nav-wrap .nav > .button.primary {
+      background: linear-gradient(135deg, rgba(155,124,255,.96), rgba(88,182,255,.92));
+      border-color: transparent;
+      box-shadow: 0 12px 36px rgba(117,115,255,.26);
+    }
+    .site-shell > .nav-wrap .nav > .button.primary:hover {
+      box-shadow: 0 16px 44px rgba(117,115,255,.38);
+    }
+
+    .site-shell > .nav-wrap .menu-toggle {
+      display: none;
+      width: 38px;
+      height: 38px;
+      padding: 0;
+      border: 1px solid rgba(255,255,255,.16);
+      border-radius: 50%;
+      background: rgba(255,255,255,.045);
+      cursor: pointer;
+      pointer-events: auto;
+    }
+    .site-shell > .nav-wrap .menu-toggle span,
+    .site-shell > .nav-wrap .menu-toggle::before,
+    .site-shell > .nav-wrap .menu-toggle::after {
+      content: "";
+      display: block;
+      width: 15px;
+      height: 1px;
+      margin: 4px auto;
+      background: #fff;
+    }
+
+    .site-shell > .nav-wrap .mobile-menu {
+      display: none;
+      position: absolute;
+      top: 64px;
+      right: 0;
+      left: auto;
+      z-index: 80;
+      width: min(310px, calc(100vw - 32px));
+      padding: 12px;
+      border: 1px solid rgba(255,255,255,.12);
+      border-radius: 17px;
+      background: rgba(9,9,17,.97);
+      box-shadow: 0 22px 55px rgba(0,0,0,.42);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      pointer-events: auto;
+    }
+    .site-shell > .nav-wrap .mobile-menu.open { display: grid; }
+    .site-shell > .nav-wrap .mobile-menu a {
+      display: block;
+      padding: 12px;
+      border-radius: 9px;
+      color: #c8c8d8;
+      font-size: 12px;
+    }
+    .site-shell > .nav-wrap .mobile-menu a:hover,
+    .site-shell > .nav-wrap .mobile-menu a[aria-current="page"] {
+      background: rgba(255,255,255,.055);
+      color: #fff;
+    }
+    .site-shell > .nav-wrap .mobile-menu .mobile-cta {
+      margin-top: 6px;
+      text-align: center;
+      background: linear-gradient(135deg,#9b7cff,#58b6ff);
+      color: #fff;
+      font-weight: 700;
+    }
+
+    @media (max-width: 1000px) {
+      .site-shell > .nav-wrap > .container {
+        position: relative;
+        width: min(1500px, calc(100% - 40px));
+      }
+      .site-shell > .nav-wrap .nav-links { display: none; }
+      .site-shell > .nav-wrap .menu-toggle { display: block; margin-left: 0; }
+      .site-shell > .nav-wrap .nav > .button { display: inline-flex; }
+    }
+    @media (max-width: 640px) {
+      .site-shell > .nav-wrap > .container { width: calc(100% - 28px); }
+      .site-shell > .nav-wrap .nav { min-height: 60px; height: 60px; }
+      .site-shell > .nav-wrap .brand-logo-frame { width: 64.8px; }
+      .site-shell > .nav-wrap .nav > .button {
+        min-height: 34px;
+        padding: 7px 11px;
+        font-size: 10.5px;
+      }
+    }
+  </style>
+  <script type="application/ld+json" id="nest-article-schema">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "BlogPosting",
+        "headline": "Talk to your players, but don't promise what you can't ship",
+        "description": "Talk to your players often, but don't give a date until the work is nearly finished. Players put huge weight on a developer's words, so one missed promise costs more than a plain \"no date yet\".",
+        "datePublished": "2026-12-25",
+        "dateModified": "2026-12-25",
+        "author": {
+          "@type": "Organization",
+          "@id": "https://nestgrowth.org/#organization",
+          "name": "Nest",
+          "sameAs": ["https://www.linkedin.com/company/nestgrowth-community"],
+          "url": "https://nestgrowth.org/",
+          "logo": "https://nestgrowth.org/assets/logos/nest-lockup-white.webp"
+        },
+        "publisher": {
+          "@type": "Organization",
+          "@id": "https://nestgrowth.org/#organization",
+          "name": "Nest",
+          "url": "https://nestgrowth.org/",
+          "logo": "https://nestgrowth.org/assets/logos/nest-lockup-white.webp"
+        },
+        "articleSection": "Community Operations",
+        "mainEntityOfPage": "https://nestgrowth.org/pages/insights/talk-to-your-players-dont-overpromise.html",
+        "@id": "https://nestgrowth.org/pages/insights/talk-to-your-players-dont-overpromise.html#article",
+        "url": "https://nestgrowth.org/pages/insights/talk-to-your-players-dont-overpromise.html",
+        "image": "https://nestgrowth.org/assets/insights/talk-to-your-players-dont-overpromise.webp",
+        "inLanguage": "en",
+        "isPartOf": {
+          "@id": "https://nestgrowth.org/pages/insights.html#webpage"
+        }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Home",
+            "item": "https://nestgrowth.org/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Insights",
+            "item": "https://nestgrowth.org/pages/insights.html"
+          },
+          {
+            "@type": "ListItem",
+            "position": 3,
+            "name": "Talk to your players, but don't promise what you can't ship",
+            "item": "https://nestgrowth.org/pages/insights/talk-to-your-players-dont-overpromise.html"
+          }
+        ],
+        "@id": "https://nestgrowth.org/pages/insights/talk-to-your-players-dont-overpromise.html#breadcrumb"
+      },
+      {
+        "@type": "FAQPage",
+        "@id": "https://nestgrowth.org/pages/insights/talk-to-your-players-dont-overpromise.html#faq",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Should developers talk to players directly?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. A developer's own answer builds more trust than one passed on by a moderator. A short, regular slot is easier to keep than good intentions."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Do AMAs really make a difference?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "We think they're one of the best ways to build trust, because players hear straight from the person who makes the game. One developer who runs regular Q&As says it makes players see you as \"a real person and less of a faceless punching bag\"."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What if we have to miss a date?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Say so before the date arrives, in the same place you announced it, with the reason. Give a new date only if the work is nearly done."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Is it risky to share a roadmap?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "It can be. In 2022, Star Citizen stopped showing features more than a quarter ahead because players read \"tentative\" as a promise."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Where should game updates be posted?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "In your announcements channel, by the developer or the studio. News dropped in general chat gets lost, and nobody can tell later what was said."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+
+</head>
+<body>
+  <!-- NEST STARFIELD: moving background stars. Same block on every page. -->
+  <style id="nest-starfield-style">
+    /* The colour shown when the page is pulled past its top or end. Matched to the header and footer. */
+    html { background-color: #08080e; }
+    #nestStars { position: fixed; top: 0; left: 0; z-index: 0; width: 100%; height: 100vh; height: 100lvh; pointer-events: none; }
+    /* The original static stars stay as a fallback if the canvas cannot run. */
+    body.nest-stars-on::before { display: none; }
+  </style>
+  <canvas id="nestStars" aria-hidden="true"></canvas>
+  <script id="nest-starfield">
+  (function () {
+    'use strict';
+    const DENSITY = 1.3;  // clearly visible stars, compared with the original background (1 = original)
+    const DUST = 1.8;     // very faint distant stars for each visible one
+    const SPEED = 1;      // drift speed (0 = no drift)
+
+    const canvas = document.getElementById('nestStars');
+    const ctx = canvas && canvas.getContext('2d');
+    if (!ctx) return;
+    const still = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const ORIGINAL_PER_PIXEL = 2.81e-5;
+
+    // Star colours from hot blue to cool red, roughly as often as the eye sees them.
+    const COLOURS = [
+      [0.30, '172,198,255'], [0.64, '242,245,255'], [0.84, '255,240,216'], [0.95, '255,208,158'], [1, '255,174,140']
+    ];
+    const sprites = COLOURS.map(function (entry) {
+      const c = document.createElement('canvas');
+      c.width = c.height = 48;
+      const g = c.getContext('2d');
+      const grad = g.createRadialGradient(24, 24, 0, 24, 24, 24);
+      grad.addColorStop(0, 'rgba(255,255,255,1)');
+      grad.addColorStop(0.24, 'rgba(' + entry[1] + ',.95)');
+      grad.addColorStop(0.42, 'rgba(' + entry[1] + ',.24)');
+      grad.addColorStop(1, 'rgba(' + entry[1] + ',0)');
+      g.fillStyle = grad;
+      g.fillRect(0, 0, 48, 48);
+      return c;
+    });
+
+    // Seeded, so the same sky appears on every visit and every page.
+    let seed = 20261224;
+    function rand() {
+      seed = (seed + 0x6D2B79F5) | 0;
+      let t = Math.imul(seed ^ (seed >>> 15), 1 | seed);
+      t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    }
+
+    // Uneven like a real sky: denser along a soft diagonal band.
+    function place() {
+      for (let i = 0; i < 8; i++) {
+        const x = rand(), y = rand();
+        const d = (y - (0.86 - 0.72 * x)) / 0.2;
+        if (rand() < 0.42 + 0.58 * Math.exp(-d * d)) return [x, y];
+      }
+      return [rand(), rand()];
+    }
+
+    function makeStar(faint) {
+      const p = place();
+      const pick = rand();
+      const mag = Math.pow(rand(), 3);            // many dim stars, few bright ones
+      const depth = faint ? rand() * 0.35 : 0.25 + 0.75 * rand();
+      const flickers = !faint && rand() < 0.45;
+      return {
+        x: p[0], y: p[1],
+        sprite: sprites[COLOURS.findIndex(function (c) { return pick <= c[0]; })],
+        size: faint ? 1.8 + rand() * 1.2 : 3.6 + mag * 5,
+        alpha: faint ? 0.10 + rand() * 0.16 : 0.44 + 0.2 * rand() + mag * 0.34,
+        spike: !faint && mag > 0.72,
+        speed: 0.5 + depth * depth * 4.2,         // pixels per second
+        lift: 0.008 + depth * depth * 0.05,       // scroll parallax
+        flicker: flickers ? 0.22 + rand() * 0.2 : 0.05,
+        rate: 0.5 + rand() * 1.5,
+        phase: rand() * 6.283
+      };
+    }
+
+    let W = 0, H = 0, dpr = 1, stars = [], lastDraw = -1e9, lastScroll = -1;
+
+    function resize() {
+      const w = canvas.clientWidth, h = canvas.clientHeight;
+      if (!w || !h || (w === W && Math.abs(h - H) < 2)) return;
+      W = w; H = h;
+      dpr = Math.min(window.devicePixelRatio || 1, 2, Math.sqrt(6e6 / (W * H)));
+      canvas.width = Math.round(W * dpr);
+      canvas.height = Math.round(H * dpr);
+      const clear = Math.round(W * H * ORIGINAL_PER_PIXEL * DENSITY);
+      seed = 20261224;
+      stars = [];
+      for (let i = 0; i < clear; i++) stars.push(makeStar(false));
+      for (let i = 0; i < clear * DUST; i++) stars.push(makeStar(true));
+      draw(performance.now());
+    }
+
+    function draw(now) {
+      const t = still.matches ? 0 : now * 0.001;
+      const scroll = still.matches ? 0 : window.scrollY;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx.clearRect(0, 0, W, H);
+      const spanX = W + 24, spanY = H + 24;
+      for (let i = 0; i < stars.length; i++) {
+        const s = stars[i];
+        const move = t * s.speed * SPEED;
+        const x = (((s.x * spanX - move) % spanX) + spanX) % spanX - 12;
+        const y = (((s.y * spanY + move * 0.22 - scroll * s.lift) % spanY) + spanY) % spanY - 12;
+        ctx.globalAlpha = s.alpha * (1 - s.flicker + s.flicker * Math.sin(t * s.rate + s.phase));
+        ctx.drawImage(s.sprite, x - s.size / 2, y - s.size / 2, s.size, s.size);
+        if (s.spike) {
+          ctx.globalAlpha *= 0.4;
+          ctx.drawImage(s.sprite, x - s.size * 1.3, y - 0.6, s.size * 2.6, 1.2);
+          ctx.drawImage(s.sprite, x - 0.6, y - s.size * 1.3, 1.2, s.size * 2.6);
+        }
+      }
+      ctx.globalAlpha = 1;
+      lastDraw = now;
+      lastScroll = window.scrollY;
+    }
+
+    // 30 frames a second is enough for a slow drift; scrolling gets every frame.
+    function loop(now) {
+      if (still.matches) return;
+      if (now - lastDraw > 31 || window.scrollY !== lastScroll) draw(now);
+      requestAnimationFrame(loop);
+    }
+
+    resize();
+    document.body.classList.add('nest-stars-on');
+    window.addEventListener('resize', resize, { passive: true });
+    if (still.addEventListener) still.addEventListener('change', function () { draw(performance.now()); requestAnimationFrame(loop); });
+    requestAnimationFrame(loop);
+  })();
+  </script>
+
+  <div class="site-shell" id="top">
+    <header class="nav-wrap">
+      <div class="container">
+        <nav class="nav" aria-label="Primary navigation">
+          <a class="brand" href="../../index.html#top" aria-label="Nest home">
+            <span class="brand-logo-frame"><img src="../../assets/logos/nest-lockup-white.webp" alt="" width="2000" height="2000" decoding="async" /></span>
+          </a>
+          <div class="nav-links">
+            <a href="../../index.html#top">Home</a>
+            <a href="../why-nest.html">Why Nest</a>
+            <a href="../../index.html#services">What We Do</a>
+            <a href="../../index.html#how">How We Work</a>
+            <a href="../insights.html" aria-current="page">Insights</a>
+            <a href="../team.html">Meet the Team</a>
+          </div>
+          <a class="button primary" href="../book.html">Book a Call</a>
+          <button class="menu-toggle" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobileMenu"><span></span></button>
+        </nav>
+        <div class="mobile-menu" id="mobileMenu">
+          <a href="../../index.html#top">Home</a>
+          <a href="../why-nest.html">Why Nest</a>
+          <a href="../../index.html#services">What We Do</a>
+          <a href="../../index.html#how">How We Work</a>
+          <a href="../insights.html" aria-current="page">Insights</a>
+          <a href="../team.html">Meet the Team</a>
+          <a class="mobile-cta" href="../book.html">Book a Call</a>
+        </div>
+      </div>
+    </header>
+
+<main class="story-page a7 a3">
+<header class="article-hero split"><div><nav class="crumbs" aria-label="Breadcrumb"><a href="../../index.html">Home</a><span aria-hidden="true">/</span><a href="../insights.html">Insights</a><span aria-hidden="true">/</span><span aria-current="page">Talk to your players, but don't promise what you can't ship</span></nav><h1>Talk to your players, but don't promise what you can't ship</h1><p class="dek">Share often. Save the date for when the work is nearly done.</p><p class="meta"><span>Community Operations</span><span>By Nest</span><time datetime="2026-12-25">25 December 2026</time><span>2 min read</span></p></div>
+<div class="hw" aria-hidden="true"><p class="hw-top"># announcements</p><div class="hw-big"><img class="av " src="../../assets/discord/koda.webp" alt="" width="48" height="48"><p><b>Developer</b>Mobile is coming <s>in 10 days</s> <em>when it's ready. You'll hear it here first.</em></p></div></div></header>
+<section class="scene "><h2>To players, you're close to a god.</h2><figure class="fig " aria-label="A player suggests an idea, a developer replies, and the idea appears in the patch notes with the player&#x27;s name." data-reveal><div class="story"><div class="st s1"><div class="dc "><div class="ch"># feedback</div><div class="ms"><div class="m "><img src="../../assets/discord/lunaa.webp" alt="" width="36" height="36"><div><b>lunaa</b><p>what if the lantern scared off the moths</p></div></div></div></div></div><div class="st s2"><div class="dc "><div class="ch"># feedback</div><div class="ms"><div class="m "><img src="../../assets/discord/koda.webp" alt="" width="36" height="36"><div><b>Developer</b><p>Love this. No promises, but I&#39;m trying it this week.</p></div></div></div></div></div><div class="st s3"><div class="dc "><div class="ch"># patch-notes</div><div class="ms"><div class="m "><img src="../../assets/discord/nova.webp" alt="" width="36" height="36"><div><b>Studio</b><p>Moths now avoid lantern light. Idea by <span class=lk>@lunaa</span>.<span class=res aria-hidden=true><span class="re" style="--c:#ffc861"><svg class="" viewBox="0 0 16 16" aria-hidden="true" focusable="false" ><path d="M8 1l2 4.6 5 .5-3.8 3.3 1.1 4.9L8 11.7l-4.3 2.6 1.1-4.9L1 6.1l5-.5z"/></svg>24</span><span class="re" style="--c:#ff8f7a"><svg class="" viewBox="0 0 16 16" aria-hidden="true" focusable="false" ><path d="M8 1l2 4.6 5 .5-3.8 3.3 1.1 4.9L8 11.7l-4.3 2.6 1.1-4.9L1 6.1l5-.5z"/></svg>11</span><span class="re" style="--c:#b196ff"><svg class="" viewBox="0 0 16 16" aria-hidden="true" focusable="false" ><path d="M8 1l2 4.6 5 .5-3.8 3.3 1.1 4.9L8 11.7l-4.3 2.6 1.1-4.9L1 6.1l5-.5z"/></svg>8</span></span></p></div></div></div></div></div></div></figure></section><section class="scene"><h2>So give them an AMA.</h2><figure class="fig" aria-label="During an AMA the developer answers a question about hard mode and explains why the dash was removed. Afterwards players say they feel heard and ask for another." data-reveal><div class="two"><div><h3 class="lab">For one hour</h3><div class="dc"><div class="ch stage"><span>Live</span>Ask the developer anything</div><div class="ms"><div class="m "><img src="../../assets/discord/kairo.webp" alt="" width="36" height="36" loading="lazy" decoding="async"><div><b>kairo</b><small></small><p>will there be a hard mode?</p></div></div><div class="m mod"><img src="../../assets/discord/koda.webp" alt="" width="36" height="36" loading="lazy" decoding="async"><div><b>Developer</b><small></small><p>I'm playing it right now. No date yet.</p></div></div><div class="m "><img src="../../assets/discord/vex.webp" alt="" width="36" height="36" loading="lazy" decoding="async"><div><b>vex</b><small></small><p>why did you kill the dash</p></div></div><div class="m mod"><img src="../../assets/discord/koda.webp" alt="" width="36" height="36" loading="lazy" decoding="async"><div><b>Developer</b><small></small><p>It broke half the levels. I miss it too.</p></div></div></div></div></div><div><h3 class="lab">For weeks after</h3><div class="dc"><div class="ch"># general</div><div class="ms"><div class="m "><img src="../../assets/discord/kairo.webp" alt="" width="36" height="36" loading="lazy" decoding="async"><div><b>kairo</b><small>That night</small><p>THE DEV ANSWERED MY QUESTION</p></div></div><div class="m "><img src="../../assets/discord/vex.webp" alt="" width="36" height="36" loading="lazy" decoding="async"><div><b>vex</b><small>That night</small><p>ok the dash thing makes sense now</p></div></div><div class="m "><img src="../../assets/discord/lunaa.webp" alt="" width="36" height="36" loading="lazy" decoding="async"><div><b>lunaa</b><small>Next day</small><p>cant believe they just sat there and talked to us</p></div></div><div class="m "><img src="../../assets/discord/otto.webp" alt="" width="36" height="36" loading="lazy" decoding="async"><div><b>otto</b><small>Next week</small><p>when is the next one??</p></div></div></div></div></div></div></figure><ul class="gains"><li>Players meet a person, not a studio.</li><li>Rumours get a real answer.</li><li>You hear what worries them first.</li></ul></section><section class="scene "><h2>But a missed date hurts for weeks.</h2><p class="lead">We've seen it: "in 10 days" slowly became "soon".</p><figure class="fig " aria-label="Over eight weeks a promise of ten days turns into soon and players give up. A plain delay notice is the better post." data-reveal><div class="soon"><div class="dc"><div class="ch"># general</div><ol class="weeks"><li class="w1"><span class="wk">Week 1</span><div class="m "><img src="../../assets/discord/koda.webp" alt="" width="36" height="36"><div><b>Developer</b><small>#general</small><p>mobile version is out in 10 days</p></div></div></li><li class="w2 gap"><span class="wk empty" aria-hidden="true"></span></li><li class="w3"><span class="wk">Week 3</span><div class="m "><img src="../../assets/discord/pixl.webp" alt="" width="36" height="36"><div><b>pixl</b><p>is mobile out yet?</p></div></div><div class="m "><img src="../../assets/discord/koda.webp" alt="" width="36" height="36"><div><b>Developer</b><p>soon</p></div></div></li><li class="w4 gap"><span class="wk empty" aria-hidden="true"></span></li><li class="w5"><span class="wk">Week 5</span><div class="m "><img src="../../assets/discord/toasty.webp" alt="" width="36" height="36"><div><b>Junior mod</b><p>update from the dev: soon</p></div></div></li><li class="w6 gap"><span class="wk empty" aria-hidden="true"></span></li><li class="w7 gap"><span class="wk empty" aria-hidden="true"></span></li><li class="w8"><span class="wk">Week 8</span><div class="m "><img src="../../assets/discord/pixl.webp" alt="" width="36" height="36"><div><b>pixl</b><p>so no mobile then</p></div></div></li></ol></div><div class="instead"><h3 class="lab">What to post instead</h3><div class="dc bright"><div class="ch"># announcements</div><div class="ms"><div class="m "><img src="../../assets/discord/koda.webp" alt="" width="36" height="36"><div><b>Developer</b><p>Mobile is delayed. The controls need more work. I don't have a date, and I'll tell you when I do.</p></div></div></div></div></div></div></figure></section><section class="scene"><h2>When you have news, share it like this.</h2><figure class="fig" aria-label="Three rules for sharing news. The developer says it, not a junior mod. It goes in announcements, not general chat. If there is no date, say so instead of soon." data-reveal><ol class="cases"><li class=""><h3>Who says it?<span>The dev, not a junior mod.</span></h3><div class="dc"><div class="ms"><div class="m nope"><img src="../../assets/discord/toasty.webp" alt="" width="36" height="36" loading="lazy" decoding="async"><div><b>Junior mod</b><small></small><p>update from the dev: no mobile this year</p></div></div><div class="m mod"><img src="../../assets/discord/koda.webp" alt="" width="36" height="36" loading="lazy" decoding="async"><div><b>Developer</b><small></small><p>Mobile won't make it this year. I wanted you to hear it from me.</p></div></div></div></div></li><li class=""><h3>Where?<span>Announcements, not general.</span></h3><div class="dc"><div class="ms"><div class="m nope"><img src="../../assets/discord/koda.webp" alt="" width="36" height="36" loading="lazy" decoding="async"><div><b>Developer</b><small>#general</small><p>oh btw servers are down tonight</p></div></div><div class="m mod"><img src="../../assets/discord/koda.webp" alt="" width="36" height="36" loading="lazy" decoding="async"><div><b>Developer</b><small>#announcements</small><p>Servers are down tonight, 8 to 9 PM. Your saves are safe.</p></div></div></div></div></li><li class=""><h3>No date yet?<span>Say so. Never "soon".</span></h3><div class="dc"><div class="ms"><div class="m "><img src="../../assets/discord/lunaa.webp" alt="" width="36" height="36" loading="lazy" decoding="async"><div><b>lunaa</b><small></small><p>when is the new map out?</p></div></div><div class="m nope"><img src="../../assets/discord/koda.webp" alt="" width="36" height="36" loading="lazy" decoding="async"><div><b>Developer</b><small></small><p>soon</p></div></div><div class="m mod"><img src="../../assets/discord/koda.webp" alt="" width="36" height="36" loading="lazy" decoding="async"><div><b>Developer</b><small></small><p>No date yet. I'll tell you when there is one.</p></div></div></div></div></li></ol></figure></section><section class="scene "><h2>Three hard things, said plainly</h2><figure class="fig " aria-label="Three ready to use developer messages: not fixed yet, late, and no." data-reveal><ul class="hard"><li style="--c:#ffc861"><h3>Not fixed yet</h3><div class="say m"><img src="../../assets/discord/koda.webp" alt="" width="36" height="36"><p id="say0">We've seen this. We can't reproduce it yet, so tell us your device and what you were doing.</p></div><button type="button" class="copy " data-copy="#say0">Copy</button></li><li style="--c:#ff8f7a"><h3>Late</h3><div class="say m"><img src="../../assets/discord/koda.webp" alt="" width="36" height="36"><p id="say1">This is delayed. The save system needs more work than we planned.</p></div><button type="button" class="copy " data-copy="#say1">Copy</button></li><li style="--c:#b196ff"><h3>No</h3><div class="say m"><img src="../../assets/discord/koda.webp" alt="" width="36" height="36"><p id="say2">We're not doing this. It would split matchmaking and make everyone wait longer.</p></div><button type="button" class="copy " data-copy="#say2">Copy</button></li></ul></figure></section><section class="run" aria-labelledby="nest-h"><div class="run-top"><div><h2 id="nest-h">We'll help you say the hard things well.</h2><div class="nest-links"><a class="button primary" href="../book.html">Book a free call</a><a class="text-link" href="../../index.html#services">See what we do</a></div><p class="free">Free 30-minute call. You keep a written audit of your server.</p></div><div class="said" aria-hidden="true"><p><img class="av " src="../../assets/discord/pixl.webp" alt="" width="48" height="48"><span>any news on mobile?</span></p><p><img class="av y" src="../../assets/discord/koda.webp" alt="" width="48" height="48"><span>no date yet, controls come first</span></p><p><img class="av " src="../../assets/discord/pixl.webp" alt="" width="48" height="48"><span>fair, thanks for telling us</span></p></div></div>
+<ol><li><h3>We bring you the questions worth answering.</h3></li><li><h3>We help you word delays and hard answers.</h3></li><li><h3>We plan your AMAs and collect the questions.</h3></li></ol><p class="run-note">Looking after the server is part of every plan.</p></section><section class="act"><h2>Clear your open promises</h2><ol class="steps"><li>Search your server for "soon" and "next week".</li><li>Post what's true today for each one.</li><li>Post it under the developer's own name.</li></ol></section><div class="end"><section class="faq"><h2>Quick questions</h2><details name="quick-questions" open><summary><img class="asker" src="../../assets/discord/pixl.webp" alt="" width="44" height="44" loading="lazy" decoding="async"><h3>Should developers talk to players directly?</h3></summary><p>Yes. A developer's own answer builds more trust than one passed on by a moderator. A short, regular slot is easier to keep than good intentions.</p></details>
+<details name="quick-questions"><summary><img class="asker" src="../../assets/discord/pixl.webp" alt="" width="44" height="44" loading="lazy" decoding="async"><h3>Do AMAs really make a difference?</h3></summary><p>We think they're one of the best ways to build trust, because players hear straight from the person who makes the game. One developer who runs regular Q&amp;As says it makes players see you as <a href="https://www.gamedeveloper.com/game-platforms/quick-dev-insights-04---building-a-community---dan-walters" rel="noopener">"a real person and less of a faceless punching bag"</a>.</p></details><details name="quick-questions"><summary><img class="asker" src="../../assets/discord/lunaa.webp" alt="" width="44" height="44" loading="lazy" decoding="async"><h3>What if we have to miss a date?</h3></summary><p>Say so before the date arrives, in the same place you announced it, with the reason. Give a new date only if the work is nearly done.</p></details>
+<details name="quick-questions"><summary><img class="asker" src="../../assets/discord/mochi.webp" alt="" width="44" height="44" loading="lazy" decoding="async"><h3>Is it risky to share a roadmap?</h3></summary><p>It can be. In 2022, Star Citizen <a href="https://www.pcgamer.com/star-citizen-is-reworking-its-roadmap-to-avoid-distractions-caused-by-unhappy-players" rel="noopener">stopped showing features more than a quarter ahead</a> because players read "tentative" as a promise.</p></details>
+<details name="quick-questions"><summary><img class="asker" src="../../assets/discord/otto.webp" alt="" width="44" height="44" loading="lazy" decoding="async"><h3>Where should game updates be posted?</h3></summary><p>In your announcements channel, by the developer or the studio. News dropped in general chat gets lost, and nobody can tell later what was said.</p></details>
+</section><nav class="more" aria-labelledby="keep-reading"><h2 id="keep-reading">Keep reading</h2><a class="more-card" href="first-24-hours-after-a-bad-update.html"><img src="../../assets/insights/first-24-hours-after-a-bad-update.webp" alt="" width="720" height="360" loading="lazy" decoding="async"><span>What to do in the first 24 hours after a bad update</span></a><a class="more-card" href="how-to-keep-your-server-alive-between-updates.html"><img src="../../assets/insights/how-to-keep-your-server-alive-between-updates.webp" alt="" width="720" height="360" loading="lazy" decoding="async"><span>How to keep your server alive between updates</span></a><a class="more-link all" href="../insights.html#library">Back to all insights</a></nav></div>
+<section class="subscribe" aria-labelledby="subscribe-h"><div><h2 id="subscribe-h">Liked this? Get the next one.</h2>
+<form class="sub-form" method="post" novalidate><label for="sub-email">Your email</label><div class="sub-row"><input id="sub-email" name="email" type="email" autocomplete="email" inputmode="email" maxlength="254" placeholder="you@studio.com" aria-describedby="sub-msg" required><button type="submit">Subscribe</button></div><div class="sub-trap" aria-hidden="true"><label>Leave this empty<input name="website" tabindex="-1" autocomplete="off"></label></div></form>
+<p class="sub-msg" id="sub-msg" role="status">New articles only. Leave any time.</p>
+<p class="sub-nojs"><a href="mailto:vitteshgoel@gonextgrowth.com?subject=Add%20me%20to%20the%20Nest%20mailing%20list">Email us to join the list</a></p></div>
+<div class="sub-mail" aria-hidden="true"><p><span><img src="../../assets/logos/nest-lockup-white.webp" alt="" width="2000" height="2000" loading="lazy" decoding="async"></span><b>Nest</b><small>New article</small></p><img src="../../assets/insights/how-unusual-partnerships-bring-communities-together.webp" alt="" width="720" height="360" loading="lazy" decoding="async"><strong>How unusual partnerships bring two communities together</strong></div></section>
+</main>
+
+    <footer class="footer" id="footer">
+      <div class="container">
+        <div class="footer-grid">
+          <div class="footer-brand">
+            <a class="brand" href="../../index.html#top" aria-label="Nest home"><span class="brand-logo-frame"><img src="../../assets/logos/nest-lockup-white.webp" alt="" width="2000" height="2000" decoding="async" /></span></a>
+            <p>Community operations and player intelligence for game studios.</p>
+          </div>
+          <div>
+            <h2 class="footer-heading">Services</h2>
+            <div class="footer-links">
+              <a href="../../index.html#services">Community Operations</a>
+              <a href="../../index.html#services">Player Intelligence</a>
+              <a href="../../index.html#services">Launch &amp; Retention</a>
+              <a href="../../index.html#services">Nest Growth Lab</a>
+            </div>
+          </div>
+          <div>
+            <h2 class="footer-heading">Explore</h2>
+            <div class="footer-links">
+              <a href="../../index.html#top">Home</a>
+              <a href="../why-nest.html">Why Nest</a>
+              <a href="../insights.html" aria-current="page">Insights</a>
+              <a href="../team.html">Meet the Team</a>
+              <a href="../../index.html#how">How We Work</a>
+            </div>
+          </div>
+          <div>
+            <h2 class="footer-heading">Company</h2>
+            <div class="footer-links">
+              <a href="../book.html">Book a Call</a>
+              <a href="../privacy.html">Privacy</a>
+              <a href="https://www.linkedin.com/company/nestgrowth-community" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+            </div>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <span>© <span data-current-year>2026</span> Nest. Make your game community matter.</span>
+          <a href="#top">Back to top ↑</a>
+        </div>
+      </div>
+    </footer>
+  </div>
+  <script src="../../js/insight-article.js"></script>
+</body>
+</html>

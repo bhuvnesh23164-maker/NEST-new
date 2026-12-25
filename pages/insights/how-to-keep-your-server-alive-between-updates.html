@@ -1,0 +1,637 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>How to keep your server alive between updates | Nest</title>
+  <meta name="description" content="Run one small event every week, on the same day, and design it so players deal with each other instead of only with the host. A weekly habit keeps a server going better than one big event you can't repeat." />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <meta name="theme-color" content="#05050a" />
+  <link rel="canonical" href="https://nestgrowth.org/pages/insights/how-to-keep-your-server-alive-between-updates.html" />
+  <link rel="icon" type="image/webp" href="../../assets/logos/galaxy-gradient.webp" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Nest" />
+  <meta property="og:locale" content="en_US" />
+  <meta property="og:url" content="https://nestgrowth.org/pages/insights/how-to-keep-your-server-alive-between-updates.html" />
+  <meta property="og:title" content="How to keep your server alive between updates" />
+  <meta property="og:description" content="Run one small event every week, on the same day, and design it so players deal with each other instead of only with the host. A weekly habit keeps a server going better than one big event you can&#x27;t repeat." />
+  <meta property="og:image" content="https://nestgrowth.org/assets/insights/how-to-keep-your-server-alive-between-updates.webp" />
+  <meta property="og:image:secure_url" content="https://nestgrowth.org/assets/insights/how-to-keep-your-server-alive-between-updates.webp" />
+  <meta property="og:image:type" content="image/webp" />
+  <meta property="og:image:width" content="720" />
+  <meta property="og:image:height" content="360" />
+  <meta property="og:image:alt" content="How to keep your server alive between updates" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="How to keep your server alive between updates" />
+  <meta name="twitter:description" content="Run one small event every week, on the same day, and design it so players deal with each other instead of only with the host. A weekly habit keeps a server going better than one big event you can&#x27;t repeat." />
+  <meta name="twitter:image" content="https://nestgrowth.org/assets/insights/how-to-keep-your-server-alive-between-updates.webp" />
+  <meta name="twitter:image:alt" content="How to keep your server alive between updates" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    /* No browser scroll bar, same as the home page. Scrolling itself is unchanged. */
+    html { scrollbar-width: none; background: #030306; }
+    html::-webkit-scrollbar { display: none; }
+    main { position: relative; z-index: 3; } /* above the footer's shadow, which otherwise darkens the last cards */
+  </style>
+  <link rel="stylesheet" href="../../css/insight-article.css" />
+<style id="nest-official-logo-standard">
+/* Official NEST lockup (from the co-founder's repo), cropped in a frame. Wider NEST letter spacing, bigger than the old inline mark. */
+.nav .brand, .brand { display:inline-flex; align-items:center; flex:0 0 auto; line-height:0; gap:0; }
+.brand-logo-frame { position:relative; display:block; width:clamp(66px,5.28vw,74.4px); margin-left:8px; aspect-ratio:2.6416; flex:0 0 auto; overflow:hidden; line-height:0; }
+.brand-logo-frame img { position:absolute; display:block; width:167.5%; max-width:none; height:auto; left:-34.3%; top:-172.4%; object-fit:contain; margin:0; padding:0; }
+@media (max-width:640px){ .brand-logo-frame { width:64.8px; } }
+</style>
+  <style id="nest-footer">
+    /* Same footer as every other page. */
+    .footer { position: relative; z-index: 2; padding: 53px 0 30px; background: #08080f; border-top: 1px solid rgba(255,255,255,.065); }
+    .footer-grid { display: grid; grid-template-columns: 1.3fr repeat(3,1fr); gap: 36px; }
+    .footer-brand p { max-width: 230px; margin: 15px 0 0; color: #88889d; font-size: 12px; line-height: 1.7; }
+    .footer-heading { margin: 0 0 17px; color: #818195; font-size: 10px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; }
+    .footer-links { display: grid; gap: 12px; }
+    .footer-links a, .footer-links span { color: #c0c0ce; font-size: 12px; transition: color .2s ease; }
+    .footer-links a:hover { color: #fff; }
+    .footer-bottom { display: flex; align-items: center; justify-content: space-between; gap: 20px; margin-top: 50px; padding-top: 20px; border-top: 1px solid rgba(255,255,255,.07); color: #8f8fa6; font-size: 11px; }
+    .footer-bottom a { color: #a5a5b6; }
+    @media (max-width: 900px) {
+      .footer-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+      .footer-links { gap: 0; }
+      .footer-links a { display: flex; align-items: center; min-height: 44px; font-size: 14px; }
+      .footer-bottom a { display: inline-flex; align-items: center; min-height: 44px; }
+    }
+    @media (max-width: 640px) {
+      .footer-grid { grid-template-columns: 1fr 1fr; gap: 30px 20px; }
+      .footer-brand { grid-column: 1 / -1; }
+      .footer-bottom { flex-direction: column; align-items: flex-start; margin-top: 36px; }
+    }
+  </style>
+  <style id="nest-mini-page-background-and-footer-standard">
+    /* Match the homepage's dark cosmic finish without adding its animated horizon. */
+    .footer .brand-logo-frame { width: 132px; margin-left: 0; }
+    .footer {
+      isolation: isolate;
+      background: #090910;
+    }
+    .footer::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 100%;
+      height: 240px;
+      z-index: -1;
+      pointer-events: none;
+      background: linear-gradient(
+        180deg,
+        rgba(3, 3, 6, 0) 0%,
+        #030306 68%,
+        #090910 100%
+      );
+    }
+
+    /* Homepage footer content is constrained to an 880px reading width. */
+    .footer-grid,
+    .footer-bottom {
+      width: min(880px, calc(100% - 40px));
+      margin-left: auto;
+      margin-right: auto;
+    }
+    @media (max-width: 640px) {
+      .footer-grid,
+      .footer-bottom { width: calc(100% - 24px); }
+    }
+  </style>
+  <style id="nest-final-homepage-alignment">
+    /* Match the homepage navigation's exact outer width, height and smoky fade. */
+    .site-shell > .nav-wrap {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      isolation: isolate;
+      width: 100%;
+      padding: 0 0 64px;
+      margin-bottom: -64px;
+      border: 0;
+      border-radius: 0;
+      backdrop-filter: none;
+      -webkit-backdrop-filter: none;
+      background: linear-gradient(
+        to bottom,
+        rgba(5, 5, 10, 0.96) 0%,
+        rgba(5, 5, 10, 0.92) 30%,
+        rgba(5, 5, 11, 0.78) 48%,
+        rgba(5, 5, 11, 0.55) 62%,
+        rgba(5, 5, 11, 0.30) 76%,
+        rgba(5, 5, 11, 0.12) 88%,
+        rgba(5, 5, 10, 0) 100%
+      );
+      pointer-events: none;
+    }
+
+    .site-shell > .nav-wrap::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 35%, transparent 100%);
+      mask-image: linear-gradient(to bottom, #000 0%, #000 35%, transparent 100%);
+    }
+
+    .site-shell > .nav-wrap::after { display: none; }
+
+    .site-shell > .nav-wrap > .container {
+      position: relative;
+      z-index: 2;
+      width: min(1500px, calc(100% - 64px));
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .site-shell > .nav-wrap .nav {
+      min-height: 68px;
+      height: 68px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0;
+      padding: 0;
+      border: 0;
+      border-radius: 0;
+      background: transparent;
+      box-shadow: none;
+      pointer-events: auto;
+    }
+
+    /* Current homepage logo frame: half-sized lockup, original crop and 8px offset. */
+    .site-shell > .nav-wrap .brand-logo-frame {
+      position: relative;
+      display: block;
+      width: clamp(66px, 5.28vw, 74.4px);
+      margin-left: 8px;
+      aspect-ratio: 2.6416;
+      flex: 0 0 auto;
+      overflow: hidden;
+      line-height: 0;
+    }
+    .site-shell > .nav-wrap .brand-logo-frame img {
+      position: absolute;
+      display: block;
+      width: 167.5%;
+      max-width: none;
+      height: auto;
+      left: -34.3%;
+      top: -172.4%;
+      object-fit: contain;
+      margin: 0;
+      padding: 0;
+    }
+
+    .site-shell > .nav-wrap .nav-links {
+      display: flex;
+      gap: clamp(18px, 1.7vw, 26px);
+      align-items: center;
+      margin-left: auto;
+      margin-right: 16px;
+    }
+    .site-shell > .nav-wrap .nav-links a {
+      color: #b8b8c5;
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: -0.01em;
+      transition: color .2s ease;
+      white-space: nowrap;
+    }
+    .site-shell > .nav-wrap .nav-links a:hover,
+    .site-shell > .nav-wrap .nav-links a[aria-current="page"] { color: #fff; }
+    /* Active page is indicated by colour only, matching the homepage's restrained nav. */
+    .site-shell > .nav-wrap .nav-links a[aria-current="page"]::after { display: none; }
+
+    .site-shell > .nav-wrap .nav > .button {
+      min-height: 36px;
+      padding: 8px 13px;
+      font-size: 11.5px;
+      letter-spacing: -0.01em;
+      pointer-events: auto;
+    }
+    .site-shell > .nav-wrap .nav > .button.primary {
+      background: linear-gradient(135deg, rgba(155,124,255,.96), rgba(88,182,255,.92));
+      border-color: transparent;
+      box-shadow: 0 12px 36px rgba(117,115,255,.26);
+    }
+    .site-shell > .nav-wrap .nav > .button.primary:hover {
+      box-shadow: 0 16px 44px rgba(117,115,255,.38);
+    }
+
+    .site-shell > .nav-wrap .menu-toggle {
+      display: none;
+      width: 38px;
+      height: 38px;
+      padding: 0;
+      border: 1px solid rgba(255,255,255,.16);
+      border-radius: 50%;
+      background: rgba(255,255,255,.045);
+      cursor: pointer;
+      pointer-events: auto;
+    }
+    .site-shell > .nav-wrap .menu-toggle span,
+    .site-shell > .nav-wrap .menu-toggle::before,
+    .site-shell > .nav-wrap .menu-toggle::after {
+      content: "";
+      display: block;
+      width: 15px;
+      height: 1px;
+      margin: 4px auto;
+      background: #fff;
+    }
+
+    .site-shell > .nav-wrap .mobile-menu {
+      display: none;
+      position: absolute;
+      top: 64px;
+      right: 0;
+      left: auto;
+      z-index: 80;
+      width: min(310px, calc(100vw - 32px));
+      padding: 12px;
+      border: 1px solid rgba(255,255,255,.12);
+      border-radius: 17px;
+      background: rgba(9,9,17,.97);
+      box-shadow: 0 22px 55px rgba(0,0,0,.42);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      pointer-events: auto;
+    }
+    .site-shell > .nav-wrap .mobile-menu.open { display: grid; }
+    .site-shell > .nav-wrap .mobile-menu a {
+      display: block;
+      padding: 12px;
+      border-radius: 9px;
+      color: #c8c8d8;
+      font-size: 12px;
+    }
+    .site-shell > .nav-wrap .mobile-menu a:hover,
+    .site-shell > .nav-wrap .mobile-menu a[aria-current="page"] {
+      background: rgba(255,255,255,.055);
+      color: #fff;
+    }
+    .site-shell > .nav-wrap .mobile-menu .mobile-cta {
+      margin-top: 6px;
+      text-align: center;
+      background: linear-gradient(135deg,#9b7cff,#58b6ff);
+      color: #fff;
+      font-weight: 700;
+    }
+
+    @media (max-width: 1000px) {
+      .site-shell > .nav-wrap > .container {
+        position: relative;
+        width: min(1500px, calc(100% - 40px));
+      }
+      .site-shell > .nav-wrap .nav-links { display: none; }
+      .site-shell > .nav-wrap .menu-toggle { display: block; margin-left: 0; }
+      .site-shell > .nav-wrap .nav > .button { display: inline-flex; }
+    }
+    @media (max-width: 640px) {
+      .site-shell > .nav-wrap > .container { width: calc(100% - 28px); }
+      .site-shell > .nav-wrap .nav { min-height: 60px; height: 60px; }
+      .site-shell > .nav-wrap .brand-logo-frame { width: 64.8px; }
+      .site-shell > .nav-wrap .nav > .button {
+        min-height: 34px;
+        padding: 7px 11px;
+        font-size: 10.5px;
+      }
+    }
+  </style>
+  <script type="application/ld+json" id="nest-article-schema">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "BlogPosting",
+        "headline": "How to keep your server alive between updates",
+        "description": "Run one small event every week, on the same day, and design it so players deal with each other instead of only with the host. A weekly habit keeps a server going better than one big event you can't repeat.",
+        "datePublished": "2026-12-25",
+        "dateModified": "2026-12-25",
+        "author": {
+          "@type": "Organization",
+          "@id": "https://nestgrowth.org/#organization",
+          "name": "Nest",
+          "sameAs": ["https://www.linkedin.com/company/nestgrowth-community"],
+          "url": "https://nestgrowth.org/",
+          "logo": "https://nestgrowth.org/assets/logos/nest-lockup-white.webp"
+        },
+        "publisher": {
+          "@type": "Organization",
+          "@id": "https://nestgrowth.org/#organization",
+          "name": "Nest",
+          "url": "https://nestgrowth.org/",
+          "logo": "https://nestgrowth.org/assets/logos/nest-lockup-white.webp"
+        },
+        "articleSection": "Community Operations",
+        "mainEntityOfPage": "https://nestgrowth.org/pages/insights/how-to-keep-your-server-alive-between-updates.html",
+        "@id": "https://nestgrowth.org/pages/insights/how-to-keep-your-server-alive-between-updates.html#article",
+        "url": "https://nestgrowth.org/pages/insights/how-to-keep-your-server-alive-between-updates.html",
+        "image": "https://nestgrowth.org/assets/insights/how-to-keep-your-server-alive-between-updates.webp",
+        "inLanguage": "en",
+        "isPartOf": {
+          "@id": "https://nestgrowth.org/pages/insights.html#webpage"
+        }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Home",
+            "item": "https://nestgrowth.org/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Insights",
+            "item": "https://nestgrowth.org/pages/insights.html"
+          },
+          {
+            "@type": "ListItem",
+            "position": 3,
+            "name": "How to keep your server alive between updates",
+            "item": "https://nestgrowth.org/pages/insights/how-to-keep-your-server-alive-between-updates.html"
+          }
+        ],
+        "@id": "https://nestgrowth.org/pages/insights/how-to-keep-your-server-alive-between-updates.html#breadcrumb"
+      },
+      {
+        "@type": "FAQPage",
+        "@id": "https://nestgrowth.org/pages/insights/how-to-keep-your-server-alive-between-updates.html#faq",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "How do I keep a Discord server active with no updates?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Pick one day and run something small on it every week. Screenshot votes, team challenges and events hosted by regulars all work without new content in the game."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How often should a game community run events?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Weekly is a good rhythm if you can keep it. A smaller event you never miss beats a big one you cancel."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How do I know if an event worked?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Look at the next day. If people are still arguing over the result or asking when the next one is, it worked. Sign-up numbers alone can mislead you."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Who should host the events?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Start yourself, then hand some to regulars. A calendar that depends on one tired person stops when that person gets busy."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+
+</head>
+<body>
+  <!-- NEST STARFIELD: moving background stars. Same block on every page. -->
+  <style id="nest-starfield-style">
+    /* The colour shown when the page is pulled past its top or end. Matched to the header and footer. */
+    html { background-color: #08080e; }
+    #nestStars { position: fixed; top: 0; left: 0; z-index: 0; width: 100%; height: 100vh; height: 100lvh; pointer-events: none; }
+    /* The original static stars stay as a fallback if the canvas cannot run. */
+    body.nest-stars-on::before { display: none; }
+  </style>
+  <canvas id="nestStars" aria-hidden="true"></canvas>
+  <script id="nest-starfield">
+  (function () {
+    'use strict';
+    const DENSITY = 1.3;  // clearly visible stars, compared with the original background (1 = original)
+    const DUST = 1.8;     // very faint distant stars for each visible one
+    const SPEED = 1;      // drift speed (0 = no drift)
+
+    const canvas = document.getElementById('nestStars');
+    const ctx = canvas && canvas.getContext('2d');
+    if (!ctx) return;
+    const still = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const ORIGINAL_PER_PIXEL = 2.81e-5;
+
+    // Star colours from hot blue to cool red, roughly as often as the eye sees them.
+    const COLOURS = [
+      [0.30, '172,198,255'], [0.64, '242,245,255'], [0.84, '255,240,216'], [0.95, '255,208,158'], [1, '255,174,140']
+    ];
+    const sprites = COLOURS.map(function (entry) {
+      const c = document.createElement('canvas');
+      c.width = c.height = 48;
+      const g = c.getContext('2d');
+      const grad = g.createRadialGradient(24, 24, 0, 24, 24, 24);
+      grad.addColorStop(0, 'rgba(255,255,255,1)');
+      grad.addColorStop(0.24, 'rgba(' + entry[1] + ',.95)');
+      grad.addColorStop(0.42, 'rgba(' + entry[1] + ',.24)');
+      grad.addColorStop(1, 'rgba(' + entry[1] + ',0)');
+      g.fillStyle = grad;
+      g.fillRect(0, 0, 48, 48);
+      return c;
+    });
+
+    // Seeded, so the same sky appears on every visit and every page.
+    let seed = 20261224;
+    function rand() {
+      seed = (seed + 0x6D2B79F5) | 0;
+      let t = Math.imul(seed ^ (seed >>> 15), 1 | seed);
+      t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    }
+
+    // Uneven like a real sky: denser along a soft diagonal band.
+    function place() {
+      for (let i = 0; i < 8; i++) {
+        const x = rand(), y = rand();
+        const d = (y - (0.86 - 0.72 * x)) / 0.2;
+        if (rand() < 0.42 + 0.58 * Math.exp(-d * d)) return [x, y];
+      }
+      return [rand(), rand()];
+    }
+
+    function makeStar(faint) {
+      const p = place();
+      const pick = rand();
+      const mag = Math.pow(rand(), 3);            // many dim stars, few bright ones
+      const depth = faint ? rand() * 0.35 : 0.25 + 0.75 * rand();
+      const flickers = !faint && rand() < 0.45;
+      return {
+        x: p[0], y: p[1],
+        sprite: sprites[COLOURS.findIndex(function (c) { return pick <= c[0]; })],
+        size: faint ? 1.8 + rand() * 1.2 : 3.6 + mag * 5,
+        alpha: faint ? 0.10 + rand() * 0.16 : 0.44 + 0.2 * rand() + mag * 0.34,
+        spike: !faint && mag > 0.72,
+        speed: 0.5 + depth * depth * 4.2,         // pixels per second
+        lift: 0.008 + depth * depth * 0.05,       // scroll parallax
+        flicker: flickers ? 0.22 + rand() * 0.2 : 0.05,
+        rate: 0.5 + rand() * 1.5,
+        phase: rand() * 6.283
+      };
+    }
+
+    let W = 0, H = 0, dpr = 1, stars = [], lastDraw = -1e9, lastScroll = -1;
+
+    function resize() {
+      const w = canvas.clientWidth, h = canvas.clientHeight;
+      if (!w || !h || (w === W && Math.abs(h - H) < 2)) return;
+      W = w; H = h;
+      dpr = Math.min(window.devicePixelRatio || 1, 2, Math.sqrt(6e6 / (W * H)));
+      canvas.width = Math.round(W * dpr);
+      canvas.height = Math.round(H * dpr);
+      const clear = Math.round(W * H * ORIGINAL_PER_PIXEL * DENSITY);
+      seed = 20261224;
+      stars = [];
+      for (let i = 0; i < clear; i++) stars.push(makeStar(false));
+      for (let i = 0; i < clear * DUST; i++) stars.push(makeStar(true));
+      draw(performance.now());
+    }
+
+    function draw(now) {
+      const t = still.matches ? 0 : now * 0.001;
+      const scroll = still.matches ? 0 : window.scrollY;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx.clearRect(0, 0, W, H);
+      const spanX = W + 24, spanY = H + 24;
+      for (let i = 0; i < stars.length; i++) {
+        const s = stars[i];
+        const move = t * s.speed * SPEED;
+        const x = (((s.x * spanX - move) % spanX) + spanX) % spanX - 12;
+        const y = (((s.y * spanY + move * 0.22 - scroll * s.lift) % spanY) + spanY) % spanY - 12;
+        ctx.globalAlpha = s.alpha * (1 - s.flicker + s.flicker * Math.sin(t * s.rate + s.phase));
+        ctx.drawImage(s.sprite, x - s.size / 2, y - s.size / 2, s.size, s.size);
+        if (s.spike) {
+          ctx.globalAlpha *= 0.4;
+          ctx.drawImage(s.sprite, x - s.size * 1.3, y - 0.6, s.size * 2.6, 1.2);
+          ctx.drawImage(s.sprite, x - 0.6, y - s.size * 1.3, 1.2, s.size * 2.6);
+        }
+      }
+      ctx.globalAlpha = 1;
+      lastDraw = now;
+      lastScroll = window.scrollY;
+    }
+
+    // 30 frames a second is enough for a slow drift; scrolling gets every frame.
+    function loop(now) {
+      if (still.matches) return;
+      if (now - lastDraw > 31 || window.scrollY !== lastScroll) draw(now);
+      requestAnimationFrame(loop);
+    }
+
+    resize();
+    document.body.classList.add('nest-stars-on');
+    window.addEventListener('resize', resize, { passive: true });
+    if (still.addEventListener) still.addEventListener('change', function () { draw(performance.now()); requestAnimationFrame(loop); });
+    requestAnimationFrame(loop);
+  })();
+  </script>
+
+  <div class="site-shell" id="top">
+    <header class="nav-wrap">
+      <div class="container">
+        <nav class="nav" aria-label="Primary navigation">
+          <a class="brand" href="../../index.html#top" aria-label="Nest home">
+            <span class="brand-logo-frame"><img src="../../assets/logos/nest-lockup-white.webp" alt="" width="2000" height="2000" decoding="async" /></span>
+          </a>
+          <div class="nav-links">
+            <a href="../../index.html#top">Home</a>
+            <a href="../why-nest.html">Why Nest</a>
+            <a href="../../index.html#services">What We Do</a>
+            <a href="../../index.html#how">How We Work</a>
+            <a href="../insights.html" aria-current="page">Insights</a>
+            <a href="../team.html">Meet the Team</a>
+          </div>
+          <a class="button primary" href="../book.html">Book a Call</a>
+          <button class="menu-toggle" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobileMenu"><span></span></button>
+        </nav>
+        <div class="mobile-menu" id="mobileMenu">
+          <a href="../../index.html#top">Home</a>
+          <a href="../why-nest.html">Why Nest</a>
+          <a href="../../index.html#services">What We Do</a>
+          <a href="../../index.html#how">How We Work</a>
+          <a href="../insights.html" aria-current="page">Insights</a>
+          <a href="../team.html">Meet the Team</a>
+          <a class="mobile-cta" href="../book.html">Book a Call</a>
+        </div>
+      </div>
+    </header>
+
+<main class="story-page a7 a4">
+<header class="article-hero split"><div><nav class="crumbs" aria-label="Breadcrumb"><a href="../../index.html">Home</a><span aria-hidden="true">/</span><a href="../insights.html">Insights</a><span aria-hidden="true">/</span><span aria-current="page">How to keep your server alive between updates</span></nav><h1>How to keep your server alive between updates</h1><p class="dek">One small event every week beats one big one you can't repeat.</p><p class="meta"><span>Community Operations</span><span>By Nest</span><time datetime="2026-12-25">25 December 2026</time><span>2 min read</span></p></div>
+<div class="hw" aria-hidden="true"><p class="hw-top"># events</p><div class="hw-ev"><p class="hw-date">Thu<b>7 PM</b></p><div><h3>Teams night</h3><p class="hw-avs"><img class="av " src="../../assets/discord/lunaa.webp" alt="" width="48" height="48"><img class="av " src="../../assets/discord/otto.webp" alt="" width="48" height="48"><img class="av " src="../../assets/discord/rezz.webp" alt="" width="48" height="48"><img class="av " src="../../assets/discord/mochi.webp" alt="" width="48" height="48"><img class="av " src="../../assets/discord/blaze.webp" alt="" width="48" height="48"><img class="av " src="../../assets/discord/pixl.webp" alt="" width="48" height="48"></p></div></div><div class="hw-m "><img class="av " src="../../assets/discord/otto.webp" alt="" width="48" height="48"><p><b>otto</b>who's on my team tonight?</p></div><div class="hw-m "><img class="av " src="../../assets/discord/mochi.webp" alt="" width="48" height="48"><p><b>mochi</b>me. again</p></div></div></header>
+<section class="scene "><h2>One big night, then silence</h2><figure class="fig " aria-label="Over eight weeks, one big event makes a single tall peak then silence, while a small weekly event makes eight steady bumps." data-reveal><div class="beats"><h3 class="lab">One big event</h3><svg class="wipe" viewBox="0 0 800 128" preserveAspectRatio="none" aria-hidden="true" focusable="false" ><path class="axis" d="M0 118H800"/><path class="tick" d="M52 118v9"/><path class="tick" d="M152 118v9"/><path class="tick" d="M252 118v9"/><path class="tick" d="M352 118v9"/><path class="tick" d="M452 118v9"/><path class="tick" d="M552 118v9"/><path class="tick" d="M652 118v9"/><path class="tick" d="M752 118v9"/><path class="area" fill="#ff8f7a" d="M0 112C30 112 50 108 70 60S95 8 105 8S125 90 150 104S230 112 300 113S600 115 800 115V118H0Z"/><path class="curve" stroke="#ff8f7a" d="M0 112C30 112 50 108 70 60S95 8 105 8S125 90 150 104S230 112 300 113S600 115 800 115"/></svg><h3 class="lab">Something small every Thursday</h3><svg class="wipe" viewBox="0 0 800 128" preserveAspectRatio="none" aria-hidden="true" focusable="false" ><path class="axis" d="M0 118H800"/><path class="tick" d="M52 118v9"/><path class="tick" d="M152 118v9"/><path class="tick" d="M252 118v9"/><path class="tick" d="M352 118v9"/><path class="tick" d="M452 118v9"/><path class="tick" d="M552 118v9"/><path class="tick" d="M652 118v9"/><path class="tick" d="M752 118v9"/><path class="area" fill="#7cc4ff" d="M0 115L22 115C38 115 38 64 52 64S66 115 82 115L122 115C138 115 138 64 152 64S166 115 182 115L222 115C238 115 238 64 252 64S266 115 282 115L322 115C338 115 338 64 352 64S366 115 382 115L422 115C438 115 438 64 452 64S466 115 482 115L522 115C538 115 538 64 552 64S566 115 582 115L622 115C638 115 638 64 652 64S666 115 682 115L722 115C738 115 738 64 752 64S766 115 782 115L800 115V118H0Z"/><path class="curve" stroke="#7cc4ff" d="M0 115L22 115C38 115 38 64 52 64S66 115 82 115L122 115C138 115 138 64 152 64S166 115 182 115L222 115C238 115 238 64 252 64S266 115 282 115L322 115C338 115 338 64 352 64S366 115 382 115L422 115C438 115 438 64 452 64S466 115 482 115L522 115C538 115 538 64 552 64S566 115 582 115L622 115C638 115 638 64 652 64S666 115 682 115L722 115C738 115 738 64 752 64S766 115 782 115L800 115"/></svg></div></figure></section><section class="scene "><h2>Get players talking to each other.</h2><figure class="fig " aria-label="In a quiz every line runs between a player and the host. In teams, players connect within and between three groups." data-reveal><div class="two nets"><div><h3 class="lab">Quiz<span>Everyone answers the host</span></h3><svg class="net" viewBox="0 0 400 370" aria-hidden="true" focusable="false" ><g class="wipe-g"><g stroke="#8b8ca2" stroke-width="1.8"><path d="M200 190L200 40"/><path d="M200 190L296 75"/><path d="M200 190L348 164"/><path d="M200 190L330 265"/><path d="M200 190L251 331"/><path d="M200 190L149 331"/><path d="M200 190L70 265"/><path d="M200 190L52 164"/><path d="M200 190L104 75"/></g></g><clipPath id="quiz0"><circle cx="200" cy="40" r="23"/></clipPath><image href="../../assets/discord/lunaa.webp" x="177" y="17" width="46" height="46" clip-path="url(#quiz0)"/><circle cx="200" cy="40" r="25" fill="none" stroke="#55566a" stroke-width="3"/><clipPath id="quiz1"><circle cx="296" cy="75" r="23"/></clipPath><image href="../../assets/discord/blaze.webp" x="273" y="52" width="46" height="46" clip-path="url(#quiz1)"/><circle cx="296" cy="75" r="25" fill="none" stroke="#55566a" stroke-width="3"/><clipPath id="quiz2"><circle cx="348" cy="164" r="23"/></clipPath><image href="../../assets/discord/otto.webp" x="325" y="141" width="46" height="46" clip-path="url(#quiz2)"/><circle cx="348" cy="164" r="25" fill="none" stroke="#55566a" stroke-width="3"/><clipPath id="quiz3"><circle cx="330" cy="265" r="23"/></clipPath><image href="../../assets/discord/mochi.webp" x="307" y="242" width="46" height="46" clip-path="url(#quiz3)"/><circle cx="330" cy="265" r="25" fill="none" stroke="#55566a" stroke-width="3"/><clipPath id="quiz4"><circle cx="251" cy="331" r="23"/></clipPath><image href="../../assets/discord/pixl.webp" x="228" y="308" width="46" height="46" clip-path="url(#quiz4)"/><circle cx="251" cy="331" r="25" fill="none" stroke="#55566a" stroke-width="3"/><clipPath id="quiz5"><circle cx="149" cy="331" r="23"/></clipPath><image href="../../assets/discord/juniper.webp" x="126" y="308" width="46" height="46" clip-path="url(#quiz5)"/><circle cx="149" cy="331" r="25" fill="none" stroke="#55566a" stroke-width="3"/><clipPath id="quiz6"><circle cx="70" cy="265" r="23"/></clipPath><image href="../../assets/discord/rezz.webp" x="47" y="242" width="46" height="46" clip-path="url(#quiz6)"/><circle cx="70" cy="265" r="25" fill="none" stroke="#55566a" stroke-width="3"/><clipPath id="quiz7"><circle cx="52" cy="164" r="23"/></clipPath><image href="../../assets/discord/sav.webp" x="29" y="141" width="46" height="46" clip-path="url(#quiz7)"/><circle cx="52" cy="164" r="25" fill="none" stroke="#55566a" stroke-width="3"/><clipPath id="quiz8"><circle cx="104" cy="75" r="23"/></clipPath><image href="../../assets/discord/vex.webp" x="81" y="52" width="46" height="46" clip-path="url(#quiz8)"/><circle cx="104" cy="75" r="25" fill="none" stroke="#55566a" stroke-width="3"/><clipPath id="quiz9"><circle cx="200" cy="190" r="38"/></clipPath><image href="../../assets/discord/koda.webp" x="162" y="152" width="76" height="76" clip-path="url(#quiz9)"/><circle cx="200" cy="190" r="40" fill="none" stroke="#b196ff" stroke-width="3"/></svg></div><div><h3 class="lab">Teams<span>Everyone needs each other</span></h3><svg class="net" viewBox="0 0 400 370" aria-hidden="true" focusable="false" ><g class="wipe-g"><g stroke="#ff8f7a" stroke-width="2.6"><path d="M200 38L247 119"/><path d="M247 119L153 119"/><path d="M200 38L153 119"/></g><g stroke="#ffc861" stroke-width="2.6"><path d="M119 221L135 313"/><path d="M135 313L47 281"/><path d="M119 221L47 281"/></g><g stroke="#7cc4ff" stroke-width="2.6"><path d="M281 221L353 281"/><path d="M353 281L265 313"/><path d="M281 221L265 313"/></g><g stroke="#8b8ca2" stroke-width="1.5"><path d="M247 119L119 221"/><path d="M153 119L281 221"/><path d="M47 281L353 281"/><path d="M200 38L119 221"/><path d="M200 38L281 221"/><path d="M135 313L265 313"/></g></g><clipPath id="team0"><circle cx="200" cy="38" r="23"/></clipPath><image href="../../assets/discord/lunaa.webp" x="177" y="15" width="46" height="46" clip-path="url(#team0)"/><circle cx="200" cy="38" r="25" fill="none" stroke="#ff8f7a" stroke-width="3"/><clipPath id="team1"><circle cx="247" cy="119" r="23"/></clipPath><image href="../../assets/discord/blaze.webp" x="224" y="96" width="46" height="46" clip-path="url(#team1)"/><circle cx="247" cy="119" r="25" fill="none" stroke="#ff8f7a" stroke-width="3"/><clipPath id="team2"><circle cx="153" cy="119" r="23"/></clipPath><image href="../../assets/discord/otto.webp" x="130" y="96" width="46" height="46" clip-path="url(#team2)"/><circle cx="153" cy="119" r="25" fill="none" stroke="#ff8f7a" stroke-width="3"/><clipPath id="team3"><circle cx="119" cy="221" r="23"/></clipPath><image href="../../assets/discord/mochi.webp" x="96" y="198" width="46" height="46" clip-path="url(#team3)"/><circle cx="119" cy="221" r="25" fill="none" stroke="#ffc861" stroke-width="3"/><clipPath id="team4"><circle cx="135" cy="313" r="23"/></clipPath><image href="../../assets/discord/pixl.webp" x="112" y="290" width="46" height="46" clip-path="url(#team4)"/><circle cx="135" cy="313" r="25" fill="none" stroke="#ffc861" stroke-width="3"/><clipPath id="team5"><circle cx="47" cy="281" r="23"/></clipPath><image href="../../assets/discord/juniper.webp" x="24" y="258" width="46" height="46" clip-path="url(#team5)"/><circle cx="47" cy="281" r="25" fill="none" stroke="#ffc861" stroke-width="3"/><clipPath id="team6"><circle cx="281" cy="221" r="23"/></clipPath><image href="../../assets/discord/rezz.webp" x="258" y="198" width="46" height="46" clip-path="url(#team6)"/><circle cx="281" cy="221" r="25" fill="none" stroke="#7cc4ff" stroke-width="3"/><clipPath id="team7"><circle cx="353" cy="281" r="23"/></clipPath><image href="../../assets/discord/sav.webp" x="330" y="258" width="46" height="46" clip-path="url(#team7)"/><circle cx="353" cy="281" r="25" fill="none" stroke="#7cc4ff" stroke-width="3"/><clipPath id="team8"><circle cx="265" cy="313" r="23"/></clipPath><image href="../../assets/discord/vex.webp" x="242" y="290" width="46" height="46" clip-path="url(#team8)"/><circle cx="265" cy="313" r="25" fill="none" stroke="#7cc4ff" stroke-width="3"/></svg></div></div></figure><p class="note">Descenders did it with <a href="https://discord.com/blog/how-we-used-discord-to-build-a-dream-community-for-our-game-descenders" rel="noopener">three teams and weekly challenges</a>.</p></section><section class="scene "><h2>Four weeks, one person, no budget</h2><figure class="fig " aria-label="A wall calendar with an event on four Thursdays: screenshots, teams, a regular hosting, and a rematch." data-reveal><div class="cal"><div class="rings-top" aria-hidden="true"><i></i><i></i><i></i><i></i></div><div class="cal-head" aria-hidden="true"><span>M</span><span>T</span><span>W</span><span class=th>T</span><span>F</span><span>S</span><span>S</span></div><ol><li class="m" style="--c:#ff8f7a"><div class="days"><i></i><i></i><i></i><span class="thu"><svg class="" viewBox="0 0 160 104" aria-hidden="true" focusable="false" ><rect x="20" y="14" width="120" height="76" rx="6"/><path d="M20 72l34-24 24 18 20-12 42 28"/><path class="f" d="M66 66c0-22 28-22 28 0v16H66z"/><path d="M73 70l5 5m0-5l-5 5M83 70l5 5m0-5l-5 5"/></svg></span><i></i><i></i><i></i></div><div class="ev"><h3>Week 1 <span>Screenshots</span></h3><p>"Your worst death". Members vote.</p></div></li><li class="m" style="--c:#ffc861"><div class="days"><i></i><i></i><i></i><span class="thu"><svg class="" viewBox="0 0 160 104" aria-hidden="true" focusable="false" ><path d="M34 92V16"/><path class="f" d="M34 18h38l-9 13 9 13H34z"/><path d="M126 92V16"/><path class="g" d="M126 18H88l9 13-9 13h38z"/><circle cx="62" cy="68" r="8"/><path d="M50 92c0-18 24-18 24 0"/><circle cx="98" cy="68" r="8"/><path d="M86 92c0-18 24-18 24 0"/></svg></span><i></i><i></i><i></i></div><div class="ev"><h3>Week 2 <span>Teams</span></h3><p>Pick a side, get a role, do one challenge.</p></div></li><li class="m" style="--c:#7cc4ff"><div class="days"><i></i><i></i><i></i><span class="thu"><svg class="" viewBox="0 0 160 104" aria-hidden="true" focusable="false" ><circle cx="34" cy="40" r="12"/><path d="M14 88c0-36 40-36 40 0"/><circle cx="126" cy="40" r="12"/><path d="M106 88c0-36 40-36 40 0"/><path d="M50 66h22M110 66H92"/><rect class="f" x="72" y="44" width="18" height="30" rx="9"/><path d="M81 74v14"/></svg></span><i></i><i></i><i></i></div><div class="ev"><h3>Week 3 <span>Hand it over</span></h3><p>A regular hosts. You help set it up.</p></div></li><li class="m" style="--c:#b196ff"><div class="days"><i></i><i></i><i></i><span class="thu"><svg class="" viewBox="0 0 160 104" aria-hidden="true" focusable="false" ><path d="M48 40a36 36 0 0 1 62-6"/><path d="M112 14v22H90"/><path d="M112 66a36 36 0 0 1-62 6"/><path d="M48 92V70h22"/><circle class="f" cx="68" cy="53" r="9"/><circle class="g" cx="94" cy="53" r="9"/></svg></span><i></i><i></i><i></i></div><div class="ev"><h3>Week 4 <span>Rematch</span></h3><p>Teams return. Players pick the next challenge.</p></div></li></ol></div></figure></section><section class="run" aria-labelledby="nest-h"><div class="run-top"><div><h2 id="nest-h">We'll keep your server busy while you build.</h2><div class="nest-links"><a class="button primary" href="../book.html">Book a free call</a><a class="text-link" href="../../index.html#services">See what we do</a></div><p class="free">Free 30-minute call. You keep a written audit of your server.</p></div><div class="said" aria-hidden="true"><p><img class="av " src="../../assets/discord/zenith.webp" alt="" width="48" height="48"><span>same time next thursday?</span></p><p><img class="av y" src="../../assets/discord/mira.webp" alt="" width="48" height="48"><span>yep. you pick the challenge</span></p><p><img class="av " src="../../assets/discord/zenith.webp" alt="" width="48" height="48"><span>oh this will be cruel</span></p></div></div>
+<ol><li><h3>We plan the monthly calendar.</h3></li><li><h3>We look after the chat every day.</h3></li><li><h3>We check players are talking to each other, not just to staff.</h3></li></ol><p class="run-note">Looking after the server is part of every plan. Event hosting can be added.</p></section><section class="act act-row"><h2>Take the four-week plan with you</h2><ul class="plan" id="plan"><li><b>Week 1</b> Screenshots: "Your worst death". Members vote.</li><li><b>Week 2</b> Teams: Pick a side, get a role, do one challenge.</li><li><b>Week 3</b> Hand it over: A regular hosts. You help set it up.</li><li><b>Week 4</b> Rematch: Teams return. Players pick the next challenge.</li></ul><button type="button" class="copy " data-copy="#plan">Copy the plan</button></section><div class="end"><section class="faq"><h2>Quick questions</h2><details name="quick-questions" open><summary><img class="asker" src="../../assets/discord/mochi.webp" alt="" width="44" height="44" loading="lazy" decoding="async"><h3>How do I keep a Discord server active with no updates?</h3></summary><p>Pick one day and run something small on it every week. Screenshot votes, team challenges and events hosted by regulars all work without new content in the game.</p></details>
+<details name="quick-questions"><summary><img class="asker" src="../../assets/discord/otto.webp" alt="" width="44" height="44" loading="lazy" decoding="async"><h3>How often should a game community run events?</h3></summary><p>Weekly is a good rhythm if you can keep it. A smaller event you never miss beats a big one you cancel.</p></details>
+<details name="quick-questions"><summary><img class="asker" src="../../assets/discord/blaze.webp" alt="" width="44" height="44" loading="lazy" decoding="async"><h3>How do I know if an event worked?</h3></summary><p>Look at the next day. If people are still arguing over the result or asking when the next one is, it worked. Sign-up numbers alone can mislead you.</p></details>
+<details name="quick-questions"><summary><img class="asker" src="../../assets/discord/juniper.webp" alt="" width="44" height="44" loading="lazy" decoding="async"><h3>Who should host the events?</h3></summary><p>Start yourself, then hand some to regulars. A calendar that depends on one tired person stops when that person gets busy.</p></details>
+</section><nav class="more" aria-labelledby="keep-reading"><h2 id="keep-reading">Keep reading</h2><a class="more-card" href="what-a-community-manager-does-for-your-dev-team.html"><img src="../../assets/insights/what-a-community-manager-does-for-your-dev-team.webp" alt="" width="720" height="360" loading="lazy" decoding="async"><span>What a community manager does for your dev team</span></a><a class="more-card" href="talk-to-your-players-dont-overpromise.html"><img src="../../assets/insights/talk-to-your-players-dont-overpromise.webp" alt="" width="720" height="360" loading="lazy" decoding="async"><span>Talk to your players, but don't promise what you can't ship</span></a><a class="more-link all" href="../insights.html#library">Back to all insights</a></nav></div>
+<section class="subscribe" aria-labelledby="subscribe-h"><div><h2 id="subscribe-h">Liked this? Get the next one.</h2>
+<form class="sub-form" method="post" novalidate><label for="sub-email">Your email</label><div class="sub-row"><input id="sub-email" name="email" type="email" autocomplete="email" inputmode="email" maxlength="254" placeholder="you@studio.com" aria-describedby="sub-msg" required><button type="submit">Subscribe</button></div><div class="sub-trap" aria-hidden="true"><label>Leave this empty<input name="website" tabindex="-1" autocomplete="off"></label></div></form>
+<p class="sub-msg" id="sub-msg" role="status">New articles only. Leave any time.</p>
+<p class="sub-nojs"><a href="mailto:vitteshgoel@gonextgrowth.com?subject=Add%20me%20to%20the%20Nest%20mailing%20list">Email us to join the list</a></p></div>
+<div class="sub-mail" aria-hidden="true"><p><span><img src="../../assets/logos/nest-lockup-white.webp" alt="" width="2000" height="2000" loading="lazy" decoding="async"></span><b>Nest</b><small>New article</small></p><img src="../../assets/insights/how-unusual-partnerships-bring-communities-together.webp" alt="" width="720" height="360" loading="lazy" decoding="async"><strong>How unusual partnerships bring two communities together</strong></div></section>
+</main>
+
+    <footer class="footer" id="footer">
+      <div class="container">
+        <div class="footer-grid">
+          <div class="footer-brand">
+            <a class="brand" href="../../index.html#top" aria-label="Nest home"><span class="brand-logo-frame"><img src="../../assets/logos/nest-lockup-white.webp" alt="" width="2000" height="2000" decoding="async" /></span></a>
+            <p>Community operations and player intelligence for game studios.</p>
+          </div>
+          <div>
+            <h2 class="footer-heading">Services</h2>
+            <div class="footer-links">
+              <a href="../../index.html#services">Community Operations</a>
+              <a href="../../index.html#services">Player Intelligence</a>
+              <a href="../../index.html#services">Launch &amp; Retention</a>
+              <a href="../../index.html#services">Nest Growth Lab</a>
+            </div>
+          </div>
+          <div>
+            <h2 class="footer-heading">Explore</h2>
+            <div class="footer-links">
+              <a href="../../index.html#top">Home</a>
+              <a href="../why-nest.html">Why Nest</a>
+              <a href="../insights.html" aria-current="page">Insights</a>
+              <a href="../team.html">Meet the Team</a>
+              <a href="../../index.html#how">How We Work</a>
+            </div>
+          </div>
+          <div>
+            <h2 class="footer-heading">Company</h2>
+            <div class="footer-links">
+              <a href="../book.html">Book a Call</a>
+              <a href="../privacy.html">Privacy</a>
+              <a href="https://www.linkedin.com/company/nestgrowth-community" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+            </div>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <span>© <span data-current-year>2026</span> Nest. Make your game community matter.</span>
+          <a href="#top">Back to top ↑</a>
+        </div>
+      </div>
+    </footer>
+  </div>
+  <script src="../../js/insight-article.js"></script>
+</body>
+</html>
