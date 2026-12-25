@@ -1,0 +1,5 @@
+# Nest: every search engine and AI assistant may read the site.
+User-agent: *
+Allow: /
+
+Sitemap: https://nestgrowth.org/sitemap.xml

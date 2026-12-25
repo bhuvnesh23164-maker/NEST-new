@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex" />
+  <meta name="theme-color" content="#05050a" />
+  <title>Page not found — Nest</title>
+  <link rel="icon" type="image/webp" href="/assets/logos/galaxy-gradient.webp" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet" />
+  <style>
+    /* No browser scroll bar, same as the home page. Scrolling itself is unchanged. */
+    html { scrollbar-width: none; }
+    html::-webkit-scrollbar { display: none; }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; min-height: 100vh; padding: 32px 24px;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      text-align: center; color: #f7f7fb; background: #05050a;
+      background-image: radial-gradient(circle at 12% 5%, rgba(120,74,255,.14), transparent 30%),
+                        radial-gradient(circle at 88% 18%, rgba(50,158,255,.08), transparent 30%);
+      font-family: Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
+    }
+    a { color: inherit; }
+    .logo img { display: block; width: 220px; height: 60px; object-fit: cover; }
+    h1 { margin: 48px 0 16px; font-size: clamp(40px, 8vw, 72px); line-height: 1; letter-spacing: -.05em; }
+    p { margin: 0 auto; max-width: 440px; color: #a8a8bb; font-size: 16px; line-height: 1.6; }
+    .home {
+      margin: 32px 0; padding: 14px 22px; border-radius: 999px;
+      background: linear-gradient(135deg, #9b7cff, #58b6ff); color: #fff; font-size: 14px; font-weight: 700; text-decoration: none;
+    }
+    .home:hover { filter: brightness(1.08); }
+    a:focus-visible { outline: 2px solid #9b7cff; outline-offset: 4px; }
+    nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px 24px; font-size: 14px; color: #a8a8bb; }
+    nav a:hover { color: #f7f7fb; }
+  </style>
+</head>
+<body>
+  <a class="logo" href="/" aria-label="Nest home"><img src="/assets/logos/nest-lockup-white.webp" alt="" width="220" height="60" /></a>
+  <main>
+    <h1>This lobby is empty.</h1>
+    <p>We couldn't find the page you're looking for. It may have moved, or the link may be wrong.</p>
+  </main>
+  <a class="home" href="/">Back to the homepage</a>
+  <nav aria-label="Other pages">
+    <a href="/pages/why-nest.html">Why Nest</a>
+    <a href="/pages/insights.html">Insights</a>
+    <a href="/pages/team.html">Meet the Team</a>
+    <a href="/pages/book.html">Book a Call</a>
+  </nav>
+</body>
+</html>
