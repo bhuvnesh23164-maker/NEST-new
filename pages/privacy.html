@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="How Nest handles information shared through enquiries, booking conversations and community work." />
+  <meta name="robots" content="index, follow" />
+  <meta name="theme-color" content="#05050a" />
+  <link rel="icon" type="image/webp" href="../assets/logos/galaxy-gradient.webp" sizes="any" />
+  <title>Privacy — Nest</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    /* No browser scroll bar, same as the home page. Scrolling itself is unchanged. */
+    html { scrollbar-width: none; }
+    html::-webkit-scrollbar { display: none; }
+    :root{--bg:#05050a;--text:#f7f7fb;--muted:#a8a8bb;--line:rgba(255,255,255,.1);--violet:#9b7cff;--blue:#58b6ff;--max:980px}
+    *{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:100px}body{margin:0;color:var(--text);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;background:radial-gradient(circle at 12% 5%,rgba(120,74,255,.14),transparent 30%),radial-gradient(circle at 88% 18%,rgba(50,158,255,.08),transparent 28%),linear-gradient(180deg,#05050a 0%,#07070f 55%,#050509 100%);-webkit-font-smoothing:antialiased;overflow-x:clip}body::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.34;background-image:radial-gradient(circle at 12% 19%,rgba(255,255,255,.75) 0 1px,transparent 1.5px),radial-gradient(circle at 78% 24%,rgba(255,255,255,.52) 0 1px,transparent 1.5px),radial-gradient(circle at 55% 71%,rgba(255,255,255,.38) 0 1px,transparent 1.5px);background-size:360px 360px,420px 420px,500px 500px}a{color:inherit;text-decoration:none}.shell{position:relative;z-index:1}.container{width:min(var(--max),calc(100% - 48px));margin:0 auto}
+    .nav-wrap{position:sticky;top:0;z-index:50;background:linear-gradient(to bottom,rgba(5,5,10,.96),rgba(5,5,10,.78) 68%,rgba(5,5,10,0));backdrop-filter:blur(12px) saturate(1.05);-webkit-backdrop-filter:blur(12px) saturate(1.05);padding:0 0 18px;margin-bottom:-18px}.nav{min-height:76px;display:flex;align-items:center;justify-content:space-between;gap:24px}.brand{display:inline-flex;align-items:center;gap:10px;flex:0 0 auto}.brand img{width:31px;height:35px;object-fit:contain}.brand-word{font-size:13px;font-weight:800;letter-spacing:.22em}.nav-links{display:flex;align-items:center;gap:clamp(15px,2vw,26px);margin-left:auto}.nav-links a{font-size:11px;color:#b9b9c9;transition:color .2s}.nav-links a:hover{color:#fff}.button{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:43px;padding:11px 17px;border:1px solid var(--line);border-radius:999px;background:rgba(255,255,255,.05);font-size:12px;font-weight:650;transition:transform .2s,border-color .2s,background .2s}.button:hover{transform:translateY(-2px);border-color:rgba(255,255,255,.3);background:rgba(255,255,255,.09)}.button.primary{border-color:transparent;background:linear-gradient(135deg,#9b7cff,#58b6ff);box-shadow:0 10px 30px rgba(117,115,255,.2);color:#fff}.menu-toggle{display:none;width:42px;height:42px;border:1px solid var(--line);border-radius:50%;background:rgba(255,255,255,.04);cursor:pointer}.menu-toggle span,.menu-toggle::before,.menu-toggle::after{content:"";display:block;width:16px;height:1px;background:#fff;margin:4px auto}.mobile-menu{display:none}
+    .hero{padding:91px 0 52px}.kicker{display:flex;align-items:center;gap:9px;color:#aaa5c2;text-transform:uppercase;letter-spacing:.15em;font-size:10px;font-weight:700;margin-bottom:20px}.kicker::before{content:"";width:7px;height:7px;border-radius:50%;background:linear-gradient(135deg,var(--violet),var(--blue));box-shadow:0 0 13px rgba(155,124,255,.7)}h1{font-size:clamp(48px,6.3vw,78px);line-height:.98;letter-spacing:-.065em;font-weight:550;margin:0;max-width:850px}.gradient{background:linear-gradient(120deg,#fff 10%,#c9c4ff 54%,#8dd7ff 94%);-webkit-background-clip:text;background-clip:text;color:transparent}.hero-copy{max-width:720px;color:#aaaabd;font-size:15px;line-height:1.8;margin:22px 0 0}.draft-banner{display:flex;gap:12px;align-items:flex-start;margin-top:29px;padding:15px 17px;border:1px solid rgba(221,177,105,.2);border-radius:15px;background:rgba(221,177,105,.055);color:#cbb995;font-size:10px;line-height:1.7}.draft-banner strong{display:block;color:#e4d0ac;font-size:10px;margin-bottom:3px;letter-spacing:.04em}.draft-icon{flex:0 0 18px;width:18px;height:18px;border:1px solid rgba(221,177,105,.35);border-radius:50%;display:grid;place-items:center;font-size:10px;margin-top:1px}
+    .toc-wrap{padding:13px 0 22px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}.toc{display:flex;gap:9px;flex-wrap:wrap}.toc a{padding:8px 11px;border:1px solid rgba(255,255,255,.08);border-radius:999px;color:#a5a5b9;font-size:9px;transition:background .2s,color .2s}.toc a:hover{background:rgba(255,255,255,.06);color:#fff}
+    .policy{padding:25px 0 90px}.policy-section{display:grid;grid-template-columns:160px minmax(0,1fr);gap:30px;padding:34px 0;border-bottom:1px solid rgba(255,255,255,.075);scroll-margin-top:100px}.policy-meta{color:#77778d;font-size:10px;letter-spacing:.12em;text-transform:uppercase;font-weight:700;padding-top:5px}.policy-content h2{font-size:clamp(22px,3vw,30px);letter-spacing:-.045em;font-weight:550;margin:0 0 13px}.policy-content p{color:#a1a1b4;font-size:12px;line-height:1.85;margin:0 0 12px}.policy-content p:last-child{margin-bottom:0}.policy-content strong{color:#e7e5f1;font-weight:600}.policy-content ul{margin:11px 0 0;padding-left:18px;color:#a1a1b4;font-size:12px;line-height:1.9}.policy-content li{padding-left:3px;margin:4px 0}.inline-note{margin-top:15px;padding:14px 16px;border:1px solid rgba(255,255,255,.09);border-radius:13px;background:rgba(255,255,255,.025);color:#9494a9;font-size:10px;line-height:1.8}.inline-note strong{color:#dedbea}.resource-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:15px}.resource-card{padding:14px;border:1px solid rgba(255,255,255,.09);border-radius:13px;background:rgba(255,255,255,.022)}.resource-card small{display:block;color:#79798e;font-size:8px;letter-spacing:.12em;text-transform:uppercase;margin-bottom:7px}.resource-card strong{display:block;color:#d5d3e2;font-size:11px;margin-bottom:5px}.resource-card span{display:block;color:#8d8da2;font-size:10px;line-height:1.6;overflow-wrap:anywhere}.final-contact{margin-top:30px;padding:25px;border:1px solid rgba(255,255,255,.1);border-radius:19px;background:radial-gradient(ellipse at 90% 0%,rgba(125,91,255,.12),transparent 45%),rgba(255,255,255,.018)}.final-contact h2{font-size:22px;letter-spacing:-.04em;margin:0 0 8px}.final-contact p{color:#9b9bad;font-size:11px;line-height:1.75;margin:0 0 16px}.final-contact a{color:#d4c8ff;font-size:12px;font-weight:650}
+    .footer{position:relative;z-index:2;padding:48px 0 28px;background:#08080f;border-top:1px solid rgba(255,255,255,.065)}.footer-grid{display:grid;grid-template-columns:1.3fr repeat(3,1fr);gap:34px}.footer-brand p{max-width:235px;margin:14px 0 0;color:#88889d;font-size:11px;line-height:1.7}.footer-heading{margin:0 0 15px;color:#818195;font-size:9px;font-weight:700;letter-spacing:.14em;text-transform:uppercase}.footer-links{display:grid;gap:11px}.footer-links a{color:#b9b9c9;font-size:11px;transition:color .2s}.footer-links a:hover{color:#fff}.footer-bottom{display:flex;justify-content:space-between;gap:18px;margin-top:38px;padding-top:18px;border-top:1px solid rgba(255,255,255,.07);color:#77778c;font-size:10px}.footer-bottom a:hover{color:#fff}:focus-visible{outline:2px solid #b7a4ff;outline-offset:4px}
+    @media(max-width:980px){.nav-links{display:none}.menu-toggle{display:block}.mobile-menu{position:absolute;top:69px;left:24px;right:24px;padding:13px;border:1px solid var(--line);border-radius:17px;background:rgba(10,10,18,.97);backdrop-filter:blur(18px);box-shadow:0 20px 50px rgba(0,0,0,.4)}.mobile-menu.open{display:grid}.mobile-menu a{padding:12px;border-radius:9px;font-size:12px;color:#c4c4d2}.mobile-menu a:hover{background:rgba(255,255,255,.05)}.mobile-menu .mobile-cta{margin-top:5px;background:linear-gradient(135deg,#9b7cff,#58b6ff);color:#fff;text-align:center}}
+    @media(max-width:640px){.container{width:calc(100% - 30px)}.nav{min-height:66px}.hero{padding:68px 0 35px}h1{font-size:clamp(44px,12vw,61px)}.hero-copy{font-size:13px}.policy-section{grid-template-columns:1fr;gap:10px;padding:27px 0}.policy-meta{font-size:9px}.policy-content h2{font-size:23px}.resource-grid{grid-template-columns:1fr}.footer-grid{grid-template-columns:1fr 1fr;gap:25px 18px}.footer-brand{grid-column:1/-1}.footer-bottom{flex-direction:column;font-size:9px;margin-top:28px}}
+    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+  
+
+    /* Shared NEST navbar + lockup sizing, aligned with the other pages. */
+    .nav-wrap {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      isolation: isolate;
+      width: 100%;
+      padding: 0 0 64px;
+      margin-bottom: -64px;
+      border: 0;
+      border-radius: 0;
+      background: linear-gradient(
+        to bottom,
+        rgba(5, 5, 10, 0.96) 0%,
+        rgba(5, 5, 10, 0.92) 30%,
+        rgba(5, 5, 11, 0.78) 48%,
+        rgba(5, 5, 11, 0.55) 62%,
+        rgba(5, 5, 11, 0.30) 76%,
+        rgba(5, 5, 11, 0.12) 88%,
+        rgba(5, 5, 10, 0) 100%
+      );
+      backdrop-filter: none;
+      -webkit-backdrop-filter: none;
+      pointer-events: none;
+    }
+    .nav-wrap::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 35%, transparent 100%);
+      mask-image: linear-gradient(to bottom, #000 0%, #000 35%, transparent 100%);
+    }
+    .nav-wrap::after { display: none; }
+    .nav-wrap > .container {
+      position: relative;
+      z-index: 2;
+      width: min(1500px, calc(100% - 64px));
+    }
+    .nav-wrap .nav { pointer-events: auto; }
+    .nav {
+      min-height: 68px;
+      height: 68px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0;
+      padding: 0;
+      border: 0;
+      border-radius: 0;
+      background: transparent;
+      box-shadow: none;
+    }
+    .nav > .brand {
+      height: 100%;
+      min-height: 0;
+      align-self: stretch;
+      display: inline-flex;
+      align-items: center;
+      justify-content: flex-start;
+      flex: 0 0 auto;
+      gap: 0;
+      margin: 0;
+      padding: 0;
+      line-height: 0;
+    }
+    .brand-logo-frame {
+      position: relative;
+      display: block;
+      width: clamp(66px, 5.28vw, 74.4px);
+      margin-left: 8px;
+      aspect-ratio: 2.6416;
+      flex: 0 0 auto;
+      overflow: hidden;
+      line-height: 0;
+    }
+    .brand-logo-frame img {
+      position: absolute;
+      display: block;
+      width: 167.5%;
+      max-width: none;
+      height: auto;
+      left: -34.3%;
+      top: -172.4%;
+      object-fit: contain;
+      margin: 0;
+      padding: 0;
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: clamp(18px, 1.7vw, 26px);
+      margin-left: auto;
+      margin-right: 16px;
+    }
+    .nav-links a {
+      color: #c4c4d1;
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: -0.01em;
+      line-height: 1;
+      white-space: nowrap;
+      transition: color .2s ease;
+    }
+    .nav-links a:hover,
+    .nav-links a[aria-current="page"] { color: #ffffff; }
+    .nav-links a[aria-current="page"]::after { display: none; }
+    .nav .button {
+      min-height: 36px;
+      padding: 8px 13px;
+      font-size: 11.5px;
+      letter-spacing: -0.01em;
+      white-space: nowrap;
+    }
+    .menu-toggle {
+      display: none;
+      width: 38px;
+      height: 38px;
+      padding: 0;
+      border: 1px solid rgba(255,255,255,.16);
+      border-radius: 50%;
+      background: rgba(255,255,255,.045);
+      color: #fff;
+      cursor: pointer;
+      pointer-events: auto;
+    }
+    .menu-toggle span,
+    .menu-toggle::before,
+    .menu-toggle::after {
+      content: "";
+      display: block;
+      width: 15px;
+      height: 1px;
+      margin: 4px auto;
+      background: #fff;
+    }
+    .mobile-menu {
+      display: none;
+      position: absolute;
+      top: 64px;
+      right: 0;
+      z-index: 80;
+      width: min(310px, calc(100vw - 32px));
+      padding: 12px;
+      border: 1px solid rgba(255,255,255,.12);
+      border-radius: 17px;
+      background: rgba(9,9,17,.97);
+      box-shadow: 0 22px 55px rgba(0,0,0,.42);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      pointer-events: auto;
+    }
+    .mobile-menu.open { display: grid; }
+    .mobile-menu a {
+      display: block;
+      padding: 12px;
+      border-radius: 9px;
+      color: #c8c8d8;
+      font-size: 12px;
+    }
+    .mobile-menu a:hover,
+    .mobile-menu a[aria-current="page"] {
+      background: rgba(255,255,255,.055);
+      color: #fff;
+    }
+    .footer-brand .brand-logo-frame {
+      width: clamp(150px, 18vw, 190px);
+    }
+    @media (max-width: 1000px) {
+      .nav-wrap > .container { width: min(1500px, calc(100% - 40px)); position: relative; }
+      .nav-links,
+      .nav > .button { display: none; }
+      .menu-toggle { display: block; margin-left: auto; }
+    }
+    @media (max-width: 640px) {
+      .nav-wrap > .container { width: calc(100% - 28px); }
+      .nav { min-height: 60px; height: 60px; }
+      .brand-logo-frame { width: 64.8px; }
+    }
+
+  </style>
+  <style id="nest-phone-book-button">
+    /* Phones and tablets: "Book a Call" stays visible in the top bar, same as the other pages. */
+    @media (max-width: 1000px) {
+      .nav > .button { display: inline-flex; }
+      .nav > .button > span { display: none; }
+      .menu-toggle { margin-left: 0; }
+    }
+    @media (max-width: 640px) {
+      .nav > .button { min-height: 34px; padding: 7px 11px; font-size: 10.5px; }
+    }
+  </style>
+</head>
+<body>
+  <!-- NEST STARFIELD: moving background stars. Same block on every page. -->
+  <style id="nest-starfield-style">
+    /* The colour shown when the page is pulled past its top or end. Without it, browsers show white. */
+    body { background-color: #08080e; }
+    #nestStars { position: fixed; top: 0; left: 0; z-index: 0; width: 100%; height: 100vh; height: 100lvh; pointer-events: none; opacity: 0.62; }
+    /* The original static stars stay as a fallback if the canvas cannot run. */
+    body.nest-stars-on::before { display: none; }
+  </style>
+  <canvas id="nestStars" aria-hidden="true"></canvas>
+  <script id="nest-starfield">
+  (function () {
+    'use strict';
+    const DENSITY = 1.3;  // clearly visible stars, compared with the original background (1 = original)
+    const DUST = 1.8;     // very faint distant stars for each visible one
+    const SPEED = 1;      // drift speed (0 = no drift)
+
+    const canvas = document.getElementById('nestStars');
+    const ctx = canvas && canvas.getContext('2d');
+    if (!ctx) return;
+    const still = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const ORIGINAL_PER_PIXEL = 2.81e-5;
+
+    // Star colours from hot blue to cool red, roughly as often as the eye sees them.
+    const COLOURS = [
+      [0.30, '172,198,255'], [0.64, '242,245,255'], [0.84, '255,240,216'], [0.95, '255,208,158'], [1, '255,174,140']
+    ];
+    const sprites = COLOURS.map(function (entry) {
+      const c = document.createElement('canvas');
+      c.width = c.height = 48;
+      const g = c.getContext('2d');
+      const grad = g.createRadialGradient(24, 24, 0, 24, 24, 24);
+      grad.addColorStop(0, 'rgba(255,255,255,1)');
+      grad.addColorStop(0.24, 'rgba(' + entry[1] + ',.95)');
+      grad.addColorStop(0.42, 'rgba(' + entry[1] + ',.24)');
+      grad.addColorStop(1, 'rgba(' + entry[1] + ',0)');
+      g.fillStyle = grad;
+      g.fillRect(0, 0, 48, 48);
+      return c;
+    });
+
+    // Seeded, so the same sky appears on every visit and every page.
+    let seed = 20261224;
+    function rand() {
+      seed = (seed + 0x6D2B79F5) | 0;
+      let t = Math.imul(seed ^ (seed >>> 15), 1 | seed);
+      t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    }
+
+    // Uneven like a real sky: denser along a soft diagonal band.
+    function place() {
+      for (let i = 0; i < 8; i++) {
+        const x = rand(), y = rand();
+        const d = (y - (0.86 - 0.72 * x)) / 0.2;
+        if (rand() < 0.42 + 0.58 * Math.exp(-d * d)) return [x, y];
+      }
+      return [rand(), rand()];
+    }
+
+    function makeStar(faint) {
+      const p = place();
+      const pick = rand();
+      const mag = Math.pow(rand(), 3);            // many dim stars, few bright ones
+      const depth = faint ? rand() * 0.35 : 0.25 + 0.75 * rand();
+      const flickers = !faint && rand() < 0.45;
+      return {
+        x: p[0], y: p[1],
+        sprite: sprites[COLOURS.findIndex(function (c) { return pick <= c[0]; })],
+        size: faint ? 1.8 + rand() * 1.2 : 3.6 + mag * 5,
+        alpha: faint ? 0.10 + rand() * 0.16 : 0.44 + 0.2 * rand() + mag * 0.34,
+        spike: !faint && mag > 0.72,
+        speed: 0.5 + depth * depth * 4.2,         // pixels per second
+        lift: 0.008 + depth * depth * 0.05,       // scroll parallax
+        flicker: flickers ? 0.22 + rand() * 0.2 : 0.05,
+        rate: 0.5 + rand() * 1.5,
+        phase: rand() * 6.283
+      };
+    }
+
+    let W = 0, H = 0, dpr = 1, stars = [], lastDraw = -1e9, lastScroll = -1;
+
+    function resize() {
+      const w = canvas.clientWidth, h = canvas.clientHeight;
+      if (!w || !h || (w === W && Math.abs(h - H) < 2)) return;
+      W = w; H = h;
+      dpr = Math.min(window.devicePixelRatio || 1, 2, Math.sqrt(6e6 / (W * H)));
+      canvas.width = Math.round(W * dpr);
+      canvas.height = Math.round(H * dpr);
+      const clear = Math.round(W * H * ORIGINAL_PER_PIXEL * DENSITY);
+      seed = 20261224;
+      stars = [];
+      for (let i = 0; i < clear; i++) stars.push(makeStar(false));
+      for (let i = 0; i < clear * DUST; i++) stars.push(makeStar(true));
+      draw(performance.now());
+    }
+
+    function draw(now) {
+      const t = still.matches ? 0 : now * 0.001;
+      const scroll = still.matches ? 0 : window.scrollY;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx.clearRect(0, 0, W, H);
+      const spanX = W + 24, spanY = H + 24;
+      for (let i = 0; i < stars.length; i++) {
+        const s = stars[i];
+        const move = t * s.speed * SPEED;
+        const x = (((s.x * spanX - move) % spanX) + spanX) % spanX - 12;
+        const y = (((s.y * spanY + move * 0.22 - scroll * s.lift) % spanY) + spanY) % spanY - 12;
+        ctx.globalAlpha = s.alpha * (1 - s.flicker + s.flicker * Math.sin(t * s.rate + s.phase));
+        ctx.drawImage(s.sprite, x - s.size / 2, y - s.size / 2, s.size, s.size);
+        if (s.spike) {
+          ctx.globalAlpha *= 0.4;
+          ctx.drawImage(s.sprite, x - s.size * 1.3, y - 0.6, s.size * 2.6, 1.2);
+          ctx.drawImage(s.sprite, x - 0.6, y - s.size * 1.3, 1.2, s.size * 2.6);
+        }
+      }
+      ctx.globalAlpha = 1;
+      lastDraw = now;
+      lastScroll = window.scrollY;
+    }
+
+    // 30 frames a second is enough for a slow drift; scrolling gets every frame.
+    function loop(now) {
+      if (still.matches) return;
+      if (now - lastDraw > 31 || window.scrollY !== lastScroll) draw(now);
+      requestAnimationFrame(loop);
+    }
+
+    resize();
+    document.body.classList.add('nest-stars-on');
+    window.addEventListener('resize', resize, { passive: true });
+    if (still.addEventListener) still.addEventListener('change', function () { draw(performance.now()); requestAnimationFrame(loop); });
+    requestAnimationFrame(loop);
+  })();
+  </script>
+<div class="shell" id="top">
+  <header class="nav-wrap">
+    <div class="container">
+      <nav class="nav" aria-label="Primary navigation">
+        <a class="brand" href="../index.html#top" aria-label="Nest home"><span class="brand-logo-frame"><img src="../assets/logos/nest-lockup-white.webp" alt="" width="2000" height="2000" decoding="async" /></span></a>
+        <div class="nav-links"><a href="../index.html#top">Home</a><a href="why-nest.html">Why Nest</a><a href="../index.html#services">What We Do</a><a href="../index.html#how">How We Work</a><a href="insights.html">Insights</a><a href="team.html">Meet the Team</a></div>
+        <a class="button primary" href="book.html">Book a Call <span aria-hidden="true">↗</span></a>
+        <button class="menu-toggle" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobileMenu"><span></span></button>
+      </nav>
+      <div class="mobile-menu" id="mobileMenu"><a href="../index.html#top">Home</a><a href="why-nest.html">Why Nest</a><a href="../index.html#services">What We Do</a><a href="../index.html#how">How We Work</a><a href="insights.html">Insights</a><a href="team.html">Meet the Team</a><a class="mobile-cta" href="book.html">Book a Call ↗</a></div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container">
+        <p class="kicker">NEST · PRIVACY NOTICE</p>
+        <h1>Your information deserves <span class="gradient">care and clarity.</span></h1>
+        <p class="hero-copy">This notice explains the information visitors may share with Nest, how it is intended to be used, and the service providers involved in operating the website and future booking experience.</p>
+        <div class="draft-banner" role="note">
+          <span class="draft-icon" aria-hidden="true">!</span>
+          <div><strong>Pre-launch notice · review required</strong>The live booking calendar and intake form are not connected yet. This page identifies the current website resources and the data-handling decisions that must be confirmed before booking submissions are enabled. It is not a final legal notice.</div>
+        </div>
+      </div>
+    </section>
+
+    <div class="toc-wrap">
+      <nav class="container toc" aria-label="Privacy notice sections">
+        <a href="#information">Information</a><a href="#use">How we use it</a><a href="#access">Access &amp; providers</a><a href="#storage">Storage &amp; retention</a><a href="#community">Community data</a><a href="#your-choices">Your choices</a>
+      </nav>
+    </div>
+
+    <section class="policy">
+      <div class="container">
+        <section class="policy-section" id="information">
+          <div class="policy-meta">01 / Information</div>
+          <div class="policy-content">
+            <h2>Information you choose to share</h2>
+            <p>If you contact Nest by email, the information in your message and the contact details needed to reply may be processed. Please avoid sending sensitive personal information unless it is necessary for your enquiry.</p>
+            <p>When the booking experience is activated, its planned intake form may ask for:</p>
+            <ul><li>Name and work email address.</li><li>Studio or company name and game title.</li><li>Game website or store link, if you choose to provide one.</li><li>Your role, the community or business challenge you want to improve, and any additional context you choose to share.</li><li>Meeting type, selected date and time, timezone, and booking identifiers returned by the scheduling provider.</li></ul>
+            <div class="inline-note"><strong>Current status:</strong> The booking form is a front-end preview only. It does not currently submit or store booking details.</div>
+          </div>
+        </section>
+
+        <section class="policy-section" id="use">
+          <div class="policy-meta">02 / Purpose</div>
+          <div class="policy-content">
+            <h2>How information is intended to be used</h2>
+            <p>Information shared with Nest is intended to help us:</p>
+            <ul><li>Respond to enquiries and understand whether our services may be a suitable fit.</li><li>Prepare for introductory conversations or strategy discussions.</li><li>Schedule, manage and follow up on meetings once the booking system is active.</li><li>Communicate about a potential or existing working relationship.</li></ul>
+            <p>Any additional use, such as marketing communications or broader analytics, should be described here before it is introduced. We will not claim that information is used for a purpose that has not been confirmed.</p>
+          </div>
+        </section>
+
+        <section class="policy-section" id="access">
+          <div class="policy-meta">03 / Access &amp; providers</div>
+          <div class="policy-content">
+            <h2>Who may access information</h2>
+            <p>Access should be limited to the Nest team members who need the information to respond to an enquiry, prepare for a conversation or deliver an agreed service. Where external providers are used to operate email, scheduling, hosting or other website functions, they may process information needed to provide those services.</p>
+            <p><strong>Scheduling provider:</strong> Not selected or connected yet. Its name, privacy notice, data-processing terms and the information it receives must be added here before live booking is enabled.</p>
+            <div class="resource-grid">
+              <div class="resource-card"><small>Website font delivery</small><strong>Google Fonts</strong><span>The pages load font files from fonts.googleapis.com and fonts.gstatic.com.</span></div>
+              <div class="resource-card"><small>Homepage styling resource</small><strong>Tailwind CSS CDN</strong><span>The homepage currently loads the Tailwind CSS browser CDN from cdn.tailwindcss.com.</span></div>
+            </div>
+            <p style="margin-top:14px">When a browser requests externally hosted assets, the relevant provider may receive standard technical connection information, such as an IP address and request metadata, under that provider's own terms.</p>
+            <div class="inline-note"><strong>Analytics status:</strong> No dedicated analytics or advertising-tracking provider was identified in the current HTML pages reviewed for this project. This should be checked again before launch, especially if analytics, pixels, embedded media or consent tools are added.</div>
+          </div>
+        </section>
+
+        <section class="policy-section" id="storage">
+          <div class="policy-meta">04 / Storage</div>
+          <div class="policy-content">
+            <h2>Storage, security and retention</h2>
+            <p>The exact systems used to store enquiry and booking information have not been finalised. The scheduling provider, email platform, access controls, storage location, retention period and deletion process must be confirmed before the booking form begins collecting information.</p>
+            <p>Nest should retain personal information only for as long as needed for the stated purpose or as required by applicable obligations, and should document how a person can request correction or deletion. The final notice must name the actual retention approach rather than leave it at this general description.</p>
+            <div class="inline-note"><strong>To complete before launch:</strong> Confirm the email and scheduling systems, who can access records, retention periods for enquiries and bookings, backup handling, and the process for deletion requests.</div>
+          </div>
+        </section>
+
+        <section class="policy-section" id="community">
+          <div class="policy-meta">05 / Client &amp; community data</div>
+          <div class="policy-content">
+            <h2>Information encountered while operating communities</h2>
+            <p>Nest's work may involve reviewing accessible community conversations, public posts, player feedback and app-store reviews across platforms such as Discord, Reddit, X, Instagram and app stores. The sources available depend on platform rules, permissions, account access and the scope agreed with each studio.</p>
+            <p>Nest's operating approach is to organise relevant player signals into themes, sentiment and useful recommendations for the studio. Access to private spaces, account credentials, restricted data or identifiable player information must be expressly authorised and governed by the applicable client agreement and platform requirements.</p>
+            <p>Before handling client or community data, the studio and Nest should agree what data is in scope, who may access it, how it may be used, whether it can be exported, how long it is retained and how it is returned or deleted when the work ends.</p>
+          </div>
+        </section>
+
+        <section class="policy-section" id="your-choices">
+          <div class="policy-meta">06 / Your choices</div>
+          <div class="policy-content">
+            <h2>Questions or privacy requests</h2>
+            <p>For questions about information shared with Nest, or to request access, correction or deletion where applicable, contact the address below. The final published notice should also identify the legal entity responsible for handling those requests and any applicable response process.</p>
+            <div class="final-contact"><h2>Need to ask us something?</h2><p>Use the contact address currently listed across the Nest website. Please confirm this mailbox is the designated privacy contact before launch.</p><a href="mailto:vitteshgoel@gonextgrowth.com">vitteshgoel@gonextgrowth.com ↗</a></div>
+          </div>
+        </section>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand"><a class="brand" href="../index.html#top" aria-label="Nest home"><span class="brand-logo-frame"><img src="../assets/logos/nest-lockup-white.webp" alt="" width="2000" height="2000" loading="lazy" decoding="async" /></span></a><p>Community operations and player intelligence for game studios.</p></div>
+        <div><h2 class="footer-heading">Services</h2><div class="footer-links"><a href="../index.html#services">Community Operations</a><a href="../index.html#services">Player Intelligence</a><a href="../index.html#services">Launch &amp; Retention</a><a href="../index.html#services">Nest Growth Lab</a></div></div>
+        <div><h2 class="footer-heading">Explore</h2><div class="footer-links"><a href="why-nest.html">Why Nest</a><a href="insights.html">Insights</a><a href="team.html">Meet the Team</a><a href="../index.html#how">How We Work</a></div></div>
+        <div><h2 class="footer-heading">Company</h2><div class="footer-links"><a href="book.html">Book a Call</a><a href="privacy.html" aria-current="page">Privacy</a><a href="mailto:vitteshgoel@gonextgrowth.com">vitteshgoel@gonextgrowth.com</a><a href="https://www.linkedin.com/company/nestgrowth-community" target="_blank" rel="noopener noreferrer">LinkedIn</a></div></div>
+      </div>
+      <div class="footer-bottom"><span>© <span data-current-year>2026</span> Nest. Make your game community matter.</span><a href="#top">Back to top ↑</a></div>
+    </div>
+  </footer>
+</div>
+<script>
+(() => {
+  const toggle = document.querySelector('.menu-toggle');
+  const menu = document.getElementById('mobileMenu');
+  if (toggle && menu) {
+    const closeMenu = () => { menu.classList.remove('open'); toggle.setAttribute('aria-expanded', 'false'); toggle.setAttribute('aria-label', 'Open navigation menu'); };
+    toggle.addEventListener('click', () => { const open = menu.classList.toggle('open'); toggle.setAttribute('aria-expanded', String(open)); toggle.setAttribute('aria-label', open ? 'Close navigation menu' : 'Open navigation menu'); });
+    menu.querySelectorAll('a').forEach(link => link.addEventListener('click', closeMenu));
+    document.addEventListener('keydown', event => { if (event.key === 'Escape') closeMenu(); });
+  }
+  document.querySelectorAll('[data-current-year]').forEach(node => { node.textContent = String(new Date().getFullYear()); });
+})();
+</script>
+</body>
+</html>
