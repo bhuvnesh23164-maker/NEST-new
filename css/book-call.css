@@ -15,11 +15,10 @@
 .bk h1 span{color:transparent;background:linear-gradient(120deg,#fff 6%,#d5ceff 58%,#8dd7ff 100%);background-clip:text;-webkit-background-clip:text;padding-bottom:.08em}
 .bk-lede{max-width:470px;margin-top:20px!important;color:#b7b6c8;font-size:18px;line-height:1.6;text-wrap:pretty}
 .bk-on{margin-top:44px!important;font-size:18px;font-weight:600;letter-spacing:-.02em}
-.bk-call{display:grid;gap:26px;margin-top:20px!important}
-.bk-call li{display:grid;grid-template-columns:22px minmax(0,1fr);gap:0 20px}
-.bk-call svg{width:22px;height:22px;margin-top:1px;fill:none;stroke:#a58bff;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.bk-call{display:grid;gap:18px;margin-top:20px!important}
+.bk-call li{align-items:center;display:grid;grid-template-columns:22px minmax(0,1fr);gap:0 20px}
+.bk-call svg{width:22px;height:22px;fill:none;stroke:#a58bff;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 .bk-call strong{font-size:16px;font-weight:600;letter-spacing:-.01em}
-.bk-call span{grid-column:2;margin-top:4px;color:#a8a7ba;font-size:15px;line-height:1.55}
 .bk-short{display:none}
 
 /* Right side: the card */
@@ -47,7 +46,6 @@
 .bk-q>p{margin-top:8px;color:#a8a7ba;font-size:15px;line-height:1.5}
 .bk-options{display:grid;gap:10px;margin-top:20px}
 .bk-options button{display:grid;align-content:center;gap:3px;min-height:66px;padding:11px 17px;border:1px solid rgba(190,180,255,.16);border-radius:13px;background:rgba(190,180,255,.055);color:#f4f3fa;font-family:inherit;font-size:16px;font-weight:600;line-height:1.3;letter-spacing:-.01em;text-align:left;cursor:pointer;transition:border-color .18s,background .18s,transform .18s}
-.bk-options small{color:#a8a7ba;font-size:14px;font-weight:400;letter-spacing:0}
 .bk-options button:active{transform:scale(.99)}
 .bk-options button[aria-pressed=true]{border-color:#9b7cff;background:rgba(155,124,255,.17);box-shadow:inset 0 0 0 1px #9b7cff}
 @media (hover:hover){.bk-form:not(.still) .bk-options button:hover{border-color:rgba(165,139,255,.75);background:rgba(155,124,255,.13)}}
@@ -114,65 +112,66 @@
   .bk-intro{position:static}
   .bk-on{margin-top:32px!important}
 }
-@media (min-width:641px) and (max-width:900px){.bk h1{font-size:48px}.bk-lede{max-width:none}.bk-call{gap:18px}}
+@media (min-width:641px) and (max-width:900px){.bk h1{font-size:48px}.bk-lede{max-width:none}.bk-call{gap:16px}}
 /* On a computer the whole page fits on the first screen: questions, audit and quote, no scrolling.
-   --u is one "pixel" that grows and shrinks with the size of the window. */
+   --u is one "pixel" that shrinks on small windows. It stops at about normal size, so big windows
+   get more empty space instead of bigger text. The question card is the only box; the rest stays quiet. */
 @media (min-width:901px){
-  .bk{--u:clamp(.74px,min(calc((100svh - 76px)/724),calc(100vw/1180)),1.5px);display:flex;flex-direction:column;min-height:min(calc(100svh - 76px),calc(860*var(--u)))}
+  .bk{--u:clamp(.74px,min(calc((100svh - 76px)/760),calc(100vw/1200)),1.04px);--card:max(476px,528*var(--u));display:flex;flex-direction:column;min-height:min(calc(100svh - 76px),calc(900*var(--u)))}
   .site-shell>.nav-wrap{padding-bottom:14px;margin-bottom:-14px} /* shorter menu shadow, so it does not dim the card */
-  .bk .container{width:min(max(1180px,1120*var(--u)),calc(100% - 48px))}
-  .bk-hero{padding-top:calc(12*var(--u))}
-  .bk-hero .container{grid-template-columns:minmax(0,1fr) minmax(0,max(520px,541*var(--u)))}
+  .bk .container{width:min(1160px,calc(100% - 64px))}
+  .bk-hero{padding-top:clamp(calc(10*var(--u)),calc((100svh - 76px - 700*var(--u))/2.6),64px)}
+  .bk-hero .container,.bk-below .container{grid-template-columns:minmax(0,1fr) var(--card);gap:clamp(32px,4.8vw,70px)}
   .bk-intro{top:84px;padding-top:calc(4*var(--u))}
-  .bk h1{font-size:min(calc(54*var(--u)),4.6vw)}
-  .bk-lede{max-width:calc(470*var(--u));margin-top:calc(12*var(--u))!important;font-size:max(13px,16*var(--u));line-height:1.5}
-  .bk-on{margin-top:calc(24*var(--u))!important;font-size:max(13px,16*var(--u))}
-  .bk-call{gap:calc(13*var(--u));margin-top:calc(12*var(--u))!important}
+  .bk h1{font-size:min(calc(52*var(--u)),4.4vw)}
+  .bk-lede{max-width:calc(430*var(--u));margin-top:calc(14*var(--u))!important;font-size:max(13px,16*var(--u));line-height:1.5}
+  .bk-on{margin-top:calc(36*var(--u))!important;color:#a3a1b8;font-size:max(12px,13.5*var(--u));font-weight:500;letter-spacing:0}
+  .bk-call{gap:calc(17*var(--u));margin-top:calc(16*var(--u))!important}
   .bk-call li{column-gap:calc(16*var(--u))}
   .bk-call svg{width:20px;height:20px}
-  .bk-call strong{font-size:max(13px,15*var(--u))}
-  .bk-call span{margin-top:1px;font-size:max(12px,14*var(--u));line-height:1.45}
+  .bk-call strong{font-size:max(13px,15.5*var(--u))}
 
-  .bk-card{padding:calc(15*var(--u)) calc(22*var(--u)) calc(16*var(--u));border-radius:20px}
+  .bk-card{padding:calc(16*var(--u)) calc(22*var(--u)) calc(17*var(--u));border-radius:20px}
   .bk-steps{padding-bottom:calc(12*var(--u))!important}
   .bk-steps li{font-size:max(12px,13.5*var(--u))}
   .bk-steps i{width:24px;height:24px;font-size:12px}
   .bk-count{margin-top:calc(11*var(--u))!important;font-size:max(12px,13*var(--u))}
   .bk-bars{margin-top:calc(8*var(--u))}
-  .bk-back{top:calc(-3*var(--u))}
-  .bk-q{min-height:calc(268*var(--u))}
-  .bk-q h2,.bk-time h2{margin-top:calc(14*var(--u));font-size:calc(23*var(--u))}
+  .bk-back{top:calc(19*var(--u) - 22px)}
+  .bk-q{min-height:calc(260*var(--u))}
+  .bk-q h2,.bk-time h2{margin-top:calc(14*var(--u));font-size:calc(21*var(--u))}
   .bk-q>p{margin-top:calc(3*var(--u));font-size:max(12px,14*var(--u))}
-  .bk-options{gap:calc(7*var(--u));margin-top:calc(11*var(--u))}
-  .bk-options button{display:flex;align-items:center;justify-content:space-between;gap:14px;min-height:calc(44*var(--u));padding:4px calc(15*var(--u));border-radius:11px;font-size:max(13px,15*var(--u))}
-  .bk-options small{font-size:max(12px,13*var(--u));text-align:right}
+  .bk-options{gap:calc(8*var(--u));margin-top:calc(12*var(--u))}
+  .bk-options button{min-height:calc(42*var(--u));padding:4px calc(15*var(--u));border-radius:11px;font-size:max(13px,14.5*var(--u));font-weight:500}
   .bk-q input{height:calc(50*var(--u));margin-top:calc(14*var(--u));font-size:15px}
   .bk-q .button{min-height:calc(48*var(--u));margin-top:calc(11*var(--u))}
-  .bk-note{margin-top:calc(11*var(--u))!important;font-size:max(12px,12.5*var(--u));line-height:1.5}
+  .bk-note{margin-top:calc(11*var(--u))!important;color:#9896ac;font-size:max(12px,12*var(--u));line-height:1.5}
 
-  .bk-below{flex:1;display:grid;align-items:center;padding:calc(22*var(--u)) 0 calc(20*var(--u))}
-  .bk-below .container{grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);gap:clamp(32px,4.6vw,66px)}
+  .bk-below{flex:1;display:grid;align-items:center;padding:calc(24*var(--u)) 0 calc(20*var(--u))}
   .bk-earth::before{width:max(3000px,270vw)}
-  .bk-audit{min-height:calc(218*var(--u));padding:calc(24*var(--u)) calc(26*var(--u));border-radius:20px}
-  .bk-audit>h2{max-width:calc(100% - 310*var(--u));font-size:calc(23*var(--u))}
-  .bk-audit>p{max-width:calc(100% - 316*var(--u));margin-top:calc(9*var(--u));font-size:max(12px,14*var(--u));line-height:1.5}
-  .bk-paper{right:calc(22*var(--u));bottom:calc(-12*var(--u));width:calc(290*var(--u));margin:0;padding:calc(14*var(--u)) calc(17*var(--u)) calc(22*var(--u));transform:rotate(2deg)}
+  .bk-audit{display:grid;grid-template-columns:minmax(0,1fr) calc(270*var(--u));column-gap:calc(26*var(--u));max-width:calc(540*var(--u));min-height:0;padding:0;border:0;border-radius:0;background:none;box-shadow:none;overflow:visible}
+  .bk-audit::before{content:"";position:absolute;inset:-30px -40px;z-index:-1;background:radial-gradient(closest-side,rgba(5,5,12,.7),rgba(5,5,12,.5) 55%,transparent)} /* calms the city lights behind the words */
+  .bk-audit>h2{align-self:end;max-width:none;font-size:calc(21*var(--u));text-wrap:balance}
+  .bk-audit>p{align-self:start;max-width:none;margin-top:calc(9*var(--u));font-size:max(12px,13.5*var(--u));line-height:1.5}
+  .bk-paper{position:relative;grid-column:2;grid-row:1/3;right:auto;bottom:auto;width:auto;margin:0;padding:calc(14*var(--u)) calc(16*var(--u)) calc(16*var(--u));border-radius:12px;transform:rotate(1.6deg);transform-origin:center}
   .bk-paper div{font-size:calc(13.5*var(--u))}
   .bk-paper div span{padding:calc(3*var(--u)) calc(8*var(--u));font-size:calc(11.5*var(--u))}
   .bk-paper p{margin:calc(5*var(--u)) 0 calc(4*var(--u));font-size:calc(12*var(--u))}
-  .bk-paper li{grid-template-columns:calc(18*var(--u)) 1fr;gap:calc(8*var(--u));margin-top:calc(7*var(--u));font-size:calc(12.5*var(--u));line-height:1.32}
+  .bk-paper li{grid-template-columns:calc(18*var(--u)) 1fr;gap:calc(8*var(--u));margin-top:calc(7*var(--u));font-size:calc(12*var(--u));line-height:1.32}
   .bk-paper i{width:calc(18*var(--u));height:calc(18*var(--u));font-size:calc(10.5*var(--u))}
-  .bk-quote svg{width:calc(28*var(--u));height:calc(21*var(--u))}
-  .bk-quote blockquote{margin-top:calc(12*var(--u));font-size:min(calc(20*var(--u)),2vw)}
-  .bk-quote figcaption{gap:2px;margin-top:calc(14*var(--u));font-size:max(12px,14*var(--u))}
+  .bk-quote{max-width:calc(470*var(--u))}
+  .bk-quote svg{width:calc(22*var(--u));height:calc(17*var(--u))}
+  .bk-quote blockquote{margin-top:calc(10*var(--u));color:#e9e7f2;font-size:calc(17.5*var(--u));font-weight:400;line-height:1.5}
+  .bk-quote figcaption{gap:2px;margin-top:calc(12*var(--u));color:#a8a7ba;font-size:max(12px,13*var(--u))}
 }
+@media (min-width:901px) and (max-width:1100px){.bk-below .container{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)}}
 @media (max-width:640px){
   .bk .container{width:calc(100% - 28px)}
   .bk-hero{padding-top:40px}
   .bk-hero .container{gap:22px}
   .bk h1{font-size:clamp(33px,10vw,42px)}
   .bk-lede{margin-top:12px!important;font-size:17px;line-height:1.5}
-  .bk-long,.bk-count,.bk-q>p:not(#bkLinkHelp),.bk-options small,.bk-note .desk,.bk-audit{display:none!important}
+  .bk-long,.bk-count,.bk-q>p:not(#bkLinkHelp),.bk-note .desk,.bk-audit{display:none!important}
   .bk-short{display:block}
   ul.bk-short{display:grid;gap:9px;margin-top:14px!important;color:#e4e2ee;font-size:16px;line-height:1.4}
   .bk-short li{display:grid;grid-template-columns:16px minmax(0,1fr);gap:12px;align-items:start}
