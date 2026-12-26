@@ -3,126 +3,503 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Talk with Nest about your game's community, player engagement and feedback operations." />
-  <meta name="robots" content="index, follow" />
+  <meta name="description" content="Book a free 30-minute call with Nest, with no pitch. We look at your game&#x27;s community, and you keep a written audit with 3 things to fix first." />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
   <meta name="theme-color" content="#05050a" />
-  <title>Book a Call — Nest</title>
+  <title>Book a Free 30-Minute Call | Nest</title>
+  <link rel="canonical" href="https://nestgrowth.org/pages/book.html" />
+  <link rel="icon" type="image/webp" href="../assets/logos/galaxy-gradient.webp" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Nest" />
+  <meta property="og:locale" content="en_US" />
+  <meta property="og:url" content="https://nestgrowth.org/pages/book.html" />
+  <meta property="og:title" content="Book a Free 30-Minute Call | Nest" />
+  <meta property="og:description" content="Book a free 30-minute call with Nest, with no pitch. We look at your game&#x27;s community, and you keep a written audit with 3 things to fix first." />
+  <meta property="og:image" content="https://nestgrowth.org/assets/social/nest-home-og.jpg" />
+  <meta property="og:image:secure_url" content="https://nestgrowth.org/assets/social/nest-home-og.jpg" />
+  <meta property="og:image:type" content="image/jpeg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Nest — community operations and player intelligence for game studios." />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Book a Free 30-Minute Call | Nest" />
+  <meta name="twitter:description" content="Book a free 30-minute call with Nest, with no pitch. We look at your game&#x27;s community, and you keep a written audit with 3 things to fix first." />
+  <meta name="twitter:image" content="https://nestgrowth.org/assets/social/nest-home-og.jpg" />
+  <meta name="twitter:image:alt" content="Nest — community operations and player intelligence for game studios." />
+
+  <script type="application/ld+json" id="nest-booking-schema">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": "https://nestgrowth.org/#organization",
+        "name": "Nest",
+        "sameAs": [
+          "https://www.linkedin.com/company/nestgrowth-community"
+        ],
+        "url": "https://nestgrowth.org/",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://nestgrowth.org/assets/logos/nest-lockup-white.webp",
+          "contentUrl": "https://nestgrowth.org/assets/logos/nest-lockup-white.webp"
+        },
+        "image": "https://nestgrowth.org/assets/social/nest-home-og.jpg",
+        "description": "Nest operates gaming communities for game studios, builds player engagement and turns community conversations into structured player intelligence.",
+        "knowsAbout": [
+          "Gaming community operations",
+          "Discord community management for game studios",
+          "Player intelligence and feedback analysis",
+          "Community engagement campaigns",
+          "Game update and launch community support"
+        ]
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://nestgrowth.org/#website",
+        "url": "https://nestgrowth.org/",
+        "name": "Nest",
+        "publisher": {
+          "@id": "https://nestgrowth.org/#organization"
+        },
+        "inLanguage": "en"
+      },
+      {
+        "@type": "ContactPage",
+        "@id": "https://nestgrowth.org/pages/book.html#webpage",
+        "url": "https://nestgrowth.org/pages/book.html",
+        "name": "Book a Free 30-Minute Call | Nest",
+        "description": "Book a free 30-minute call with Nest, with no pitch. We look at your game's community, and you keep a written audit with 3 things to fix first.",
+        "isPartOf": {
+          "@id": "https://nestgrowth.org/#website"
+        },
+        "about": {
+          "@id": "https://nestgrowth.org/#organization"
+        },
+        "publisher": {
+          "@id": "https://nestgrowth.org/#organization"
+        },
+        "breadcrumb": {
+          "@id": "https://nestgrowth.org/pages/book.html#breadcrumb"
+        },
+        "inLanguage": "en"
+      },
+      {
+        "@type": "BreadcrumbList",
+        "@id": "https://nestgrowth.org/pages/book.html#breadcrumb",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Home",
+            "item": "https://nestgrowth.org/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Book a Call",
+            "item": "https://nestgrowth.org/pages/book.html"
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="canonical" href="https://nestgrowth.org/pages/book.html" />
-  <link rel="icon" type="image/webp" href="../assets/logos/galaxy-gradient.webp" sizes="any" />
-  <meta property="og:type" content="website" />
-  <meta property="og:title" content="Book a Call — Nest" />
-  <meta property="og:description" content="Start a conversation with Nest about your game's community, player engagement and feedback operations." />
-  <meta property="og:url" content="https://nestgrowth.org/pages/book.html" />
   <style>
     /* No browser scroll bar, same as the home page. Scrolling itself is unchanged. */
     html { scrollbar-width: none; }
     html::-webkit-scrollbar { display: none; }
-    :root{--bg:#05050a;--panel:#0c0c15;--panel2:#10101c;--text:#f7f7fb;--muted:#a8a8bb;--line:rgba(255,255,255,.1);--line2:rgba(255,255,255,.16);--violet:#9b7cff;--blue:#58b6ff;--max:1180px;--radius:23px}
-    *{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:100px}body{margin:0;color:var(--text);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;background:radial-gradient(circle at 12% 5%,rgba(120,74,255,.15),transparent 30%),radial-gradient(circle at 88% 18%,rgba(50,158,255,.09),transparent 28%),linear-gradient(180deg,#05050a 0%,#07070f 55%,#050509 100%);-webkit-font-smoothing:antialiased;overflow-x:clip}body::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.38;background-image:radial-gradient(circle at 12% 19%,rgba(255,255,255,.75) 0 1px,transparent 1.5px),radial-gradient(circle at 78% 24%,rgba(255,255,255,.52) 0 1px,transparent 1.5px),radial-gradient(circle at 55% 71%,rgba(255,255,255,.38) 0 1px,transparent 1.5px),radial-gradient(circle at 91% 66%,rgba(255,255,255,.58) 0 1px,transparent 1.5px);background-size:360px 360px,420px 420px,500px 500px,620px 620px}a{color:inherit;text-decoration:none}button,input,textarea,select{font:inherit}button{color:inherit}.shell{position:relative;z-index:1}.container{width:min(var(--max),calc(100% - 48px));margin:0 auto}
-    .nav-wrap{position:sticky;top:0;z-index:50;background:linear-gradient(to bottom,rgba(5,5,10,.96),rgba(5,5,10,.78) 68%,rgba(5,5,10,0));backdrop-filter:blur(12px) saturate(1.05);-webkit-backdrop-filter:blur(12px) saturate(1.05);padding:0 0 18px;margin-bottom:-18px}.nav{min-height:76px;display:flex;align-items:center;justify-content:space-between;gap:24px}.brand{display:inline-flex;align-items:center;gap:10px;flex:0 0 auto}.brand img{width:31px;height:35px;object-fit:contain}.brand-word{font-size:13px;font-weight:800;letter-spacing:.22em}.nav-links{display:flex;align-items:center;gap:clamp(15px,2vw,26px);margin-left:auto}.nav-links a{font-size:11px;color:#b9b9c9;transition:color .2s}.nav-links a:hover,.nav-links a[aria-current=page]{color:#fff}.button{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:43px;padding:11px 17px;border:1px solid var(--line2);border-radius:999px;background:rgba(255,255,255,.05);font-size:12px;font-weight:650;transition:transform .2s,border-color .2s,background .2s}.button:hover{transform:translateY(-2px);border-color:rgba(255,255,255,.3);background:rgba(255,255,255,.09)}.button:disabled{opacity:.42;cursor:not-allowed;transform:none;box-shadow:none}.button.primary{border-color:transparent;background:linear-gradient(135deg,#9b7cff,#58b6ff);box-shadow:0 10px 30px rgba(117,115,255,.2);color:#fff}.button.primary:hover{box-shadow:0 14px 36px rgba(117,115,255,.3)}.menu-toggle{display:none;width:42px;height:42px;border:1px solid var(--line);border-radius:50%;background:rgba(255,255,255,.04);cursor:pointer}.menu-toggle span,.menu-toggle::before,.menu-toggle::after{content:"";display:block;width:16px;height:1px;background:#fff;margin:4px auto;transition:transform .2s}.mobile-menu{display:none}
-    .hero{padding:88px 0 58px}.hero-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(390px,.92fr);gap:clamp(34px,6vw,84px);align-items:center}.kicker{display:flex;align-items:center;gap:9px;color:#aaa5c2;text-transform:uppercase;letter-spacing:.15em;font-size:10px;font-weight:700;margin-bottom:21px}.kicker::before{content:"";width:7px;height:7px;border-radius:50%;background:linear-gradient(135deg,var(--violet),var(--blue));box-shadow:0 0 13px rgba(155,124,255,.7)}h1{font-size:clamp(47px,6.1vw,78px);line-height:.98;letter-spacing:-.065em;font-weight:550;margin:0;max-width:690px} .gradient{background:linear-gradient(120deg,#fff 10%,#c9c4ff 54%,#8dd7ff 94%);-webkit-background-clip:text;background-clip:text;color:transparent}.hero-copy{max-width:600px;color:#aaaabd;font-size:16px;line-height:1.8;margin:24px 0 0}.hero-points{display:flex;flex-wrap:wrap;gap:9px;margin-top:27px}.hero-points span{border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.025);border-radius:999px;padding:8px 11px;color:#b7b6c9;font-size:10px;letter-spacing:.02em}
-    .booking-card{position:relative;overflow:hidden;border:1px solid rgba(255,255,255,.12);border-radius:28px;background:linear-gradient(155deg,rgba(19,18,32,.96),rgba(9,9,16,.96));box-shadow:0 35px 90px rgba(0,0,0,.34),0 0 60px rgba(125,91,255,.08);padding:25px}.booking-card::before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 100% 0%,rgba(139,112,255,.13),transparent 43%)}.booking-card>*{position:relative}.booking-card-head{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-bottom:19px;border-bottom:1px solid var(--line)}.booking-card-head strong{font-size:13px}.status{display:inline-flex;align-items:center;gap:7px;border:1px solid rgba(255,203,126,.2);border-radius:999px;padding:7px 9px;color:#d8bd91;font-size:9px;font-weight:650;letter-spacing:.04em;white-space:nowrap}.status::before{content:"";width:6px;height:6px;border-radius:50%;background:#d6a65d;box-shadow:0 0 9px rgba(214,166,93,.55)}
-    .stepper{display:grid;grid-template-columns:repeat(5,1fr);gap:5px;padding:22px 0 20px}.step{display:grid;gap:8px;justify-items:center;min-width:0;color:#77778c;font-size:9px;text-align:center}.step-num{width:27px;height:27px;display:grid;place-items:center;border:1px solid rgba(255,255,255,.13);border-radius:50%;font-size:10px;font-weight:700}.step.active{color:#e6e2ff}.step.active .step-num{background:linear-gradient(135deg,rgba(155,124,255,.3),rgba(88,182,255,.16));border-color:rgba(168,145,255,.55);color:#fff;box-shadow:0 0 18px rgba(155,124,255,.14)}.step.complete .step-num{border-color:rgba(105,205,171,.45);color:#8ed9bd}.step-label{white-space:nowrap}
-    .stage-title{font-size:19px;letter-spacing:-.035em;margin:0 0 7px}.stage-copy{color:#9292a8;font-size:11px;line-height:1.6;margin:0 0 17px}.meeting-options{display:grid;gap:10px}.meeting-option{width:100%;display:flex;align-items:flex-start;gap:13px;text-align:left;padding:15px;border:1px solid rgba(255,255,255,.1);border-radius:15px;background:rgba(255,255,255,.025);cursor:pointer;transition:border-color .2s,background .2s,transform .2s}.meeting-option:hover{border-color:rgba(255,255,255,.23);transform:translateY(-1px)}.meeting-option[aria-pressed=true]{border-color:rgba(155,124,255,.65);background:linear-gradient(135deg,rgba(155,124,255,.13),rgba(88,182,255,.06));box-shadow:inset 0 0 0 1px rgba(155,124,255,.08)}.option-radio{width:16px;height:16px;flex:0 0 16px;border:1px solid #77778d;border-radius:50%;margin-top:2px;position:relative}.meeting-option[aria-pressed=true] .option-radio{border-color:#b7a4ff}.meeting-option[aria-pressed=true] .option-radio::after{content:"";position:absolute;inset:3px;border-radius:50%;background:#b7a4ff}.option-body{display:grid;gap:5px;min-width:0}.option-body strong{font-size:12px}.option-body small{font-size:10px;line-height:1.55;color:#9292a8}.option-meta{font-size:9px;color:#77778d}.stage-actions{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:18px}.stage-actions .button{min-height:39px;padding:9px 14px;font-size:10px}.stage-help{font-size:9px;color:#77778d;line-height:1.5}.booking-stage{min-height:305px}.connection-state{min-height:264px;display:grid;align-content:center;justify-items:center;text-align:center;padding:22px 14px;border:1px dashed rgba(255,255,255,.14);border-radius:17px;background:rgba(255,255,255,.018)}.connection-icon{width:48px;height:48px;border:1px solid rgba(155,124,255,.25);border-radius:15px;display:grid;place-items:center;color:#c7b9ff;background:rgba(155,124,255,.08);margin-bottom:17px}.connection-state h3{font-size:15px;margin:0 0 8px;letter-spacing:-.025em}.connection-state p{max-width:360px;margin:0;color:#9898aa;font-size:10px;line-height:1.75}.timezone{display:inline-flex;align-items:center;gap:7px;border:1px solid rgba(255,255,255,.1);border-radius:999px;padding:7px 10px;color:#b5b5c6;font-size:9px;margin-top:16px}.timezone strong{color:#e8e6f4;font-weight:600}.step-locked{opacity:.48}.booking-note{display:flex;gap:11px;align-items:flex-start;margin-top:17px;padding:12px 13px;border-radius:13px;background:rgba(255,255,255,.025);color:#8f8fa4;font-size:9px;line-height:1.65}.booking-note svg{flex:0 0 auto;margin-top:1px;color:#a99bdf}
-    .section{padding:65px 0}.section-heading{max-width:700px;margin-bottom:27px}.eyebrow{font-size:10px;color:#9290a8;letter-spacing:.15em;text-transform:uppercase;font-weight:700;margin:0 0 12px}.section-heading h2{font-size:clamp(28px,4vw,43px);line-height:1.05;letter-spacing:-.05em;font-weight:550;margin:0 0 12px}.section-heading p{margin:0;color:#9696aa;font-size:13px;line-height:1.75}.prepare-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.prepare-card{border:1px solid var(--line);border-radius:17px;padding:19px;background:rgba(255,255,255,.025);min-height:130px}.prepare-card span{display:block;font-size:9px;color:#77778d;margin-bottom:22px;letter-spacing:.1em}.prepare-card strong{font-size:12px;line-height:1.5;font-weight:600}.form-preview{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:27px}.field-preview{border:1px solid rgba(255,255,255,.09);border-radius:12px;padding:12px 13px;background:rgba(255,255,255,.018);color:#aaaabd;font-size:10px}.field-preview.wide{grid-column:1/-1}.field-preview small{display:block;color:#707087;font-size:8px;margin-bottom:5px}.field-preview em{color:#c5b6ff;font-style:normal;font-size:8px;margin-left:5px}
-    .closing{padding:36px 0 105px}.closing-panel{border:1px solid rgba(255,255,255,.1);border-radius:24px;padding:30px;background:radial-gradient(ellipse at 90% 0%,rgba(125,91,255,.12),transparent 45%),rgba(255,255,255,.018);display:flex;align-items:center;justify-content:space-between;gap:25px}.closing-panel h2{font-size:22px;letter-spacing:-.04em;margin:0 0 7px}.closing-panel p{font-size:11px;line-height:1.7;color:#9292a7;margin:0;max-width:580px}
-    .footer{position:relative;z-index:2;padding:48px 0 28px;background:#08080f;border-top:1px solid rgba(255,255,255,.065)}.footer-grid{display:grid;grid-template-columns:1.3fr repeat(3,1fr);gap:34px}.footer-brand p{max-width:235px;margin:14px 0 0;color:#88889d;font-size:11px;line-height:1.7}.footer-heading{margin:0 0 15px;color:#818195;font-size:9px;font-weight:700;letter-spacing:.14em;text-transform:uppercase}.footer-links{display:grid;gap:11px}.footer-links a{color:#b9b9c9;font-size:11px;transition:color .2s}.footer-links a:hover{color:#fff}.footer-bottom{display:flex;justify-content:space-between;gap:18px;margin-top:38px;padding-top:18px;border-top:1px solid rgba(255,255,255,.07);color:#77778c;font-size:10px}.footer-bottom a:hover{color:#fff}
-    :focus-visible{outline:2px solid #b7a4ff;outline-offset:4px}
-    @media(max-width:980px){.nav-links{display:none}.menu-toggle{display:block}.mobile-menu{position:absolute;top:69px;left:24px;right:24px;padding:13px;border:1px solid var(--line);border-radius:17px;background:rgba(10,10,18,.97);backdrop-filter:blur(18px);box-shadow:0 20px 50px rgba(0,0,0,.4)}.mobile-menu.open{display:grid}.mobile-menu a{padding:12px;border-radius:9px;font-size:12px;color:#c4c4d2}.mobile-menu a:hover{background:rgba(255,255,255,.05)}.mobile-menu .mobile-cta{margin-top:5px;background:linear-gradient(135deg,#9b7cff,#58b6ff);color:#fff;text-align:center}.hero-grid{grid-template-columns:1fr;gap:36px}.hero-copy{max-width:700px}.booking-card{max-width:650px;width:100%}.prepare-grid{grid-template-columns:repeat(2,1fr)}}
-    @media(max-width:640px){.container{width:calc(100% - 30px)}.nav{min-height:66px}.hero{padding:66px 0 38px}.hero-grid{gap:28px}h1{font-size:clamp(43px,12vw,61px)}.hero-copy{font-size:13px;line-height:1.75}.hero-points{gap:7px}.hero-points span{font-size:8px;padding:7px 9px}.booking-card{padding:16px;border-radius:21px}.booking-card-head{align-items:flex-start;flex-direction:column}.stepper{gap:1px}.step{font-size:8px}.step-num{width:24px;height:24px}.step-label{font-size:7px}.booking-stage{min-height:325px}.stage-title{font-size:17px}.meeting-option{padding:13px}.stage-actions{align-items:flex-start;flex-direction:column}.stage-actions .button{width:100%}.section{padding:48px 0}.prepare-grid{grid-template-columns:1fr 1fr;gap:8px}.prepare-card{min-height:112px;padding:14px}.prepare-card span{margin-bottom:15px}.form-preview{grid-template-columns:1fr}.field-preview.wide{grid-column:auto}.closing{padding:20px 0 75px}.closing-panel{align-items:flex-start;flex-direction:column;padding:23px}.closing-panel .button{width:100%}.footer-grid{grid-template-columns:1fr 1fr;gap:25px 18px}.footer-brand{grid-column:1/-1}.footer-bottom{flex-direction:column;font-size:9px;margin-top:28px}}
-    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
-
-    /* Shared NEST navigation and combined lockup — aligned with the approved mini-pages. */
-    .nav-wrap {
-      position: sticky; top: 0; z-index: 50; isolation: isolate; width: 100%;
-      padding: 0 0 64px; margin-bottom: -64px; border: 0; border-radius: 0;
-      background: linear-gradient(to bottom,
-        rgba(5,5,10,.96) 0%, rgba(5,5,10,.92) 30%, rgba(5,5,11,.78) 48%,
-        rgba(5,5,11,.55) 62%, rgba(5,5,11,.30) 76%, rgba(5,5,11,.12) 88%,
-        rgba(5,5,10,0) 100%);
-      backdrop-filter: none; -webkit-backdrop-filter: none; pointer-events: none;
-    }
-    .nav-wrap::before {
-      content: ""; position: absolute; inset: 0; z-index: 0; pointer-events: none;
-      backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
-      -webkit-mask-image: linear-gradient(to bottom,#000 0%,#000 35%,transparent 100%);
-      mask-image: linear-gradient(to bottom,#000 0%,#000 35%,transparent 100%);
-    }
-    .nav-wrap::after { display: none; }
-    .nav-wrap > .container { position: relative; z-index: 2; width: min(1500px,calc(100% - 64px)); }
-    .nav-wrap .nav { pointer-events: auto; }
-    .nav { min-height: 68px; height: 68px; gap: 0; padding: 0; border: 0; border-radius: 0; background: transparent; box-shadow: none; }
-    .nav > .brand { height: 100%; min-height: 0; align-self: stretch; display: inline-flex; align-items: center; justify-content: flex-start; gap: 0; margin: 0; padding: 0; line-height: 0; }
-    .brand-logo-frame { position: relative; display: block; width: clamp(66px,5.28vw,74.4px); margin-left: 8px; aspect-ratio: 2.6416; flex: 0 0 auto; overflow: hidden; line-height: 0; }
-    .brand-logo-frame img { position: absolute; display: block; width: 167.5%; max-width: none; height: auto; left: -34.3%; top: -172.4%; object-fit: contain; margin: 0; padding: 0; }
-    .nav-links { display: flex; align-items: center; gap: clamp(18px,1.7vw,26px); margin-left: auto; margin-right: 16px; }
-    .nav-links a { color: #c4c4d1; font-size: 12px; font-weight: 500; letter-spacing: -.01em; line-height: 1; white-space: nowrap; transition: color .2s ease; }
-    .nav-links a:hover,.nav-links a[aria-current="page"] { color: #fff; }
-    .nav-links a[aria-current="page"]::after { display: none; }
-    .nav .button { min-height: 36px; padding: 8px 13px; font-size: 11.5px; letter-spacing: -.01em; white-space: nowrap; }
-    .menu-toggle { display: none; width: 38px; height: 38px; padding: 0; border: 1px solid rgba(255,255,255,.16); border-radius: 50%; background: rgba(255,255,255,.045); color: #fff; cursor: pointer; pointer-events: auto; }
-    .menu-toggle span,.menu-toggle::before,.menu-toggle::after { content: ""; display: block; width: 15px; height: 1px; margin: 4px auto; background: #fff; }
-    .mobile-menu { display: none; position: absolute; top: 64px; right: 0; z-index: 80; width: min(310px,calc(100vw - 32px)); padding: 12px; border: 1px solid rgba(255,255,255,.12); border-radius: 17px; background: rgba(9,9,17,.97); box-shadow: 0 22px 55px rgba(0,0,0,.42); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px); pointer-events: auto; }
-    .mobile-menu.open { display: grid; }
-    .mobile-menu a { display: block; padding: 12px; border-radius: 9px; color: #c8c8d8; font-size: 12px; }
-    .mobile-menu a:hover,.mobile-menu a[aria-current="page"] { background: rgba(255,255,255,.055); color: #fff; }
-    .footer { background: linear-gradient(180deg,rgba(3,3,6,0) 0%,rgba(9,9,16,.88) 38%,#090910 100%); border-top: 1px solid rgba(255,255,255,.06); }
-    .footer > .container { width: min(1240px,calc(100% - 40px)); }
-    .footer-grid,.footer-bottom { width: min(880px,100%); margin-left: auto; margin-right: auto; }
-    .footer-brand .brand-logo-frame { width: clamp(150px,18vw,190px); }
-    .booking-card-head { align-items: flex-start; }
-    .booking-card-head > div { display: grid; gap: 6px; }
-    .booking-overline { color: #a99bdf; font-size: 9px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; }
-
-    .booking-preview-steps { display: grid; grid-template-columns: repeat(5,minmax(0,1fr)); gap: 5px; padding: 21px 0 7px; }
-    .booking-preview-step { display: grid; justify-items: center; align-content: start; gap: 8px; min-width: 0; color: #85859a; font-size: 9px; text-align: center; }
-    .booking-preview-step .step-num { width: 27px; height: 27px; display: grid; place-items: center; border: 1px solid rgba(255,255,255,.13); border-radius: 50%; color: #aaaabd; font-size: 10px; font-weight: 700; }
-    .booking-preview-step > span:last-child { white-space: nowrap; }
-    @media (max-width:640px) { .booking-preview-steps { gap: 1px; } .booking-preview-step { font-size: 8px; gap: 7px; } .booking-preview-step .step-num { width: 24px; height: 24px; } .booking-preview-step > span:last-child { font-size: 7px; } }
-
-    .booking-unavailable { min-height: 305px; display: flex; flex-direction: column; align-items: flex-start; justify-content: center; padding: 25px 4px 15px; }
-    .booking-unavailable .connection-icon { margin: 0 0 21px; }
-    .booking-unavailable h2 { max-width: 390px; margin: 7px 0 10px; font-size: clamp(24px,3vw,32px); line-height: 1.08; letter-spacing: -.045em; }
-    .booking-unavailable > p:not(.booking-overline) { max-width: 420px; margin: 0; color: #a1a1b4; font-size: 12px; line-height: 1.8; }
-    .booking-email { margin-top: 23px; }
-    .booking-assurance { margin-top: 11px; color: #77778d; font-size: 9px; }
-    .preparation-note { display: flex; align-items: flex-start; gap: 10px; margin: 23px 0 0; padding: 15px 17px; border: 1px solid rgba(255,255,255,.08); border-radius: 14px; background: rgba(255,255,255,.02); color: #9696aa; font-size: 11px; line-height: 1.7; }
-    .preparation-note span { color: #b9a5ff; }
-    @media (max-width:1000px) {
-      .nav-wrap > .container { width: min(1500px,calc(100% - 40px)); position: relative; }
-      .nav-links,.nav > .button { display: none; }
-      .menu-toggle { display: block; margin-left: auto; }
-    }
-    @media (max-width:640px) {
-      .nav-wrap > .container { width: calc(100% - 28px); }
-      .nav { min-height: 60px; height: 60px; }
-      .brand-logo-frame { width: 64.8px; }
-      .footer > .container { width: min(1240px,calc(100% - 24px)); }
-      .booking-unavailable { min-height: 0; padding: 22px 1px 14px; }
+    :root {
+      color-scheme: dark;
+      --bg: #05050a;
+      --bg-soft: #090912;
+      --panel: rgba(255,255,255,.035);
+      --panel-strong: rgba(255,255,255,.055);
+      --text: #f7f7fb;
+      --muted: #a8a8bb;
+      --muted-2: #85859b;
+      --line: rgba(255,255,255,.10);
+      --line-strong: rgba(255,255,255,.16);
+      --accent: #a58bff;
+      --accent-blue: #78c5ff;
+      --max: 1240px;
+      --radius: 22px;
     }
 
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 94px; background: #030306; overflow-x: clip; }
+    body {
+      margin: 0;
+      color: var(--text);
+      background:
+        radial-gradient(circle at 11% 9%, rgba(120,74,255,.15), transparent 29%),
+        radial-gradient(circle at 87% 23%, rgba(50,158,255,.09), transparent 27%),
+        radial-gradient(circle at 53% 65%, rgba(211,111,255,.045), transparent 34%),
+        linear-gradient(180deg, #05050a 0%, #05050b 48%, #040408 88%, #030306 100%);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: clip;
+    }
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      opacity: .22;
+      background-image:
+        radial-gradient(circle at 12% 19%, rgba(255,255,255,.78) 0 1px, transparent 1.5px),
+        radial-gradient(circle at 78% 24%, rgba(255,255,255,.48) 0 1px, transparent 1.5px),
+        radial-gradient(circle at 55% 71%, rgba(255,255,255,.34) 0 1px, transparent 1.5px),
+        radial-gradient(circle at 91% 66%, rgba(255,255,255,.52) 0 1px, transparent 1.5px),
+        radial-gradient(circle at 27% 84%, rgba(255,255,255,.28) 0 1px, transparent 1.5px);
+      background-size: 360px 360px, 420px 420px, 500px 500px, 620px 620px, 540px 540px;
+    }
+    body::after {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      background: radial-gradient(circle at center, transparent 42%, rgba(0,0,0,.28) 100%);
+    }
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; }
+    img { max-width: 100%; display: block; }
+    .site-shell { position: relative; z-index: 1; }
+    .container { width: min(var(--max), calc(100% - 48px)); margin: 0 auto; }
+
+    /* Navigation — intentionally quieter than the homepage hero. */
+    .nav-wrap { position: sticky; top: 0; z-index: 50; isolation: isolate; padding: 0 0 44px; margin-bottom: -44px; pointer-events: none; background: linear-gradient(to bottom, rgba(5,5,10,.96) 0%, rgba(5,5,10,.9) 42%, rgba(5,5,10,.72) 60%, rgba(5,5,10,.44) 75%, rgba(5,5,10,.17) 89%, rgba(5,5,10,0) 100%); }
+    /* The blur fades out with the tint, so the bar has no visible bottom edge. */
+    .nav-wrap::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); -webkit-mask-image: linear-gradient(to bottom, #000 40%, transparent 100%); mask-image: linear-gradient(to bottom, #000 40%, transparent 100%); }
+    .nav-wrap .nav, .nav-wrap .mobile-menu { pointer-events: auto; }
+    .nav {
+      min-height: 76px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+    .brand { display: inline-flex; align-items: center; gap: 10px; flex: 0 0 auto; }
+    .brand img { width: 31px; height: 35px; object-fit: contain; }
+    .brand-word { font-size: 15px; font-weight: 800; letter-spacing: .17em; }
+    .nav-links { display: flex; align-items: center; gap: clamp(16px, 2vw, 27px); margin-left: auto; }
+    .nav-links a { color: #b8b8c8; font-size: 12px; font-weight: 500; transition: color .2s ease; white-space: nowrap; }
+    .nav-links a:hover, .nav-links a[aria-current="page"] { color: #fff; }
+    .nav-links a[aria-current="page"] { position: relative; }
+    .nav-links a[aria-current="page"]::after { content: ""; position: absolute; left: 0; right: 0; bottom: -9px; height: 1px; background: linear-gradient(90deg, var(--accent), var(--accent-blue)); }
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      min-height: 44px;
+      padding: 11px 18px;
+      border: 1px solid rgba(255,255,255,.15);
+      border-radius: 999px;
+      background: rgba(255,255,255,.055);
+      color: #fff;
+      font-size: 13px;
+      font-weight: 600;
+      transition: transform .2s ease, border-color .2s ease, background .2s ease, box-shadow .2s ease;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .button:hover { transform: translateY(-2px); border-color: rgba(255,255,255,.28); background: rgba(255,255,255,.09); }
+    .button.primary {
+      border-color: transparent;
+      background: linear-gradient(135deg, #9b7cff, #58b6ff);
+      box-shadow: 0 10px 32px rgba(117,115,255,.20);
+    }
+    .button.primary:hover { box-shadow: 0 14px 38px rgba(117,115,255,.32); }
+    .menu-toggle { display: none; width: 44px; height: 44px; padding: 0; border: 1px solid var(--line); border-radius: 50%; background: rgba(255,255,255,.04); color: white; cursor: pointer; }
+    .menu-toggle span, .menu-toggle::before, .menu-toggle::after { content: ""; display: block; width: 16px; height: 1px; margin: 4px auto; background: currentColor; transition: transform .2s ease; }
+    .mobile-menu { display: none; }
+    main { position: relative; z-index: 3; }
   </style>
-  <style id="nest-phone-book-button">
-    /* Phones and tablets: "Book a Call" stays visible in the top bar, same as the other pages. */
-    @media (max-width: 1000px) {
-      .nav > .button { display: inline-flex; }
-      .nav > .button > span { display: none; }
-      .menu-toggle { margin-left: 0; }
+  <style id="nest-footer">
+    /* Same footer as every other page. */
+    .footer { position: relative; z-index: 2; padding: 53px 0 30px; background: #08080f; border-top: 1px solid rgba(255,255,255,.065); }
+    .footer-grid { display: grid; grid-template-columns: 1.3fr repeat(3,1fr); gap: 36px; }
+    .footer-brand p { max-width: 230px; margin: 15px 0 0; color: #88889d; font-size: 12px; line-height: 1.7; }
+    .footer-heading { margin: 0 0 17px; color: #818195; font-size: 10px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; }
+    .footer-links { display: grid; gap: 12px; }
+    .footer-links a, .footer-links span { color: #c0c0ce; font-size: 12px; transition: color .2s ease; }
+    .footer-links a:hover { color: #fff; }
+    .footer-bottom { display: flex; align-items: center; justify-content: space-between; gap: 20px; margin-top: 50px; padding-top: 20px; border-top: 1px solid rgba(255,255,255,.07); color: #8f8fa6; font-size: 11px; }
+    .footer-bottom a { color: #a5a5b6; }
+    @media (max-width: 900px) {
+      .footer-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+      .footer-links { gap: 0; }
+      .footer-links a { display: flex; align-items: center; min-height: 44px; font-size: 14px; }
+      .footer-bottom a { display: inline-flex; align-items: center; min-height: 44px; }
     }
     @media (max-width: 640px) {
-      .nav > .button { min-height: 34px; padding: 7px 11px; font-size: 10.5px; }
+      .footer-grid { grid-template-columns: 1fr 1fr; gap: 30px 20px; }
+      .footer-brand { grid-column: 1 / -1; }
+      .footer-bottom { flex-direction: column; align-items: flex-start; margin-top: 36px; }
     }
   </style>
+  <style id="nest-mini-page-background-and-footer-standard">
+    /* Match the homepage's dark cosmic finish without adding its animated horizon. */
+    .footer .brand-logo-frame { width: 132px; margin-left: 0; }
+    .footer {
+      isolation: isolate;
+      background: #090910;
+    }
+    .footer::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 100%;
+      height: 240px;
+      z-index: -1;
+      pointer-events: none;
+      background: linear-gradient(
+        180deg,
+        rgba(3, 3, 6, 0) 0%,
+        #030306 68%,
+        #090910 100%
+      );
+    }
+
+    /* Homepage footer content is constrained to an 880px reading width. */
+    .footer-grid,
+    .footer-bottom {
+      width: min(880px, calc(100% - 40px));
+      margin-left: auto;
+      margin-right: auto;
+    }
+    @media (max-width: 640px) {
+      .footer-grid,
+      .footer-bottom { width: calc(100% - 24px); }
+    }
+  </style>
+  <style id="nest-final-homepage-alignment">
+    /* Match the homepage navigation's exact outer width, height and smoky fade. */
+    .site-shell > .nav-wrap {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      isolation: isolate;
+      width: 100%;
+      padding: 0 0 64px;
+      margin-bottom: -64px;
+      border: 0;
+      border-radius: 0;
+      backdrop-filter: none;
+      -webkit-backdrop-filter: none;
+      background: linear-gradient(
+        to bottom,
+        rgba(5, 5, 10, 0.96) 0%,
+        rgba(5, 5, 10, 0.92) 30%,
+        rgba(5, 5, 11, 0.78) 48%,
+        rgba(5, 5, 11, 0.55) 62%,
+        rgba(5, 5, 11, 0.30) 76%,
+        rgba(5, 5, 11, 0.12) 88%,
+        rgba(5, 5, 10, 0) 100%
+      );
+      pointer-events: none;
+    }
+
+    .site-shell > .nav-wrap::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 35%, transparent 100%);
+      mask-image: linear-gradient(to bottom, #000 0%, #000 35%, transparent 100%);
+    }
+
+    .site-shell > .nav-wrap::after { display: none; }
+
+    .site-shell > .nav-wrap > .container {
+      position: relative;
+      z-index: 2;
+      width: min(1500px, calc(100% - 64px));
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .site-shell > .nav-wrap .nav {
+      min-height: 68px;
+      height: 68px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0;
+      padding: 0;
+      border: 0;
+      border-radius: 0;
+      background: transparent;
+      box-shadow: none;
+      pointer-events: auto;
+    }
+
+    /* Current homepage logo frame: half-sized lockup, original crop and 8px offset. */
+    .site-shell > .nav-wrap .brand-logo-frame {
+      position: relative;
+      display: block;
+      width: clamp(66px, 5.28vw, 74.4px);
+      margin-left: 8px;
+      aspect-ratio: 2.6416;
+      flex: 0 0 auto;
+      overflow: hidden;
+      line-height: 0;
+    }
+    .site-shell > .nav-wrap .brand-logo-frame img {
+      position: absolute;
+      display: block;
+      width: 167.5%;
+      max-width: none;
+      height: auto;
+      left: -34.3%;
+      top: -172.4%;
+      object-fit: contain;
+      margin: 0;
+      padding: 0;
+    }
+
+    .site-shell > .nav-wrap .nav-links {
+      display: flex;
+      gap: clamp(18px, 1.7vw, 26px);
+      align-items: center;
+      margin-left: auto;
+      margin-right: 16px;
+    }
+    .site-shell > .nav-wrap .nav-links a {
+      color: #b8b8c5;
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: -0.01em;
+      transition: color .2s ease;
+      white-space: nowrap;
+    }
+    .site-shell > .nav-wrap .nav-links a:hover,
+    .site-shell > .nav-wrap .nav-links a[aria-current="page"] { color: #fff; }
+    /* Active page is indicated by colour only, matching the homepage's restrained nav. */
+    .site-shell > .nav-wrap .nav-links a[aria-current="page"]::after { display: none; }
+
+    .site-shell > .nav-wrap .nav > .button {
+      min-height: 36px;
+      padding: 8px 13px;
+      font-size: 11.5px;
+      letter-spacing: -0.01em;
+      pointer-events: auto;
+    }
+    .site-shell > .nav-wrap .nav > .button.primary {
+      background: linear-gradient(135deg, rgba(155,124,255,.96), rgba(88,182,255,.92));
+      border-color: transparent;
+      box-shadow: 0 12px 36px rgba(117,115,255,.26);
+    }
+    .site-shell > .nav-wrap .nav > .button.primary:hover {
+      box-shadow: 0 16px 44px rgba(117,115,255,.38);
+    }
+
+    .site-shell > .nav-wrap .menu-toggle {
+      display: none;
+      width: 38px;
+      height: 38px;
+      padding: 0;
+      border: 1px solid rgba(255,255,255,.16);
+      border-radius: 50%;
+      background: rgba(255,255,255,.045);
+      cursor: pointer;
+      pointer-events: auto;
+    }
+    .site-shell > .nav-wrap .menu-toggle span,
+    .site-shell > .nav-wrap .menu-toggle::before,
+    .site-shell > .nav-wrap .menu-toggle::after {
+      content: "";
+      display: block;
+      width: 15px;
+      height: 1px;
+      margin: 4px auto;
+      background: #fff;
+    }
+
+    .site-shell > .nav-wrap .mobile-menu {
+      display: none;
+      position: absolute;
+      top: 64px;
+      right: 0;
+      left: auto;
+      z-index: 80;
+      width: min(310px, calc(100vw - 32px));
+      padding: 12px;
+      border: 1px solid rgba(255,255,255,.12);
+      border-radius: 17px;
+      background: rgba(9,9,17,.97);
+      box-shadow: 0 22px 55px rgba(0,0,0,.42);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      pointer-events: auto;
+    }
+    .site-shell > .nav-wrap .mobile-menu.open { display: grid; }
+    .site-shell > .nav-wrap .mobile-menu a {
+      display: block;
+      padding: 12px;
+      border-radius: 9px;
+      color: #c8c8d8;
+      font-size: 12px;
+    }
+    .site-shell > .nav-wrap .mobile-menu a:hover,
+    .site-shell > .nav-wrap .mobile-menu a[aria-current="page"] {
+      background: rgba(255,255,255,.055);
+      color: #fff;
+    }
+    .site-shell > .nav-wrap .mobile-menu .mobile-cta {
+      margin-top: 6px;
+      text-align: center;
+      background: linear-gradient(135deg,#9b7cff,#58b6ff);
+      color: #fff;
+      font-weight: 700;
+    }
+
+    @media (max-width: 1000px) {
+      .site-shell > .nav-wrap > .container {
+        position: relative;
+        width: min(1500px, calc(100% - 40px));
+      }
+      .site-shell > .nav-wrap .nav-links { display: none; }
+      .site-shell > .nav-wrap .menu-toggle { display: block; margin-left: 0; }
+      .site-shell > .nav-wrap .nav > .button { display: inline-flex; }
+    }
+    @media (max-width: 640px) {
+      .site-shell > .nav-wrap > .container { width: calc(100% - 28px); }
+      .site-shell > .nav-wrap .nav { min-height: 60px; height: 60px; }
+      .site-shell > .nav-wrap .brand-logo-frame { width: 64.8px; }
+      .site-shell > .nav-wrap .nav > .button {
+        min-height: 34px;
+        padding: 7px 11px;
+        font-size: 10.5px;
+      }
+    }
+  </style>
+  <style id="nest-official-logo-standard">
+/* Official NEST lockup (from the co-founder's repo), cropped in a frame. Wider NEST letter spacing, bigger than the old inline mark. */
+.nav .brand, .brand { display:inline-flex; align-items:center; flex:0 0 auto; line-height:0; gap:0; }
+.brand-logo-frame { position:relative; display:block; width:clamp(66px,5.28vw,74.4px); margin-left:8px; aspect-ratio:2.6416; flex:0 0 auto; overflow:hidden; line-height:0; }
+.brand-logo-frame img { position:absolute; display:block; width:167.5%; max-width:none; height:auto; left:-34.3%; top:-172.4%; object-fit:contain; margin:0; padding:0; }
+@media (max-width:640px){ .brand-logo-frame { width:64.8px; } }
+</style>
+  <link rel="stylesheet" href="../css/book-call.css" />
 </head>
 <body>
   <!-- NEST STARFIELD: moving background stars. Same block on every page. -->
   <style id="nest-starfield-style">
-    /* The colour shown when the page is pulled past its top or end. Without it, browsers show white. */
-    body { background-color: #08080e; }
-    #nestStars { position: fixed; top: 0; left: 0; z-index: 0; width: 100%; height: 100vh; height: 100lvh; pointer-events: none; opacity: 0.69; }
+    /* The colour shown when the page is pulled past its top or end. Matched to the header and footer. */
+    html { background-color: #08080e; }
+    #nestStars { position: fixed; top: 0; left: 0; z-index: 0; width: 100%; height: 100vh; height: 100lvh; pointer-events: none; }
     /* The original static stars stay as a fallback if the canvas cannot run. */
     body.nest-stars-on::before { display: none; }
   </style>
@@ -252,123 +629,213 @@
     requestAnimationFrame(loop);
   })();
   </script>
-<div class="shell" id="top">
-  <header class="nav-wrap">
-    <div class="container">
-      <nav class="nav" aria-label="Primary navigation">
-        <a class="brand" href="../index.html#top" aria-label="Nest home"><span class="brand-logo-frame"><img src="../assets/logos/nest-lockup-white.webp" alt="NEST" width="2000" height="2000" decoding="async" /></span></a>
-        <div class="nav-links">
-          <a href="../index.html#top">Home</a><a href="why-nest.html">Why Nest</a><a href="../index.html#services">What We Do</a><a href="../index.html#how">How We Work</a><a href="insights.html">Insights</a><a href="team.html">Meet the Team</a>
-        </div>
-        <a class="button primary" href="book.html" aria-current="page">Book a Call <span aria-hidden="true">↗</span></a>
-        <button class="menu-toggle" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobileMenu"><span></span></button>
-      </nav>
-      <div class="mobile-menu" id="mobileMenu">
-        <a href="../index.html#top">Home</a><a href="why-nest.html">Why Nest</a><a href="../index.html#services">What We Do</a><a href="../index.html#how">How We Work</a><a href="insights.html">Insights</a><a href="team.html">Meet the Team</a><a class="mobile-cta" href="book.html" aria-current="page">Book a Call ↗</a>
-      </div>
-    </div>
-  </header>
 
-  <main>
-    <section class="hero">
-      <div class="container hero-grid">
-        <div>
-          <p class="kicker">BOOK A CALL · START A CONVERSATION</p>
-          <h1>Let's talk about your game's <span class="gradient">community.</span></h1>
-          <p class="hero-copy">Tell us a little about your studio, your game and what you want to improve. We'll use the conversation to understand whether Nest is a good fit.</p>
-          <div class="hero-points"><span>Community operations</span><span>Player intelligence</span><span>Launch &amp; retention</span></div>
-        </div>
-
-        <section class="booking-card" aria-labelledby="bookingHeading">
-          <div class="booking-card-head">
-            <div>
-              <span class="booking-overline">BOOKING STATUS</span>
-              <strong id="bookingHeading">Live scheduling is being set up</strong>
-            </div>
-            <span class="status">Not open yet</span>
-          </div>
-          <div class="booking-preview-steps" aria-label="Planned booking process">
-            <div class="booking-preview-step"><span class="step-num">01</span><span>Meeting</span></div>
-            <div class="booking-preview-step"><span class="step-num">02</span><span>Date</span></div>
-            <div class="booking-preview-step"><span class="step-num">03</span><span>Time</span></div>
-            <div class="booking-preview-step"><span class="step-num">04</span><span>Details</span></div>
-            <div class="booking-preview-step"><span class="step-num">05</span><span>Confirm</span></div>
-          </div>
-          <div class="booking-unavailable">
-            <div class="connection-icon" aria-hidden="true">
-              <svg width="23" height="23" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5" stroke="currentColor" stroke-width="1.5"/><path d="M7.5 3.5v3M16.5 3.5v3M4 9h16" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M8 13h2M14 13h2M8 16.5h2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
-            </div>
-            <p class="booking-overline">THE CALENDAR ISN'T CONNECTED YET</p>
-            <h2>Let's start with a conversation.</h2>
-            <p>We're preparing the live calendar and booking flow. Until it's connected, we won't display guessed time slots or create appointments through this page.</p>
-            <a class="button primary booking-email" href="mailto:vitteshgoel@gonextgrowth.com?subject=Starting%20a%20conversation%20with%20Nest">Email Nest <span aria-hidden="true">↗</span></a>
-            <span class="booking-assurance">No appointment is created by clicking this link.</span>
-          </div>
-          <div class="booking-note">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.5"/><path d="M12 10.5v5M12 7.5h.01" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
-            <span>Live availability, timezone-aware slots, booking details and confirmation emails will appear here after a scheduling provider is connected and tested.</span>
-          </div>
-        </section>
-      </div>
-    </section>
-
-    <section class="section">
+  <div class="site-shell" id="top">
+    <header class="nav-wrap">
       <div class="container">
-        <div class="section-heading"><p class="eyebrow">A LITTLE CONTEXT GOES A LONG WAY</p><h2>Make the first conversation count.</h2><p>When live booking is enabled, we'll ask for a small amount of context so we can understand your studio, your game and the challenge you want to work through. Nothing is being collected by this preview page.</p></div>
-        <div class="prepare-grid">
-          <div class="prepare-card"><span>01 · REQUIRED</span><strong>Your name and work email</strong></div>
-          <div class="prepare-card"><span>02 · REQUIRED</span><strong>Studio or company name</strong></div>
-          <div class="prepare-card"><span>03 · REQUIRED / PREFERRED</span><strong>Game title</strong></div>
-          <div class="prepare-card"><span>04 · OPTIONAL</span><strong>Game website or store link</strong></div>
+        <nav class="nav" aria-label="Primary navigation">
+          <a class="brand" href="../index.html#top" aria-label="Nest home">
+            <span class="brand-logo-frame"><img src="../assets/logos/nest-lockup-white.webp" alt="" width="2000" height="2000" decoding="async" /></span>
+          </a>
+          <div class="nav-links">
+            <a href="../index.html#top">Home</a>
+            <a href="why-nest.html">Why Nest</a>
+            <a href="../index.html#services">What We Do</a>
+            <a href="../index.html#how">How We Work</a>
+            <a href="insights.html">Insights</a>
+            <a href="team.html">Meet the Team</a>
+          </div>
+          <a class="button primary" href="book.html" aria-current="page">Book a Call</a>
+          <button class="menu-toggle" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobileMenu"><span></span></button>
+        </nav>
+        <div class="mobile-menu" id="mobileMenu">
+          <a href="../index.html#top">Home</a>
+          <a href="why-nest.html">Why Nest</a>
+          <a href="../index.html#services">What We Do</a>
+          <a href="../index.html#how">How We Work</a>
+          <a href="insights.html">Insights</a>
+          <a href="team.html">Meet the Team</a>
+          <a class="mobile-cta" href="book.html" aria-current="page">Book a Call</a>
         </div>
-        <p class="preparation-note"><span aria-hidden="true">✦</span> Helpful context can include your role, the community challenge you're facing and what a better outcome would look like.</p>
       </div>
-    </section>
+    </header>
 
-    <section class="closing">
+    <main class="bk">
+      <section class="bk-hero">
+        <div class="container">
+          <div class="bk-intro">
+            <h1>Let's talk about<br /> your <span>community.</span></h1>
+            <p class="bk-lede bk-long">A free 30-minute call, with no pitch. Answer a few quick questions, then pick a time.</p>
+            <p class="bk-lede bk-short">Free 30-minute call, no pitch.</p>
+            <h2 class="bk-on bk-long">On the call</h2>
+            <ul class="bk-call bk-long">
+              <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.500" cy="10.500" r="6.500"/><path d="M15.500 15.500L21 21"/></svg><strong>We look at your server</strong><span>Where players join in, where they go quiet, and what you want to change.</span></li>
+              <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.500c5 0 9 3.400 9 7.800s-4 7.800-9 7.800c-1 0-2-.1-2.900-.4L4.500 20.500l.9-3.700C4 15.400 3 13.500 3 11.300c0-4.400 4-7.800 9-7.800z"/><path d="M8 9.800h8M8 13h5"/></svg><strong>You ask us anything</strong><span>How we work with your team, what a month looks like, and what it costs.</span></li>
+              <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v17M7.500 20.500h9M4.500 6.500h15M5.500 6.500L2.500 14a3 3 0 0 0 6 0zM18.500 6.500l-3 7.500a3 3 0 0 0 6 0z"/></svg><strong>You get an honest answer</strong><span>Whether Nest can help. If it's too early or not a fit, we'll say so.</span></li>
+            </ul>
+            <ul class="bk-short">
+              <li><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.500 8.500l3.600 3.500L13.500 4"/></svg>We look at your server together</li>
+              <li><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.500 8.500l3.600 3.500L13.500 4"/></svg>You keep a written audit and 3 fixes</li>
+              <li><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.500 8.500l3.600 3.500L13.500 4"/></svg>We tell you honestly if we can help</li>
+            </ul>
+          </div>
+
+          <section class="bk-card" aria-label="Book a call">
+            <ol class="bk-steps">
+              <li class="on" aria-current="step"><button type="button" disabled><i>1</i>About your community</button></li>
+              <li><span><i>2</i>Pick a time</span></li>
+            </ol>
+            <form class="bk-form" novalidate>
+            <p class="bk-count"><span>Question <b>1</b> of 4</span><span>Takes about a minute</span></p>
+            <button class="bk-back" type="button" aria-label="Back to the last question" hidden><span aria-hidden="true">←</span> <span>Back</span></button>
+            <div class="bk-bars" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i></div>
+            <div class="bk-q" data-key="need">
+              <h2 tabindex="-1">What do you need most?</h2>
+              <p>Pick the closest one. You can explain more on the call.</p>
+              <div class="bk-options" role="group" aria-label="What do you need most?">
+                <button type="button" value="Keep my Discord active between updates" aria-pressed="false">Keep my Discord active between updates<small>Community operations</small></button>
+                <button type="button" value="Understand what my members want" aria-pressed="false">Understand what my members want<small>Community intelligence</small></button>
+                <button type="button" value="Launch or win back players" aria-pressed="false">Launch or win back players<small>Launch &amp; retention</small></button>
+                <button type="button" value="Not sure yet" aria-pressed="false">Not sure yet<small>We will help you work it out</small></button>
+              </div>
+            </div>
+            <div class="bk-q" data-key="size" hidden>
+              <h2 tabindex="-1">How big is your community?</h2>
+              <p>A rough number is fine.</p>
+              <div class="bk-options" role="group" aria-label="How big is your community?">
+                <button type="button" value="We don't have one yet" aria-pressed="false">We don't have one yet</button>
+                <button type="button" value="Under 500 members" aria-pressed="false">Under 500 members</button>
+                <button type="button" value="500 to 5,000 members" aria-pressed="false">500 to 5,000 members</button>
+                <button type="button" value="Over 5,000 members" aria-pressed="false">Over 5,000 members</button>
+              </div>
+            </div>
+            <div class="bk-q" data-key="when" hidden>
+              <h2 tabindex="-1">When do you want to start?</h2>
+              <p>This helps us plan the call.</p>
+              <div class="bk-options" role="group" aria-label="When do you want to start?">
+                <button type="button" value="As soon as possible" aria-pressed="false">As soon as possible</button>
+                <button type="button" value="In the next month or two" aria-pressed="false">In the next month or two</button>
+                <button type="button" value="Around our next launch or update" aria-pressed="false">Around our next launch or update</button>
+                <button type="button" value="Just exploring for now" aria-pressed="false">Just exploring for now</button>
+              </div>
+            </div>
+            <div class="bk-q" data-key="link" hidden>
+              <h2 tabindex="-1"><label for="bkLink">Where can we see your community?</label></h2>
+              <p id="bkLinkHelp">A Discord invite, game page or website. You can leave this empty.</p>
+              <input id="bkLink" name="link" type="text" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="200" placeholder="discord.gg/yourgame" aria-describedby="bkLinkHelp" />
+              <button class="button primary" type="submit">Pick a time <span aria-hidden="true">→</span></button>
+            </div>
+            </form>
+            <div class="bk-time" hidden>
+              <h2 tabindex="-1">Pick a time for your free call</h2>
+              <div class="bk-cal">
+                <div class="bk-wait">
+                  <p>Opening the calendar…</p>
+                  <p class="bk-late" hidden>Calendar not showing? <a href="https://schedule.fillout.com/t/81yxqDyj6sus" target="_blank" rel="noopener">Open it in a new tab</a></p>
+                </div>
+              </div>
+            </div>
+            <noscript><p class="bk-note"><a href="https://schedule.fillout.com/t/81yxqDyj6sus">Pick a time for your free call</a></p></noscript>
+            <p class="bk-note"><span class="desk">We only use your answers to prepare for the call. See our <a href="privacy.html">Privacy Policy</a>. Prefer email? <a href="mailto:vittesh@nestgrowthhq.com">vittesh@nestgrowthhq.com</a></span><span class="phone"><span>Prefer email? <a href="mailto:vittesh@nestgrowthhq.com">vittesh@nestgrowthhq.com</a></span><span><a href="privacy.html">Privacy</a></span></span></p>
+          </section>
+        </div>
+      </section>
+
+      <section class="bk-below" aria-label="What you keep, and what a client says">
+        <div class="bk-earth" aria-hidden="true"><canvas></canvas></div>
+        <div class="container">
+          <div class="bk-audit">
+            <h2>You keep a written audit.</h2>
+            <p>A short review of your server and 3 things to fix first. Yours to keep, even if you never hire us.</p>
+            <div class="bk-paper">
+              <div>Your server audit <span>Example</span></div>
+              <p>3 things to fix first</p>
+              <ol>
+                <li><i>1</i>New players land in 14 channels. Start them in 3.</li>
+                <li><i>2</i>Questions in #feedback get no reply. Give it an owner.</li>
+                <li><i>3</i>Nothing happens between updates. Add one weekly event.</li>
+              </ol>
+            </div>
+          </div>
+          <figure class="bk-quote">
+            <svg viewBox="0 0 34 26" aria-hidden="true"><defs><linearGradient id="bkQuote" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#a58bff"/><stop offset="1" stop-color="#6ab8ff"/></linearGradient></defs><path fill="url(#bkQuote)" d="M0 26V14.500C0 6.500 4.300 1.300 12.500 0l1.200 3.600C9.500 4.900 7.300 7.400 7 11h7v15zM19.500 26V14.500C19.500 6.500 23.800 1.300 32 0l1.200 3.600C29 4.900 26.800 7.400 26.500 11h7v15z"/></svg>
+            <blockquote>Exceptionally talented and understands every want and need of the clients regardless of the task complexity.</blockquote>
+            <figcaption><b>Relsoft owner</b>On our founder's work launching Alone (Roblox), before Nest</figcaption>
+          </figure>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer" id="footer">
       <div class="container">
-        <div class="closing-panel"><div><h2>Good conversations start with the right context.</h2><p>We're setting up the live calendar and booking flow before opening appointment slots. In the meantime, explore how Nest works with game studios.</p></div><a class="button" href="why-nest.html">Explore Why Nest <span aria-hidden="true">↗</span></a></div>
+        <div class="footer-grid">
+          <div class="footer-brand">
+            <a class="brand" href="../index.html#top" aria-label="Nest home"><span class="brand-logo-frame"><img src="../assets/logos/nest-lockup-white.webp" alt="" width="2000" height="2000" decoding="async" /></span></a>
+            <p>Community operations and player intelligence for game studios.</p>
+          </div>
+          <div>
+            <h2 class="footer-heading">Services</h2>
+            <div class="footer-links">
+              <a href="../index.html#services">Community Operations</a>
+              <a href="../index.html#services">Player Intelligence</a>
+              <a href="../index.html#services">Launch &amp; Retention</a>
+              <a href="../index.html#services">Nest Growth Lab</a>
+            </div>
+          </div>
+          <div>
+            <h2 class="footer-heading">Explore</h2>
+            <div class="footer-links">
+              <a href="../index.html#top">Home</a>
+              <a href="why-nest.html">Why Nest</a>
+              <a href="insights.html">Insights</a>
+              <a href="team.html">Meet the Team</a>
+              <a href="../index.html#how">How We Work</a>
+            </div>
+          </div>
+          <div>
+            <h2 class="footer-heading">Company</h2>
+            <div class="footer-links">
+              <a href="book.html" aria-current="page">Book a Call</a>
+              <a href="privacy.html">Privacy</a>
+              <a href="mailto:vittesh@nestgrowthhq.com">vittesh@nestgrowthhq.com</a>
+              <a href="https://www.linkedin.com/company/nestgrowth-community" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+            </div>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <span>© <span data-current-year>2026</span> Nest. Make your game community matter.</span>
+          <a href="#top">Back to top ↑</a>
+        </div>
       </div>
-    </section>
-  </main>
-
-  <footer class="footer">
-    <div class="container">
-      <div class="footer-grid">
-        <div class="footer-brand"><a class="brand" href="../index.html#top" aria-label="Nest home"><span class="brand-logo-frame"><img src="../assets/logos/nest-lockup-white.webp" alt="NEST" width="2000" height="2000" decoding="async" /></span></a><p>Community operations and player intelligence for game studios.</p></div>
-        <div><h2 class="footer-heading">Services</h2><div class="footer-links"><a href="../index.html#services">Community Operations</a><a href="../index.html#services">Player Intelligence</a><a href="../index.html#services">Launch &amp; Retention</a><a href="../index.html#services">Nest Growth Lab</a></div></div>
-        <div><h2 class="footer-heading">Explore</h2><div class="footer-links"><a href="why-nest.html">Why Nest</a><a href="insights.html">Insights</a><a href="team.html">Meet the Team</a><a href="../index.html#how">How We Work</a></div></div>
-        <div><h2 class="footer-heading">Company</h2><div class="footer-links"><a href="book.html" aria-current="page">Book a Call</a><a href="privacy.html">Privacy</a><a href="mailto:vitteshgoel@gonextgrowth.com">vitteshgoel@gonextgrowth.com</a><a href="https://www.linkedin.com/company/nestgrowth-community" target="_blank" rel="noopener noreferrer">LinkedIn</a></div></div>
-      </div>
-      <div class="footer-bottom"><span>© <span data-current-year>2026</span> Nest. Make your game community matter.</span><a href="#top">Back to top ↑</a></div>
-    </div>
-  </footer>
-</div>
+    </footer>
+  </div>
 <script>
-(() => {
-  const toggle = document.querySelector('.menu-toggle');
-  const menu = document.getElementById('mobileMenu');
-  if (toggle && menu) {
-    const closeMenu = () => {
-      menu.classList.remove('open');
-      toggle.setAttribute('aria-expanded', 'false');
-      toggle.setAttribute('aria-label', 'Open navigation menu');
-    };
-    toggle.addEventListener('click', () => {
-      const open = menu.classList.toggle('open');
-      toggle.setAttribute('aria-expanded', String(open));
-      toggle.setAttribute('aria-label', open ? 'Close navigation menu' : 'Open navigation menu');
-    });
-    menu.querySelectorAll('a').forEach(link => link.addEventListener('click', closeMenu));
-    document.addEventListener('keydown', event => { if (event.key === 'Escape') closeMenu(); });
-    document.addEventListener('click', event => {
-      if (!menu.contains(event.target) && !toggle.contains(event.target)) closeMenu();
-    });
-  }
-  document.querySelectorAll('[data-current-year]').forEach(node => {
-    node.textContent = String(new Date().getFullYear());
-  });
-})();
-</script>
+    (() => {
+      const toggle = document.querySelector('.menu-toggle');
+      const menu = document.getElementById('mobileMenu');
+      if (!toggle || !menu) return;
+
+      const closeMenu = () => {
+        menu.classList.remove('open');
+        toggle.setAttribute('aria-expanded', 'false');
+        toggle.setAttribute('aria-label', 'Open navigation menu');
+      };
+
+      toggle.addEventListener('click', () => {
+        const isOpen = menu.classList.toggle('open');
+        toggle.setAttribute('aria-expanded', String(isOpen));
+        toggle.setAttribute('aria-label', isOpen ? 'Close navigation menu' : 'Open navigation menu');
+      });
+
+      menu.querySelectorAll('a').forEach((link) => link.addEventListener('click', closeMenu));
+      document.addEventListener('keydown', (event) => {
+        if (event.key === 'Escape') closeMenu();
+      });
+      document.addEventListener('click', (event) => {
+        if (!menu.contains(event.target) && !toggle.contains(event.target)) closeMenu();
+      });
+    })();
+  </script>
+<script src="../js/book-call.js" defer></script>
 </body>
 </html>
