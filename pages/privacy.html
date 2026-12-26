@@ -210,6 +210,7 @@
       .brand-logo-frame { width: 64.8px; }
     }
 
+      .policy .text-link{color:#e4e1f2;text-decoration:underline;text-decoration-color:rgba(228,225,242,.45);text-underline-offset:3px}.policy .text-link:hover{color:#fff;text-decoration-color:currentColor}.policy .text-link:focus-visible{outline:2px solid #b7a4ff;outline-offset:3px;border-radius:3px}
   </style>
   <style id="nest-phone-book-button">
     /* Phones and tablets: "Book a Call" stays visible in the top bar, same as the other pages. */
@@ -376,10 +377,10 @@
       <div class="container">
         <p class="kicker">NEST · PRIVACY NOTICE</p>
         <h1>Your information deserves <span class="gradient">care and clarity.</span></h1>
-        <p class="hero-copy">This notice explains the information visitors may share with Nest, how it is intended to be used, and the service providers involved in operating the website and future booking experience.</p>
+        <p class="hero-copy">This notice explains the information visitors may share with Nest, how it is intended to be used, and the service providers involved in operating the website and booking calls.</p>
         <div class="draft-banner" role="note">
           <span class="draft-icon" aria-hidden="true">!</span>
-          <div><strong>Pre-launch notice · review required</strong>The live booking calendar and intake form are not connected yet. This page identifies the current website resources and the data-handling decisions that must be confirmed before booking submissions are enabled. It is not a final legal notice.</div>
+          <div><strong>Pre-launch notice · review required</strong>The booking calendar is now connected, and this page describes how it works. Some details still have to be confirmed before launch: the legal entity behind Nest, who can see booking information and how long it is kept. It is not a final legal notice.</div>
         </div>
       </div>
     </section>
@@ -397,9 +398,9 @@
           <div class="policy-content">
             <h2>Information you choose to share</h2>
             <p>If you contact Nest by email, the information in your message and the contact details needed to reply may be processed. Please avoid sending sensitive personal information unless it is necessary for your enquiry.</p>
-            <p>When the booking experience is activated, its planned intake form may ask for:</p>
-            <ul><li>Name and work email address.</li><li>Studio or company name and game title.</li><li>Game website or store link, if you choose to provide one.</li><li>Your role, the community or business challenge you want to improve, and any additional context you choose to share.</li><li>Meeting type, selected date and time, timezone, and booking identifiers returned by the scheduling provider.</li></ul>
-            <div class="inline-note"><strong>Current status:</strong> The booking form is a front-end preview only. It does not currently submit or store booking details.</div>
+            <p>When you book a call, the booking page and its calendar ask for:</p>
+            <ul><li>What you need most, how big your community is and when you want to start.</li><li>A Discord invite, game page or website, if you choose to provide one.</li><li>Your name and email address, and the email addresses of any guests you add.</li><li>The date and time you pick, and your timezone.</li></ul>
+            <div class="inline-note"><strong>When your answers are sent:</strong> Your answers to the four questions stay in your browser until the calendar opens. They are then passed to Fillout, our scheduling provider, even if you do not finish booking.</div>
           </div>
         </section>
 
@@ -408,7 +409,7 @@
           <div class="policy-content">
             <h2>How information is intended to be used</h2>
             <p>Information shared with Nest is intended to help us:</p>
-            <ul><li>Respond to enquiries and understand whether our services may be a suitable fit.</li><li>Prepare for introductory conversations or strategy discussions.</li><li>Schedule, manage and follow up on meetings once the booking system is active.</li><li>Communicate about a potential or existing working relationship.</li></ul>
+            <ul><li>Respond to enquiries and understand whether our services may be a suitable fit.</li><li>Prepare for introductory conversations or strategy discussions.</li><li>Schedule, manage and follow up on meetings.</li><li>Communicate about a potential or existing working relationship.</li></ul>
             <p>Any additional use, such as marketing communications or broader analytics, should be described here before it is introduced. We will not claim that information is used for a purpose that has not been confirmed.</p>
           </div>
         </section>
@@ -418,10 +419,11 @@
           <div class="policy-content">
             <h2>Who may access information</h2>
             <p>Access should be limited to the Nest team members who need the information to respond to an enquiry, prepare for a conversation or deliver an agreed service. Where external providers are used to operate email, scheduling, hosting or other website functions, they may process information needed to provide those services.</p>
-            <p><strong>Scheduling provider:</strong> Not selected or connected yet. Its name, privacy notice, data-processing terms and the information it receives must be added here before live booking is enabled.</p>
+            <p><strong>Scheduling provider:</strong> Fillout, operated by Restly, Inc. It receives the booking details listed above. Its <a class="text-link" href="https://www.fillout.com/privacy" target="_blank" rel="noopener noreferrer">privacy policy</a> says personal data is stored in the United States. The calendar also saves small technical items in your browser so that it can work.</p>
+            <p><strong>Meetings and email:</strong> Calls take place on Google Meet, so Google receives the details needed to set up the meeting. Emails sent to Nest are also handled by Google.</p>
             <div class="resource-grid">
               <div class="resource-card"><small>Website font delivery</small><strong>Google Fonts</strong><span>The pages load font files from fonts.googleapis.com and fonts.gstatic.com.</span></div>
-              <div class="resource-card"><small>Homepage styling resource</small><strong>Tailwind CSS CDN</strong><span>The homepage currently loads the Tailwind CSS browser CDN from cdn.tailwindcss.com.</span></div>
+              <div class="resource-card"><small>Homepage animation library</small><strong>cdnjs by Cloudflare</strong><span>The homepage loads the three.js library from cdnjs.cloudflare.com.</span></div>
             </div>
             <p style="margin-top:14px">When a browser requests externally hosted assets, the relevant provider may receive standard technical connection information, such as an IP address and request metadata, under that provider's own terms.</p>
             <div class="inline-note"><strong>Analytics status:</strong> No dedicated analytics or advertising-tracking provider was identified in the current HTML pages reviewed for this project. This should be checked again before launch, especially if analytics, pixels, embedded media or consent tools are added.</div>
@@ -432,9 +434,9 @@
           <div class="policy-meta">04 / Storage</div>
           <div class="policy-content">
             <h2>Storage, security and retention</h2>
-            <p>The exact systems used to store enquiry and booking information have not been finalised. The scheduling provider, email platform, access controls, storage location, retention period and deletion process must be confirmed before the booking form begins collecting information.</p>
+            <p>Booking information is stored by Fillout, and meeting details are stored in the Google account connected to the calendar. Enquiries sent by email are stored in Nest's Google mailbox. Who can access these records, how long they are kept and how they are deleted must still be confirmed before launch.</p>
             <p>Nest should retain personal information only for as long as needed for the stated purpose or as required by applicable obligations, and should document how a person can request correction or deletion. The final notice must name the actual retention approach rather than leave it at this general description.</p>
-            <div class="inline-note"><strong>To complete before launch:</strong> Confirm the email and scheduling systems, who can access records, retention periods for enquiries and bookings, backup handling, and the process for deletion requests.</div>
+            <div class="inline-note"><strong>To complete before launch:</strong> Confirm who can access records, retention periods for enquiries and bookings, backup handling, and the process for deletion requests.</div>
           </div>
         </section>
 
