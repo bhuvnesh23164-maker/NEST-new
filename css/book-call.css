@@ -1,0 +1,168 @@
+/* Booking page: four quick questions, then the live calendar, over the same Earth as Why Nest.
+   js/book-call.js moves between the questions, opens the calendar and draws the Earth. */
+.bk{position:relative;z-index:3;overflow:clip}
+.bk .container{position:relative;width:min(1180px,calc(100% - 48px))}
+.bk [hidden]{display:none!important}
+.bk h1,.bk h2,.bk p,.bk ul,.bk ol,.bk figure,.bk blockquote{margin:0}
+.bk ul,.bk ol{padding:0;list-style:none}
+.bk h2:focus{outline:0}
+
+/* Left side: what the call is */
+.bk-hero{position:relative;z-index:2;padding:46px 0 0}
+.bk-hero .container{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,541px);gap:clamp(36px,5.2vw,72px);align-items:start}
+.bk-intro{position:sticky;top:112px;padding-top:6px}
+.bk h1{font-size:clamp(42px,4.35vw,64px);font-weight:600;line-height:1.02;letter-spacing:-.055em}
+.bk h1 span{color:transparent;background:linear-gradient(120deg,#fff 6%,#d5ceff 58%,#8dd7ff 100%);background-clip:text;-webkit-background-clip:text;padding-bottom:.08em}
+.bk-lede{max-width:470px;margin-top:20px!important;color:#b7b6c8;font-size:18px;line-height:1.6;text-wrap:pretty}
+.bk-on{margin-top:44px!important;font-size:18px;font-weight:600;letter-spacing:-.02em}
+.bk-call{display:grid;gap:26px;margin-top:20px!important}
+.bk-call li{display:grid;grid-template-columns:22px minmax(0,1fr);gap:0 20px}
+.bk-call svg{width:22px;height:22px;margin-top:1px;fill:none;stroke:#a58bff;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.bk-call strong{font-size:16px;font-weight:600;letter-spacing:-.01em}
+.bk-call span{grid-column:2;margin-top:4px;color:#a8a7ba;font-size:15px;line-height:1.55}
+.bk-short{display:none}
+
+/* Right side: the card */
+.bk-card{position:relative;isolation:isolate;padding:24px 26px 26px;border:1px solid rgba(190,180,255,.2);border-radius:22px;background:linear-gradient(160deg,#1a1630 0%,#121020 46%,#100e1b 100%);box-shadow:0 34px 90px rgba(0,0,0,.5),0 0 70px rgba(125,91,255,.12);scroll-margin-top:84px}
+.bk-steps{display:flex;align-items:center;gap:14px;padding-bottom:20px!important;border-bottom:1px solid rgba(255,255,255,.08)}
+.bk-steps li{display:flex;align-items:center;gap:14px;color:#a3a1b8;font-size:14px;font-weight:500;white-space:nowrap}
+.bk-steps li+li::before{content:"";width:28px;height:1px;background:rgba(255,255,255,.2)}
+.bk-steps button,.bk-steps span{display:flex;align-items:center;gap:9px;padding:0;border:0;background:none;color:inherit;font:inherit}
+.bk-steps button:enabled{min-height:44px;margin:-9px 0;cursor:pointer}
+.bk-steps button:enabled:hover{color:#fff}
+.bk-steps i{display:grid;place-items:center;width:26px;height:26px;border:1px solid rgba(255,255,255,.26);border-radius:50%;font-size:13px;font-style:normal;font-weight:600}
+.bk-steps svg{width:12px;height:12px;fill:none;stroke:#c9bcff;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.bk-steps .on{color:#fff;font-weight:600}
+.bk-steps .on i{border-color:transparent;background:linear-gradient(135deg,#8f6dff,#4a9ff0) border-box;color:#fff}
+
+.bk-count{display:flex;justify-content:space-between;gap:12px;margin-top:20px!important;color:#a3a1b8;font-size:13.5px}
+.bk-count b{color:#fff;font-weight:600}
+.bk-bars{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:11px}
+.bk-bars i{height:4px;border-radius:4px;background:rgba(190,180,255,.17)}
+.bk-bars i::before{content:"";display:block;height:100%;border-radius:inherit;background:linear-gradient(90deg,#9b7cff,#6ea6ff);transform:scaleX(0);transform-origin:left;transition:transform .45s cubic-bezier(.2,.8,.2,1)}
+.bk-bars .on::before{transform:none}
+.bk-form{position:relative;display:flow-root}
+.bk-q{min-height:376px}
+.bk-q h2,.bk-time h2{margin-top:22px;font-size:27px;font-weight:600;line-height:1.15;letter-spacing:-.04em;text-wrap:balance}
+.bk-q>p{margin-top:8px;color:#a8a7ba;font-size:15px;line-height:1.5}
+.bk-options{display:grid;gap:10px;margin-top:20px}
+.bk-options button{display:grid;align-content:center;gap:3px;min-height:66px;padding:11px 17px;border:1px solid rgba(190,180,255,.16);border-radius:13px;background:rgba(190,180,255,.055);color:#f4f3fa;font-family:inherit;font-size:16px;font-weight:600;line-height:1.3;letter-spacing:-.01em;text-align:left;cursor:pointer;transition:border-color .18s,background .18s,transform .18s}
+.bk-options small{color:#a8a7ba;font-size:14px;font-weight:400;letter-spacing:0}
+.bk-options button:active{transform:scale(.99)}
+.bk-options button[aria-pressed=true]{border-color:#9b7cff;background:rgba(155,124,255,.17);box-shadow:inset 0 0 0 1px #9b7cff}
+@media (hover:hover){.bk-form:not(.still) .bk-options button:hover{border-color:rgba(165,139,255,.75);background:rgba(155,124,255,.13)}}
+.bk-q input{display:block;width:100%;height:56px;margin-top:20px;padding:0 16px;border:1px solid rgba(190,180,255,.24);border-radius:13px;background:rgba(5,5,12,.5);color:#fff;font-family:inherit;font-size:16px;font-weight:500}
+.bk-q input::placeholder{color:#8a889f}
+.bk-q input:focus{border-color:#9b7cff;outline:0;box-shadow:0 0 0 3px rgba(155,124,255,.28)}
+.bk-q .button{width:100%;min-height:52px;margin-top:14px;font-size:15px}
+/* Back takes the place of "Takes about a minute", so the card never changes height */
+.bk-back{position:absolute;right:-8px;top:6px;z-index:1;min-width:44px;min-height:44px;padding:0 8px;border:0;background:none;color:#cbc9da;font-family:inherit;font-size:14px;font-weight:500;cursor:pointer}
+.bk-form.deep .bk-count span+span{visibility:hidden}
+.bk-back:hover{color:#fff}
+.bk-note{margin-top:20px!important;color:#a3a1b8;font-size:14px;line-height:1.6}
+.bk-note a,.bk-late a{color:#e4e1f2;text-decoration:underline;text-decoration-color:rgba(228,225,242,.45);text-underline-offset:3px;overflow-wrap:anywhere}
+.bk-note a:hover,.bk-late a:hover{color:#fff;text-decoration-color:currentColor}
+.bk-note .phone{display:none}
+.bk-form.go .bk-q:not([hidden]){animation:bk-in .34s cubic-bezier(.2,.8,.2,1)}
+@keyframes bk-in{from{opacity:0;transform:translateX(16px)}}
+.bk-form.go.back .bk-q:not([hidden]){animation-name:bk-in-back}
+@keyframes bk-in-back{from{opacity:0;transform:translateX(-16px)}}
+
+/* Step 2: the calendar is the client's own Fillout page. It only comes in white, so its colours are
+   turned round here to sit on the dark card. If it is ever set to a dark theme in Fillout, delete the filter line. */
+.bk-cal{position:relative;min-height:420px;margin-top:18px;border:1px solid rgba(190,180,255,.18);border-radius:14px;overflow:hidden}
+.bk-cal iframe{position:relative;display:block;width:100%;height:800px;border:0;opacity:0;transition:opacity .5s}
+.bk-cal iframe{filter:invert(1) hue-rotate(215deg) brightness(1.35);mix-blend-mode:screen}
+.bk-cal.ready iframe{opacity:1}
+.bk-wait{position:absolute;inset:0 0 auto;z-index:1;display:grid;justify-items:center;gap:16px;padding:130px 20px 0;color:#b7b6c8;font-size:15px;text-align:center;transition:opacity .3s,visibility .3s}
+.bk-wait::before{content:"";width:30px;height:30px;border:2.5px solid rgba(190,180,255,.2);border-top-color:#a58bff;border-radius:50%;animation:bk-turn .9s linear infinite}
+.bk-cal.ready .bk-wait{opacity:0;visibility:hidden}
+@keyframes bk-turn{to{transform:rotate(1turn)}}
+.bk-late a{display:inline-flex;align-items:center;min-height:44px;color:#fff}
+
+/* Below: the Earth, the audit and the quote */
+.bk-below{position:relative;padding:150px 0 96px}
+.bk-below .container{z-index:1;display:grid;grid-template-columns:minmax(0,580px) minmax(0,1fr);gap:clamp(32px,4.6vw,66px);align-items:center}
+.bk-earth{position:absolute;inset:-120px 0 0;overflow:hidden;pointer-events:none}
+.bk-earth canvas{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity 1s;--fade:linear-gradient(transparent,#000 110px,#000 30%,rgba(0,0,0,.6) 48%,rgba(0,0,0,.28) 66%,rgba(0,0,0,.09) 84%,transparent);-webkit-mask-image:var(--fade);mask-image:var(--fade)}
+.bk-earth.lit canvas{opacity:1}
+/* Simple horizon, seen until the Earth is ready or if the browser cannot draw it */
+.bk-earth::before{content:"";position:absolute;left:50%;top:120px;width:max(2000px,160vw);aspect-ratio:1;border-radius:50%;transform:translateX(-50%);background:linear-gradient(#0b0a17,#05050a 22%);box-shadow:0 -2px 14px rgba(178,160,255,.6),0 -10px 70px rgba(120,95,255,.42);transition:opacity 1s}
+.bk-earth.lit::before{opacity:0}
+.bk-audit{position:relative;min-height:328px;padding:34px;border:1px solid rgba(190,180,255,.2);border-radius:22px;background:linear-gradient(150deg,rgba(29,25,51,.94),rgba(15,13,27,.95));box-shadow:0 30px 80px rgba(0,0,0,.42);overflow:hidden}
+.bk-audit>h2{max-width:232px;font-size:27px;font-weight:600;line-height:1.14;letter-spacing:-.04em}
+.bk-audit>p{max-width:222px;margin-top:14px;text-wrap:pretty;color:#b7b6c8;font-size:16px;line-height:1.6}
+.bk-paper{position:absolute;right:26px;bottom:-14px;width:278px;padding:22px 20px 30px;border-radius:12px 12px 0 0;background:#f7f5fd;color:#1b1730;box-shadow:0 22px 50px rgba(0,0,0,.45);transform:rotate(2.4deg);transform-origin:bottom right}
+.bk-paper div{display:flex;align-items:center;justify-content:space-between;font-size:14px;font-weight:600;letter-spacing:-.01em}
+.bk-paper div span{padding:4px 9px;border-radius:7px;background:#e5dffb;color:#4a3a92;font-size:12px;letter-spacing:0}
+.bk-paper p{margin:13px 0 9px;color:#5c5675;font-size:13px}
+.bk-paper li{display:grid;grid-template-columns:20px 1fr;gap:9px;margin-top:10px;font-size:13.5px;font-weight:600;line-height:1.36;letter-spacing:-.01em}
+.bk-paper i{display:grid;place-items:center;width:20px;height:20px;border-radius:50%;background:#6a4fd6;color:#fff;font-size:11px;font-style:normal}
+.bk-quote{position:relative}
+.bk-quote::before{content:"";position:absolute;inset:-34px -46px;z-index:-1;background:radial-gradient(closest-side,rgba(5,5,12,.66),rgba(5,5,12,.5) 55%,transparent)} /* calms the city lights behind the words */
+.bk-quote svg{display:block;width:34px;height:26px}
+.bk-quote blockquote{margin-top:20px;color:#fff;font-size:clamp(20px,1.75vw,25px);font-weight:500;line-height:1.42;letter-spacing:-.022em;text-wrap:pretty;text-shadow:0 1px 18px rgba(5,5,10,.7)}
+.bk-quote figcaption{display:grid;gap:4px;margin-top:26px;color:#b7b6c8;font-size:15px;line-height:1.5;text-shadow:0 1px 14px rgba(5,5,10,.8)}
+.bk-quote b{color:#fff;font-weight:600}
+.bk :focus-visible{outline:2px solid #b7a4ff;outline-offset:3px}
+
+/* You are already on this page, so the top bar on phones and tablets only keeps the menu */
+@media (max-width:1000px){.nav-wrap .nav>.button.primary,.nav-wrap .nav>.nav-cta{display:none!important}.nav .menu-toggle{margin-left:auto}}
+@media (max-width:1080px){.bk-below .container{grid-template-columns:minmax(0,1.18fr) minmax(0,1fr)}.bk-audit{padding:28px}.bk-audit>p{max-width:none}.bk-audit{padding-bottom:270px}.bk-paper{right:50%;margin-right:-139px}}
+@media (max-width:900px){
+  .bk-hero .container{grid-template-columns:minmax(0,620px);justify-content:center;gap:36px}
+  .bk-intro{position:static}
+  .bk-on{margin-top:32px!important}
+}
+@media (min-width:641px) and (max-width:900px){.bk h1{font-size:48px}.bk-lede{max-width:none}.bk-call{gap:18px}}
+@media (max-width:640px){
+  .bk .container{width:calc(100% - 28px)}
+  .bk-hero{padding-top:40px}
+  .bk-hero .container{gap:22px}
+  .bk h1{font-size:clamp(33px,10vw,42px)}
+  .bk-lede{margin-top:12px!important;font-size:17px;line-height:1.5}
+  .bk-long,.bk-count,.bk-q>p:not(#bkLinkHelp),.bk-options small,.bk-note .desk,.bk-audit{display:none!important}
+  .bk-short{display:block}
+  ul.bk-short{display:grid;gap:9px;margin-top:14px!important;color:#e4e2ee;font-size:16px;line-height:1.4}
+  .bk-short li{display:grid;grid-template-columns:16px minmax(0,1fr);gap:12px;align-items:start}
+  .bk-short svg{width:16px;height:16px;margin-top:4px;fill:none;stroke:#a58bff;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+  .bk-note{clip-path:inset(-6px -6px -6px -4px)}
+  .bk-note .phone{display:flex;flex-wrap:wrap;margin-left:-15px}
+  .bk-note .phone span{position:relative;padding-left:15px}
+  .bk-note .phone span::before{content:"·";position:absolute;left:5px} /* cut off when it starts a line */
+  .bk-card{padding:17px 16px 18px;border-radius:20px;scroll-margin-top:72px}
+  .bk-steps{gap:9px;padding-bottom:0!important;border:0}
+  .bk-steps li{gap:9px;font-size:14px}
+  .bk-steps li+li::before{width:13px}
+  .bk-steps button,.bk-steps span{gap:8px}
+  .bk-bars{margin-top:14px}
+  .bk-form.deep .bk-bars{margin-left:34px}
+  .bk-back{left:-13px;right:auto;top:-6px;font-size:18px}
+  .bk-back span+span{display:none}
+  .bk-q{min-height:284px}
+  .bk-q h2,.bk-time h2{margin-top:19px;font-size:23px}
+  .bk-q>p{margin-top:6px}
+  .bk-options{margin-top:15px;gap:8px}
+  .bk-options button{min-height:54px}
+  .bk-note{margin-top:16px!important}
+  /* Step 2 on a phone is only the calendar, as in the design */
+  .bk-picking .bk-intro{display:none}
+  .bk-picking .bk-hero{padding-top:34px}
+  .bk-cal{margin:14px -6px 0}
+  .bk-below{padding:96px 0 58px}
+  .bk-below .container{grid-template-columns:minmax(0,1fr)}
+  .bk-earth{top:-70px}
+  .bk-earth::before{top:100px;width:1240px}
+  .bk-quote{padding:0 6px}
+  .bk-quote svg{width:28px;height:21px}
+  .bk-quote blockquote{margin-top:16px;font-size:20px}
+  .bk-quote figcaption{margin-top:22px}
+  /* Short footer on phones for this page */
+  .footer .footer-grid{display:none}
+  .footer{padding-top:14px}
+  .footer .container{width:calc(100% - 28px)}
+  .footer .footer-bottom{flex-direction:row;align-items:center;gap:12px;width:100%;margin-top:0;padding-top:6px;border-top:0}
+  .footer .footer-bottom a{white-space:nowrap}
+}
+@media (max-width:359px){.bk-steps li:not(.on){font-size:0;gap:6px}.bk-steps li:not(.on) i{font-size:13px}.bk-short li{font-size:15px}}
+@media (prefers-reduced-motion:reduce){.bk *,.bk *::before{animation:none!important;transition:none!important}}
