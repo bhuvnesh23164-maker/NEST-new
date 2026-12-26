@@ -165,7 +165,7 @@
     var phone = W <= 640;
     dpr = Math.min(phone ? 2 : 1.5, window.devicePixelRatio || 1);
     canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr);
-    R = phone ? 620 : Math.max(1000, W * .8);
+    R = phone ? 620 : W > 900 ? Math.max(1500, W * 1.35) : Math.max(1000, W * .8); // a flatter horizon on computers, between the questions and the audit
     cx = W / 2; cy = (phone ? 100 : 120) + R;
     gl.viewport(0, 0, canvas.width, canvas.height);
     draw();
