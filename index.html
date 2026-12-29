@@ -2991,10 +2991,10 @@
 .problem-story {color-scheme:dark;--text:#f7f9fb;--muted:#c3cbdf;--line:rgba(255,255,255,.12);--a1:#7fbefc;--a2:#58b6ff;--warn:#f0a98e;--acc:#ffb765;box-sizing:border-box}
 .problem-story * {box-sizing:border-box}
 .problem-story .wrap,.problem-story .shead {width:min(1240px,calc(100% - 40px));margin:0 auto}
-.problem-story .shead {padding:clamp(34px,6vh,64px) 0 clamp(36px,6.5vh,68px)}
+.problem-story .shead {padding:8px 0 clamp(62px,11.5vh,124px);text-align:center}
 .problem-story .kicker {color:#a9b2c8;font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.14em;margin-bottom:14px}
-.problem-story .shead h2 {font-size:clamp(32px,4.1vw,58px);font-weight:500;letter-spacing:-.045em;line-height:1.04;margin:0;max-width:17em;text-wrap:balance}
-.problem-story .shead p {color:var(--muted);font-size:clamp(16px,1.35vw,18px);line-height:1.55;letter-spacing:-.01em;margin:clamp(14px,1.4vw,20px) 0 0;max-width:620px}
+.problem-story .shead h2 {font-size:clamp(32px,4.1vw,58px);font-weight:500;letter-spacing:-.045em;line-height:1.04;margin:0 auto;max-width:17em;text-wrap:balance}
+.problem-story .shead p {color:var(--muted);font-size:clamp(16px,1.35vw,18px);line-height:1.55;letter-spacing:-.01em;margin:clamp(14px,1.4vw,20px) auto 0;max-width:620px;text-wrap:balance}
 .problem-story .stage {position:relative;overflow:hidden}
 .problem-story .view {position:relative;overflow:hidden;background:#060b13}
 .problem-story .desk,.problem-story .desk img {display:block;width:100%;height:auto}
@@ -3015,12 +3015,14 @@
 .problem-story.live .desk,.problem-story.live .edge {will-change:transform}
 .problem-story.live .desk img {height:100%}
 .problem-story.live .view.inside .desk,.problem-story.live .view.inside .edge {visibility:hidden}
-.problem-story.live .screen {z-index:2;width:1000px;height:750px;overflow:hidden;border-radius:23px;background:#070b0f;--c:1;--l:26;--r:26;--t:26;--fs:17;--ww:720;--wt:80}
+.problem-story.live .screen {z-index:2;width:1000px;height:625px;overflow:hidden;border-radius:9px;background:#070b0f;--c:1;--l:26;--r:26;--t:26;--fs:17;--ww:720;--wt:80}
 .problem-story.live .caps {position:absolute;z-index:4;left:0;right:0;bottom:clamp(30px,6vh,60px);bottom:calc(clamp(30px,6vh,60px) + 100lvh - 100svh);padding:0;gap:0;justify-items:center;pointer-events:none}
+/* a soft shadow keeps the words readable while the lit keyboard passes behind them */
+.problem-story.live .caps::before {content:"";position:absolute;z-index:-1;left:50%;top:50%;width:min(1080px,150vw);height:calc(100% + 130px);transform:translate(-50%,-50%);background:radial-gradient(closest-side,rgba(5,9,15,.94),rgba(5,9,15,.86) 46%,rgba(5,9,15,.45) 74%,transparent);opacity:var(--sc,0)}
 .problem-story.live .cap {grid-area:1/1;align-self:end;max-width:680px;padding:0 20px;opacity:0;transform:translateY(14px);transition:opacity .45s ease,transform .6s cubic-bezier(.2,.7,.2,1)}
 .problem-story.live .cap.on {opacity:1;transform:none}
 
-/* what is on the tablet */
+/* what is on the laptop's screen */
 .problem-story .env,.problem-story .players {position:absolute;inset:0;width:100%;height:100%;display:block}
 .problem-story .dim,.problem-story .cdim {position:absolute;inset:0;background:#02060a;opacity:0;pointer-events:none}
 .problem-story .hud,.problem-story .toast,.problem-story .upd,.problem-story .cbtn,.problem-story .lchat {position:absolute;top:calc(var(--t)*1px);background:rgba(9,13,19,.8);border:1px solid var(--line);white-space:nowrap;line-height:1.3}
@@ -3059,7 +3061,7 @@
 .problem-story .cin i {display:none;width:1px;height:1.1em;background:var(--acc);margin-left:1px}
 .problem-story .cin.typing i {display:inline-block}
 .problem-story .csend {width:2.35em;height:2.35em;border-radius:.35em;background:var(--acc);color:#15120d;display:grid;place-items:center;font-weight:800}
-/* small screens: fewer things on the tablet, one chat line at a time */
+/* small screens: fewer things on the laptop, one chat line at a time */
 @media (max-width:345px){.problem-story .cbtn {display:none}.problem-story .upd {right:calc(var(--r)*1px)}}
 .problem-story .stage.small .lchat div:not(:last-child),.problem-story .stage.small .cheads,.problem-story .stage.small .ccomp,.problem-story .stage.small .cempty {display:none}
 @media (max-width:640px){.problem-story .cap h3{font-size:clamp(25px,7.4vw,31px)}.problem-story .cap p{font-size:16px}}
@@ -3664,16 +3666,16 @@
   <div class="stage">
    <div class="view inside">
     <picture class="desk">
-      <source media="(max-aspect-ratio:4/5)" srcset="assets/lobby/desk-empty-phone.webp">
-      <img src="assets/lobby/desk-empty.webp" width="2400" height="1500" alt="A tablet on a studio desk at night, showing an empty game lobby. The chair in front of it is empty." loading="lazy" decoding="async">
+      <source media="(max-aspect-ratio:4/5)" srcset="assets/lobby/laptop-empty-phone.webp">
+      <img src="assets/lobby/laptop-empty.webp" width="2400" height="1500" alt="A gaming laptop on a studio desk at night, showing an empty game lobby. The chair in front of it is empty." loading="lazy" decoding="async">
     </picture>
     <picture class="desk lit">
-      <source media="(max-aspect-ratio:4/5)" data-srcset="assets/lobby/desk-glow-phone.webp">
-      <img data-src="assets/lobby/desk-glow.webp" alt="" decoding="async">
+      <source media="(max-aspect-ratio:4/5)" data-srcset="assets/lobby/laptop-glow-phone.webp">
+      <img data-src="assets/lobby/laptop-glow.webp" alt="" decoding="async">
     </picture>
-    <img class="edge" data-src="assets/lobby/desk-tablet.webp" alt="" decoding="async">
+    <img class="edge" data-src="assets/lobby/laptop-close.webp" alt="" decoding="async">
     <div class="screen" id="screen" aria-hidden="true">
-      <img class="env" data-src="assets/lobby/room-hd.webp" width="2000" height="1500" alt="" decoding="async">
+      <img class="env" data-src="assets/lobby/room-wide.webp" width="2240" height="1400" alt="" decoding="async">
       <canvas class="players" id="players"></canvas>
       <div class="dim" id="dim"></div>
       <div class="lchat" id="lchat"></div>
@@ -3738,29 +3740,30 @@
   function lerp(a,b,t){return a+(b-a)*t;}
   function trap(p,a,b,c,d){return p<a?0:p<b?ease((p-a)/(b-a)):p<c?1:p<d?1-ease((p-c)/(d-c)):0;}
 
-  /* ---- the camera: where the tablet's screen sits in the desk pictures (parts of the full picture, 0 to 1) ---- */
-  var SCR=.26804,CX=.5,CY=.41,WIDE=[0,0,1,1],TALL=[.30,-.16,.70,1.18],EDGE=[.34,.20,.66,.64];
+  /* ---- the camera: where the laptop's screen sits in the desk pictures (parts of the full picture, 0 to 1) ---- */
+  var SCR=.32,CX=.5,CY=.41,WIDE=[0,0,1,1],TALL=[.28,-.22,.72,1.28],EDGE=[.30,.22,.70,.80];
   var vw=0,vh=0,W=0,H=0,cyRest=0,k0=1,box=WIDE,small=false;
   function size(el,b){el.style.width=((b[2]-b[0])*W).toFixed(2)+'px';el.style.height=((b[3]-b[1])*H).toFixed(2)+'px';}
   function measure(){
     vw=stage.clientWidth;vh=stage.clientHeight;box=upright.matches?TALL:WIDE;small=vw<700||vh<520;stage.classList.toggle('small',small);
-    W=upright.matches?Math.max(vw*2.76,vh*1.21):Math.max(vw,vh*1.6);H=W/1.6;cyRest=vh*(vh<520?.5:upright.matches?.42:.41);
-    k0=Math.max(vw/(SCR*W),vh/(SCR*W*.75))*1.02;size(desk,box);size(lit,box);size(edge,EDGE);
-    var d=Math.min(2,window.devicePixelRatio||1),cw=Math.round(clamp(SCR*W*k0*d,1000,2000));if(cv.width!==cw){cv.width=cw;cv.height=Math.round(cw*.75);}U=cw/1400;drawn='';placed=-1;
+    W=upright.matches?Math.max(vw*2.4,vh*1.08):Math.max(vw,vh*1.6);H=W/1.6;cyRest=vh*(vh<520?.5:upright.matches?.42:.41);
+    k0=Math.max(vw/(SCR*W),vh/(SCR*W*.625))*1.02;size(desk,box);size(lit,box);size(edge,EDGE);
+    var d=Math.min(2,window.devicePixelRatio||1),cw=Math.round(clamp(SCR*W*k0*d,1200,2400));if(cv.width!==cw){cv.width=cw;cv.height=Math.round(cw*.625);}U=cw/1680;drawn='';placed=-1;
   }
   function put2(el,b,x,y,k){el.style.transform='translate('+(x+(b[0]-CX)*W*k).toFixed(2)+'px,'+(y+(b[1]-CY)*H*k).toFixed(2)+'px) scale('+k.toFixed(5)+')';}
   var placed=-1;
   function camera(p){
     var mt=clamp(p/.03,0,1),mb=1-clamp((p-.72)/.2,0,1);view.classList.toggle('soft',mt<1||mb<1);view.style.setProperty('--mt',mt.toFixed(3));view.style.setProperty('--mb',mb.toFixed(3));
     var e=reduce?1:small?ease(clamp((p-.03)/.66,0,1)):ease(clamp((p-.12)/.76,0,1));if(e===placed)return;placed=e;
-    var k=Math.exp(Math.log(k0)*(1-e)),f=k0>1?(k-1)/(k0-1):0,x=vw/2,y=lerp(cyRest,vh/2,f),s=SCR*W*k/1000,X=x-500*s,Y=y-375*s;
+    var k=Math.exp(Math.log(k0)*(1-e)),f=k0>1?(k-1)/(k0-1):0,x=vw/2,y=lerp(cyRest,vh/2,f),s=SCR*W*k/1000,X=x-500*s,Y=y-312.5*s;
     put2(desk,box,x,y,k);put2(lit,box,x,y,k);put2(edge,EDGE,x,y,k);
     screen.style.transform='translate('+X.toFixed(2)+'px,'+Y.toFixed(2)+'px) scale('+s.toFixed(5)+')';
-    view.classList.toggle('inside',X<=0&&Y<=0&&X+1000*s>=vw&&Y+750*s>=vh);
+    view.classList.toggle('inside',X<=0&&Y<=0&&X+1000*s>=vw&&Y+625*s>=vh);
     /* labels stay inside the visible part and readable at every distance */
     var pad=lerp(small?8:11,small?14:24,f)/s,nav=small?84:92,c=lerp(small?.80:.84,small?1:1.14,f)/s,L=Math.max(0,-X/s)+pad,R=Math.max(0,(X+1000*s-vw)/s)+pad,T=Math.max(0,(nav-Y)/s)+pad,fs=clamp(17*s,small?11.5:9.5,19)/s,ww=Math.min(small?940:720,1000-L-R);
+    stage.style.setProperty('--sc',(clamp((.95-f)*2.2,0,1)*clamp(f*5,0,1)).toFixed(3));
     view.style.setProperty('--sh',lerp(.42,1,Math.min(1,f*1.6)).toFixed(3));
-    var v={'--c':c,'--l':L,'--r':R,'--t':T,'--fs':fs,'--ww':ww,'--wt':T+42*c};for(var n in v)screen.style.setProperty(n,v[n].toFixed(3));
+    var v={'--c':c,'--l':L,'--r':R,'--t':T,'--fs':fs,'--ww':ww,'--wt':T+(vh<620?0:42)*c};for(var n in v)screen.style.setProperty(n,v[n].toFixed(3));
   }
 
   /* ---- the lobby is one flat picture; players, door and lamp are small pictures drawn over it (no 3D library) ----
@@ -3783,8 +3786,8 @@
     {i:7,f:.58,x:'patch notes??'},{i:8,f:.60,x:'wait, is it live?'},{i:8,f:.80,x:'…hello?'}
   ];
   /* pieces of crew.webp: per player idle, blink, look, 2 turns, 6 steps, 2 shadows -> [x,y,w,h,offsetX,offsetY,size] */
-  var F=[[[629,800,138,246,-70,-239,9.67],[1464,1566,4,4,0,-113,9.67],[769,800,147,242,-71,-235,9.67],[442,1068,99,164,-47,-160,14.22],[543,1068,95,164,-45,-160,14.22],[881,1423,73,128,-38,-126,18.36],[728,1423,76,129,-41,-125,18.36],[650,1423,76,130,-41,-125,18.36],[806,1423,73,129,-38,-126,18.36],[1031,1423,73,127,-38,-125,18.36],[956,1423,73,128,-38,-125,18.36],[1710,1423,72,40,-168,-64,9.67,338,150],[1784,1423,72,40,-89,-33,18.36,178,79]],[[646,438,212,347,-101,-329,6.85],[1231,1566,39,30,47,-265,6.85],[214,438,218,352,-107,-334,6.85],[1473,800,133,235,-71,-225,10.07],[1198,800,131,236,-74,-226,10.07],[1110,1068,93,157,-46,-153,15.03],[1682,1068,94,156,-47,-152,15.03],[1205,1068,94,157,-47,-152,15.03],[1301,1068,93,157,-46,-153,15.03],[1396,1068,94,157,-47,-152,15.03],[920,1068,94,158,-47,-152,15.03],[1858,1423,72,40,-239,-91,6.85,477,213],[0,1566,72,40,-109,-41,15.03,217,97]],[[1054,438,181,327,-84,-311,7.3],[1272,1566,32,29,-85,-244,7.3],[860,438,192,329,-95,-313,7.3],[1864,800,123,220,-59,-211,10.73],[1736,800,126,221,-62,-213,10.73],[651,1266,90,152,-45,-149,15.56],[1568,1266,90,150,-45,-147,15.56],[1202,1266,90,151,-45,-147,15.56],[743,1266,90,152,-45,-149,15.56],[1294,1266,90,151,-45,-147,15.56],[835,1266,90,152,-45,-147,15.56],[74,1566,72,40,-224,-84,7.3,447,199],[148,1566,72,40,-105,-40,15.56,210,93]],[[471,800,156,263,-86,-253,8.91],[1306,1566,10,21,53,-203,8.91],[0,800,159,266,-86,-256,8.91],[336,1068,104,179,-56,-173,13.11],[232,1068,102,180,-57,-174,13.11],[249,1423,77,135,-39,-132,17.47],[571,1423,77,133,-39,-131,17.47],[413,1423,77,134,-39,-131,17.47],[492,1423,77,134,-39,-132,17.47],[328,1423,83,135,-39,-131,17.47],[164,1423,83,136,-39,-131,17.47],[222,1566,72,40,-183,-70,8.91,365,163],[296,1566,72,40,-93,-36,17.47,187,83]],[[1457,0,232,396,-125,-372,6.19],[1110,1566,59,35,9,-276,6.19],[1691,0,234,395,-122,-371,6.19],[313,800,156,265,-86,-249,9.1],[161,800,150,266,-83,-251,9.1],[927,1266,89,152,-45,-148,15.57],[1386,1266,89,151,-45,-147,15.57],[1018,1266,89,152,-45,-147,15.57],[1477,1266,89,151,-45,-148,15.57],[1109,1266,91,152,-45,-147,15.57],[186,1266,91,154,-45,-147,15.57],[370,1566,72,40,-264,-101,6.19,527,235],[444,1566,72,40,-105,-39,15.57,209,93]],[[0,438,212,360,-101,-345,6.78],[1318,1566,58,20,-10,-237,6.78],[434,438,210,352,-96,-337,6.78],[1055,800,141,238,-64,-226,9.97],[918,800,135,239,-61,-228,9.97],[1778,1068,92,156,-47,-154,14.95],[1492,1068,94,157,-49,-153,14.95],[824,1068,94,159,-49,-153,14.95],[1016,1068,92,158,-47,-154,14.95],[1872,1068,92,156,-47,-153,14.95],[1588,1068,92,157,-47,-153,14.95],[518,1566,72,40,-241,-92,6.78,481,215],[592,1566,72,40,-109,-42,14.95,218,97]],[[1331,800,140,236,-67,-228,10.02],[1378,1566,39,20,-34,-177,10.02],[1608,800,126,235,-62,-227,10.02],[640,1068,91,160,-43,-154,14.73],[733,1068,89,160,-39,-155,14.73],[1337,1423,75,125,-38,-123,18.77],[1414,1423,75,125,-38,-122,18.77],[1106,1423,75,126,-38,-122,18.77],[1183,1423,75,126,-38,-123,18.77],[1491,1423,75,125,-38,-122,18.77],[1260,1423,75,126,-38,-122,18.77],[666,1566,72,40,-162,-62,10.02,326,146],[740,1566,72,40,-87,-34,18.77,174,78]],[[1237,438,187,290,-103,-342,8.16],[1419,1566,43,20,-78,-246,8.16],[1426,438,187,284,-103,-336,8.16],[115,1068,115,195,-53,-187,12.1],[0,1068,113,196,-51,-188,12.1],[0,1423,80,141,-39,-139,16.66],[1660,1266,87,143,-46,-138,16.66],[1749,1266,87,143,-46,-138,16.66],[1838,1266,80,143,-39,-139,16.66],[82,1423,80,141,-39,-138,16.66],[1920,1266,80,142,-39,-138,16.66],[814,1566,72,40,-201,-76,8.16,400,179],[888,1566,72,40,-98,-37,16.66,196,87]],[[1231,0,224,402,-110,-380,6.02],[1171,1566,58,34,-81,-287,6.02],[1002,0,227,404,-114,-382,6.02],[1765,438,152,271,-70,-254,8.86],[1615,438,148,273,-65,-258,8.86],[279,1266,91,154,-46,-151,15.38],[372,1266,91,154,-46,-150,15.38],[0,1266,91,155,-46,-150,15.38],[465,1266,91,154,-46,-151,15.38],[558,1266,91,154,-46,-150,15.38],[93,1266,91,155,-46,-150,15.38],[962,1566,72,40,-272,-104,6.02,542,242],[1036,1566,72,40,-106,-41,15.38,212,95]]];
-  var DOOR=[0, 0, 1000, 436],DARK=[1568, 1423, 140, 105],GAP=[527,341,345,301],LAMP=[573.6,270.7];
+  var F=[[[629,800,138,246,-70,-239,9.67],[1464,1566,4,4,0,-113,9.67],[769,800,147,242,-71,-235,9.67],[442,1068,99,164,-47,-160,14.22],[543,1068,95,164,-45,-160,14.22],[881,1423,73,128,-38,-126,18.36],[728,1423,76,129,-41,-125,18.36],[650,1423,76,130,-41,-125,18.36],[806,1423,73,129,-38,-126,18.36],[1031,1423,73,127,-38,-125,18.36],[956,1423,73,128,-38,-125,18.36],[1738,1423,72,40,-168,-64,9.67,338,150],[1812,1423,72,40,-89,-33,18.36,178,79]],[[646,438,212,347,-101,-329,6.85],[1231,1566,39,30,47,-265,6.85],[214,438,218,352,-107,-334,6.85],[1473,800,133,235,-71,-225,10.07],[1198,800,131,236,-74,-226,10.07],[1110,1068,93,157,-46,-153,15.03],[1682,1068,94,156,-47,-152,15.03],[1205,1068,94,157,-47,-152,15.03],[1301,1068,93,157,-46,-153,15.03],[1396,1068,94,157,-47,-152,15.03],[920,1068,94,158,-47,-152,15.03],[1886,1423,72,40,-239,-91,6.85,477,213],[0,1566,72,40,-109,-41,15.03,217,97]],[[1054,438,181,327,-84,-311,7.3],[1272,1566,32,29,-85,-244,7.3],[860,438,192,329,-95,-313,7.3],[1864,800,123,220,-59,-211,10.73],[1736,800,126,221,-62,-213,10.73],[651,1266,90,152,-45,-149,15.56],[1568,1266,90,150,-45,-147,15.56],[1202,1266,90,151,-45,-147,15.56],[743,1266,90,152,-45,-149,15.56],[1294,1266,90,151,-45,-147,15.56],[835,1266,90,152,-45,-147,15.56],[74,1566,72,40,-224,-84,7.3,447,199],[148,1566,72,40,-105,-40,15.56,210,93]],[[471,800,156,263,-86,-253,8.91],[1306,1566,10,21,53,-203,8.91],[0,800,159,266,-86,-256,8.91],[336,1068,104,179,-56,-173,13.11],[232,1068,102,180,-57,-174,13.11],[249,1423,77,135,-39,-132,17.47],[571,1423,77,133,-39,-131,17.47],[413,1423,77,134,-39,-131,17.47],[492,1423,77,134,-39,-132,17.47],[328,1423,83,135,-39,-131,17.47],[164,1423,83,136,-39,-131,17.47],[222,1566,72,40,-183,-70,8.91,365,163],[296,1566,72,40,-93,-36,17.47,187,83]],[[1457,0,232,396,-125,-372,6.19],[1110,1566,59,35,9,-276,6.19],[1691,0,234,395,-122,-371,6.19],[313,800,156,265,-86,-249,9.1],[161,800,150,266,-83,-251,9.1],[927,1266,89,152,-45,-148,15.57],[1386,1266,89,151,-45,-147,15.57],[1018,1266,89,152,-45,-147,15.57],[1477,1266,89,151,-45,-148,15.57],[1109,1266,91,152,-45,-147,15.57],[186,1266,91,154,-45,-147,15.57],[370,1566,72,40,-264,-101,6.19,527,235],[444,1566,72,40,-105,-39,15.57,209,93]],[[0,438,212,360,-101,-345,6.78],[1318,1566,58,20,-10,-237,6.78],[434,438,210,352,-96,-337,6.78],[1055,800,141,238,-64,-226,9.97],[918,800,135,239,-61,-228,9.97],[1778,1068,92,156,-47,-154,14.95],[1492,1068,94,157,-49,-153,14.95],[824,1068,94,159,-49,-153,14.95],[1016,1068,92,158,-47,-154,14.95],[1872,1068,92,156,-47,-153,14.95],[1588,1068,92,157,-47,-153,14.95],[518,1566,72,40,-241,-92,6.78,481,215],[592,1566,72,40,-109,-42,14.95,218,97]],[[1331,800,140,236,-67,-228,10.02],[1378,1566,39,20,-34,-177,10.02],[1608,800,126,235,-62,-227,10.02],[640,1068,91,160,-43,-154,14.73],[733,1068,89,160,-39,-155,14.73],[1337,1423,75,125,-38,-123,18.77],[1414,1423,75,125,-38,-122,18.77],[1106,1423,75,126,-38,-122,18.77],[1183,1423,75,126,-38,-123,18.77],[1491,1423,75,125,-38,-122,18.77],[1260,1423,75,126,-38,-122,18.77],[666,1566,72,40,-162,-62,10.02,326,146],[740,1566,72,40,-87,-34,18.77,174,78]],[[1237,438,187,290,-103,-342,8.16],[1419,1566,43,20,-78,-246,8.16],[1426,438,187,284,-103,-336,8.16],[115,1068,115,195,-53,-187,12.1],[0,1068,113,196,-51,-188,12.1],[0,1423,80,141,-39,-139,16.66],[1660,1266,87,143,-46,-138,16.66],[1749,1266,87,143,-46,-138,16.66],[1838,1266,80,143,-39,-139,16.66],[82,1423,80,141,-39,-138,16.66],[1920,1266,80,142,-39,-138,16.66],[814,1566,72,40,-201,-76,8.16,400,179],[888,1566,72,40,-98,-37,16.66,196,87]],[[1231,0,224,402,-110,-380,6.02],[1171,1566,58,34,-81,-287,6.02],[1002,0,227,404,-114,-382,6.02],[1765,438,152,271,-70,-254,8.86],[1615,438,148,273,-65,-258,8.86],[279,1266,91,154,-46,-151,15.38],[372,1266,91,154,-46,-150,15.38],[0,1266,91,155,-46,-150,15.38],[465,1266,91,154,-46,-151,15.38],[558,1266,91,154,-46,-150,15.38],[93,1266,91,155,-46,-150,15.38],[962,1566,72,40,-272,-104,6.02,542,242],[1036,1566,72,40,-106,-41,15.38,212,95]]];
+  var DOOR=[0, 0, 1000, 436],DARK=[1568, 1423, 168, 105],GAP=[667,341,345,301],LAMP=[713.6,270.7];
   var MSG=[
     {a:.268,c:.30,x:'Hey everyone! How does ranked feel after the update?'},
     {a:.315,c:.345,x:'We’d love your thoughts. Anything at all.'},
@@ -3805,13 +3808,13 @@
       c.getContext('2d').drawImage(sheet,f[0],f[1],f[2],f[3],(f[4]+s/2)*k,(f[5]+y+s/2)*k,f[2]*k,f[3]*k);cheads.appendChild(c);headEls.push(c);}
   }
   function put(f,x,z,a,sh,sy){
-    var d=depth(z),g=f[6]/d*U,X=(700+x/d*K)*U,Y=(525+(2.45*CS-(9.5-z)*SN)/d*K)*U,w=(sh?f[7]:f[2])*g,hh=(sh?f[8]:f[3])*g*(sy||1);
+    var d=depth(z),g=f[6]/d*U,X=(840+x/d*K)*U,Y=(525+(2.45*CS-(9.5-z)*SN)/d*K)*U,w=(sh?f[7]:f[2])*g,hh=(sh?f[8]:f[3])*g*(sy||1);
     cx.globalAlpha=a;cx.drawImage(sheet,f[0],f[1],f[2],f[3],X+f[4]*g,Y+f[5]*g*(sy||1),w,hh);
   }
   function drawDoor(open,ok,shut){
     var x=GAP[0]*U,y=GAP[1]*U,w=GAP[2]*U,hh=GAP[3]*U,s=open*145.5*U,q=DOOR[2]/2,m=q/2;
     cx.globalAlpha=1;
-    if(shut>0){cx.globalAlpha=shut;cx.drawImage(sheet,DARK[0],DARK[1],DARK[2],DARK[3],0,0,1400*U,1050*U);cx.globalAlpha=1;}
+    if(shut>0){cx.globalAlpha=shut;cx.drawImage(sheet,DARK[0],DARK[1],DARK[2],DARK[3],0,0,1680*U,1050*U);cx.globalAlpha=1;}
     cx.save();cx.beginPath();cx.rect(x,y,w,hh);cx.clip();
     cx.drawImage(sheet,DOOR[0],DOOR[1],q,DOOR[3],x,y,w,hh);
     cx.drawImage(sheet,DOOR[0]+q,DOOR[1],m,DOOR[3],x-s,y,w/2,hh);
@@ -3892,7 +3895,7 @@
   measure();readScroll();cur=target;camera(cur);
   /* fetch the lobby pictures only once the page itself has finished loading, and do no work at all while the section is off screen */
   function load(){
-    if(sheet.src)return;sheet.src='assets/lobby/crew-hd.webp';
+    if(sheet.src)return;sheet.src='assets/lobby/crew-wide.webp';
     [].forEach.call(stage.querySelectorAll('[data-srcset]'),function(e){e.srcset=e.getAttribute('data-srcset');});
     [].forEach.call(stage.querySelectorAll('[data-src]'),function(e){e.src=e.getAttribute('data-src');});
   }
